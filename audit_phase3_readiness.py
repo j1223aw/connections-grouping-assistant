@@ -124,11 +124,12 @@ def audit():
     ads_path = PUBLIC_DIR / "ads.txt"
     ads_ok = False
     if ads_path.exists():
+        raw_ads = ads_path.read_bytes()
         txt = ads_path.read_text(encoding="utf-8")
-        ads_ok = "pub-9227690723872378" in txt
+        ads_ok = (not raw_ads.startswith(b"\xef\xbb\xbf")) and ("pub-9227690723872378" in txt)
     results["CHK-007 (Monetization Hygiene)"] = {
         "status": "PASS" if ads_ok else "FAIL",
-        "details": "ads.txt verified with correct publisher ID." if ads_ok else "ads.txt missing or invalid."
+        "details": "ads.txt verified with correct publisher ID (BOM-free UTF-8)." if ads_ok else "ads.txt missing, invalid, or contains UTF-8 BOM."
     }
 
     # CHK-008: Omni-Channel Social Syndication & Loopback Parity
@@ -196,8 +197,14 @@ def audit():
         if not (PUBLIC_DIR / p).exists() or "adsbygoogle" not in (PUBLIC_DIR / p).read_text(encoding="utf-8", errors="ignore")
     ]
     robots_path = PUBLIC_DIR / "robots.txt"
+    robots_raw = robots_path.read_bytes() if robots_path.exists() else b""
     robots_txt = robots_path.read_text(encoding="utf-8", errors="ignore") if robots_path.exists() else ""
-    robots_ok = "User-agent: Mediapartners-Google" in robots_txt and "Disallow: /breakdowns/" in robots_txt
+    robots_ok = (
+        robots_path.exists()
+        and (not robots_raw.startswith(b"\xef\xbb\xbf"))
+        and "User-agent: Mediapartners-Google" in robots_txt
+        and "Disallow: /breakdowns/" in robots_txt
+    )
     og_assets_ok = (PUBLIC_DIR / "og-image.png").exists() and (PUBLIC_DIR / "todays_family_board.png").exists()
 
     chk10_ok = (

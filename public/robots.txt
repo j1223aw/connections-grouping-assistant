@@ -1,4 +1,13 @@
-﻿User-agent: *
+User-agent: Mediapartners-Google
+Disallow: /breakdowns/
+Disallow: /scratchboard.html
+Disallow: /404.html
+
+User-agent: AdsBot-Google
+Disallow: /breakdowns/
+Disallow: /404.html
+
+User-agent: *
 Allow: /
 
 Sitemap: https://connectionsassistant.com/sitemap.xml
