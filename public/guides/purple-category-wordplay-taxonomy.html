@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227690723872378" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERDGNDJ01Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ERDGNDJ01Q');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A complete structural taxonomy of all six recurring Purple-tier wordplay mechanics in NYT Connections—from compound fill-in-the-blanks and aphaeresis to homophones and meta puns.">
+    <title>The Complete Taxonomy of Purple-Tier Wordplay in NYT Connections | Connections Assistant</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232d3436'/%3E%3Crect x='4' y='4' width='10' height='10' rx='2.5' fill='%23f9ca24'/%3E%3Crect x='18' y='4' width='10' height='10' rx='2.5' fill='%236ab04c'/%3E%3Crect x='4' y='18' width='10' height='10' rx='2.5' fill='%234834d4'/%3E%3Crect x='18' y='18' width='10' height='10' rx='2.5' fill='%23be2edd'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20261121c">
+
+    <style>
+        .article-card {
+            background: var(--surface);
+            border: 2px solid var(--border-lip);
+            border-radius: var(--radius-card);
+            box-shadow: 4px 4px 0px var(--border-lip);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        .article-card h1 { font-family: 'Fraunces', serif; font-size: 31px; line-height: 1.2; margin: 10px 0 12px 0; color: var(--ink); }
+        .article-card h2 { font-family: 'Fraunces', serif; font-size: 22px; margin: 28px 0 12px 0; padding-bottom: 6px; border-bottom: 2px solid var(--stone); color: var(--ink); }
+        .article-card h3 { font-family: 'Fraunces', serif; font-size: 17px; margin: 20px 0 8px 0; color: var(--ink); }
+        .article-card p, .article-card li { font-size: 15px; color: var(--ink-muted); line-height: 1.72; margin-bottom: 14px; }
+        .article-card ul, .article-card ol { padding-left: 22px; margin-bottom: 16px; }
+        .author-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-muted); padding: 10px 0 18px 0; border-bottom: 2px solid var(--stone); margin-bottom: 20px; }
+        .example-board-box { background: #FAF8F5; border: 2px solid var(--border-lip); border-left: 7px solid #9B51E0; border-radius: 12px; padding: 16px 18px; margin: 18px 0; box-shadow: 2px 2px 0 var(--border-lip); }
+        .tile-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+        .tile-chip { background: #EFEFE6; border: 1.5px solid var(--border-lip); border-radius: 6px; padding: 8px 6px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #141413; }
+        .callout-box { background: #F3EFF9; border: 1.5px solid #7C3AED; border-radius: 10px; padding: 16px 18px; margin: 18px 0; }
+        .callout-box p:last-child { margin-bottom: 0; }
+        .table-wrap { overflow-x: auto; margin: 18px 0; border: 2px solid var(--border-lip); border-radius: 10px; }
+        .comparison-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #FFFFFF; }
+        .comparison-table th { background: #141413; color: #FFFFFF; text-align: left; padding: 10px 12px; font-weight: 700; }
+        .comparison-table td { padding: 10px 12px; border-top: 1px solid var(--stone-border); color: var(--ink-muted); vertical-align: top; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+        .related-card { display: block; text-decoration: none; background: #FAF8F5; border: 1.5px solid var(--border-lip); border-radius: 10px; padding: 14px; color: inherit; box-shadow: 2px 2px 0 var(--border-lip); }
+        .related-card strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+        .related-card span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; display: block; }
+        @media (max-width: 600px) { .tile-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .article-card { padding: 18px; } }
+    </style>
+
+    <link rel="canonical" href="https://connectionsassistant.com/guides/purple-category-wordplay-taxonomy.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "The Complete Taxonomy of Purple-Tier Wordplay in NYT Connections",
+      "description": "A complete structural taxonomy of all six recurring Purple-tier wordplay mechanics in NYT Connections—from compound fill-in-the-blanks and aphaeresis to homophones and meta puns.",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Person",
+        "name": "Joel A. Wade",
+        "url": "https://connectionsassistant.com/about.html#leadership"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connections Assistant Labs",
+        "url": "https://connectionsassistant.com/"
+      },
+      "mainEntityOfPage": "https://connectionsassistant.com/guides/purple-category-wordplay-taxonomy.html"
+    }
+    </script>
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The Complete Taxonomy of Purple-Tier Wordplay in NYT Connections">
+    <meta property="og:description" content="Learn all six recurring Purple-tier wordplay mechanics used in NYT Connections with real board examples and a 5-step endgame scan routine.">
+    <meta property="og:url" content="https://connectionsassistant.com/guides/purple-category-wordplay-taxonomy.html">
+    <meta property="og:image" content="https://connectionsassistant.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Complete Taxonomy of Purple-Tier Wordplay in NYT Connections">
+    <meta name="twitter:description" content="Master all six recurring Purple-tier wordplay mechanics used in NYT Connections.">
+    <meta name="twitter:image" content="https://connectionsassistant.com/og-image.png">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="brand-group">
+                <span class="brand-title">Connections Assistant</span>
+            </a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="../index.html">Daily Hints</a>
+                    <a href="../scratchboard.html">Scratchboard</a>
+                    <a href="../breakdowns.html">Breakdowns</a>
+                    <a href="../guides.html" class="active">Articles</a>
+                    <a href="../nyt-connections-guide.html">Guide</a>
+                    <a href="../strategy.html">Strategy</a>
+                    <a href="../faq.html">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav style="margin: 14px 0; font-size: 13px; color: var(--ink-muted);">
+            <a href="../index.html" style="color: var(--ink); text-decoration: none; font-weight: 600;">Home</a> &rsaquo;
+            <a href="../guides.html" style="color: var(--ink); text-decoration: none; font-weight: 600;">Articles</a> &rsaquo;
+            <span>Purple-Tier Wordplay Taxonomy</span>
+        </nav>
+
+        <main class="article-card">
+            <span style="display:inline-block; background:#F3E8FF; color:#5B21B6; border:1.5px solid #7C3AED; border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">
+                WORDPLAY MECHANICS &bull; 8 MIN READ
+            </span>
+            <h1>The Complete Taxonomy of Purple-Tier Wordplay in NYT Connections</h1>
+            <div class="author-byline">
+                <span>By <strong>Joel A. Wade</strong>, Connections Assistant Labs</span>
+                <span>&bull;</span>
+                <span>Published November 30, 2026</span>
+                <span>&bull;</span>
+                <span>Linguistic Field Guide</span>
+            </div>
+
+            <p>
+                Every morning at midnight, hundreds of thousands of solvers breeze through Yellow's straightforward synonyms, piece together Green's contextual theme, crack Blue's cultural trivia—and then freeze completely in front of the remaining four or eight tiles. Unlike the lower three tiers, the Purple group rarely asks you what a word <em>means</em> inside a dictionary. Instead, Purple treats words as raw phonetic, orthographic, or combinatoric clay. Once you learn the finite set of six structural mechanisms editors repeatedly draw from when constructing Purple groups, those seemingly opaque endgame tiles turn into predictable patterns you can decode systematically without guessing blindly.
+            </p>
+            <p>
+                Having cataloged and analyzed dozens of consecutive official boards at Connections Assistant Labs, we found that nearly every Purple category falls cleanly into one of six linguistic archetypes: compound fill-in-the-blank collocations, terminal and initial embedded substrings, systematic letter deletion (aphaeresis and apocope), pure phonetic homophones, self-referential meta links, and strict orthographic or letter-frequency constraints. Learning to scan an endgame board sequentially across these six lenses transforms Purple from an irritating coin flip into the most satisfying part of the daily ritual.
+            </p>
+
+            <h2>Archetype 1: Fill-in-the-Blank Collocations (<code>___ WORD</code> &amp; <code>WORD ___</code>)</h2>
+            <p>
+                The single most frequent Purple mechanic is the compound partner, commonly formatted with an underscore indicating whether the missing partner appears before or after each displayed tile. What pushes a compound group up from Blue to Purple is semantic distance among the four resulting phrases. If four words all precede "BALL" in sports (<em>BASE, BASKET, FOOT, VOLLEY</em>), solvers spot the shared domain immediately, placing that set in Green or Blue. A true Purple fill-in-the-blank bridges unrelated worlds—culinary culture, marine hobbies, rock concerts, and waste management—using one polysemous anchor word.
+            </p>
+            <div class="example-board-box">
+                <strong style="font-size: 13px; color: #5B21B6; font-family: 'JetBrains Mono', monospace;">CASE STUDY &bull; PUZZLE #1268 ("___ DIVE") &amp; PUZZLE #1266 ("SOUL ___")</strong>
+                <div class="tile-strip">
+                    <div class="tile-chip">DUMPSTER</div>
+                    <div class="tile-chip">SCUBA</div>
+                    <div class="tile-chip">STAGE</div>
+                    <div class="tile-chip">SWAN</div>
+                </div>
+                <p style="font-size: 13.5px; margin: 8px 0 0 0;">
+                    Notice how no semantic overlap links a garbage bin, underwater breathing gear, a concert platform, and a waterbird. Similarly, <em>FOOD, MATE, MUSIC,</em> and <em>PATCH</em> share zero dictionary overlap until prepended with <strong>SOUL</strong> (<em>soul food, soul mate, soul music, soul patch</em>). When solving, test your weirdest one-word outlier (like <code>SCUBA</code> or <code>PATCH</code>) against common high-frequency nouns and verbs (<em>dive, break, drop, head, fire, pop, soul</em>).
+                </p>
+            </div>
+
+            <h2>Archetype 2: Hidden Initial &amp; Terminal Substrings</h2>
+            <p>
+                Embedded substring categories hide a complete secondary noun inside the spelling of an unrelated host word, deliberately ignoring syllable boundaries and stress patterns. Because skilled readers process familiar words wholescale via orthographic chunking rather than reading letter by letter, embedded substrings act like camouflage right in plain sight. A classic giveaway during gameplay is the presence of awkward, hyper-specific words whose dictionary meanings have almost nothing in common with anything else on the 16-tile grid.
+            </p>
+            <div class="example-board-box">
+                <strong style="font-size: 13px; color: #5B21B6; font-family: 'JetBrains Mono', monospace;">CASE STUDIES &bull; PREFIXES &amp; SUFFIXES ACROSS RECENT BOARDS</strong>
+                <ul style="margin: 8px 0 0 0; font-size: 13.5px;">
+                    <li><strong>Starting with Baby Animals (Puzzle #1261):</strong> <code>CHICKPEA</code> (<em>chick</em>), <code>CUBISM</code> (<em>cub</em>), <code>LAMBDA</code> (<em>lamb</em>), <code>PUPIL</code> (<em>pup</em>). Notice how <code>LAMBDA</code> camouflages the silent-B spelling of "lamb" inside a Greek letter decoy!</li>
+                    <li><strong>Ending in Words for the Main Idea (Puzzle #1267):</strong> <code>DEMEANING</code> (<em>meaning</em>), <code>DISAPPOINT</code> (<em>point</em>), <code>MANTICORE</code> (<em>core</em>), <code>ZOOLOGIST</code> (<em>gist</em>). Notice how <em>ZOOLOGIST</em> disguises "gist" inside the suffix "-ist."</li>
+                    <li><strong>Ending in Parts of the Foot (Puzzle #1265):</strong> <code>CAMISOLE</code> (<em>sole</em>), <code>MISTLETOE</code> (<em>toe</em>), <code>MONARCH</code> (<em>arch</em>), <code>PINWHEEL</code> (<em>heel</em>).</li>
+                </ul>
+            </div>
+            <p>
+                Whenever a grid contains an oddly specific art movement (<code>CUBISM</code>), mythological monster (<code>MANTICORE</code>), or scientific occupation (<code>ZOOLOGIST</code>), immediately run an end-to-end substring scan. Cover the first three letters, then the last three or four letters, of the word with your thumb. Do not listen to how the host word is pronounced; read only the detached spelling fragment. In <code>CAMISOLE</code>, "sole" is pronounced /soʊl/, matching the foot part phonetically, whereas in <code>PINWHEEL</code> or <code>MANTICORE</code>, the stress shifts completely once separated from its prefix.
+            </p>
+
+            <h2>Archetype 3: Letter Deletion, Addition &amp; Substitution (Aphaeresis)</h2>
+            <p>
+                Linguists use the term <em>aphaeresis</em> for dropping a sound or letter from the start of a word, and <em>apocope</em> for clipping the end. NYT Connections editors deploy both tricks frequently to turn famous sets—dog breeds, U.S. states, ice cream flavors, or classic rock bands—into deceptive everyday English words. Because the clipped residue happens to form a valid dictionary word, your brain classifies it by its new literal meaning instead of noticing the missing letter.
+            </p>
+            <div class="example-board-box">
+                <strong style="font-size: 13px; color: #5B21B6; font-family: 'JetBrains Mono', monospace;">CASE STUDY &bull; PUZZLE #1263 ("DOG BREEDS MINUS FIRST LETTER")</strong>
+                <div class="tile-strip">
+                    <div class="tile-chip">EAGLE</div>
+                    <div class="tile-chip">OBERMAN</div>
+                    <div class="tile-chip">OLLIE</div>
+                    <div class="tile-chip">OODLE</div>
+                </div>
+                <p style="font-size: 13.5px; margin: 8px 0 0 0;">
+                    Here, <code>EAGLE</code> is a bird, <code>OLLIE</code> masquerades as a skateboarding trick near <em>HALF-PIPE</em> and <em>RAMP</em>, and <code>OODLE</code> reads like informal slang. Only <code>OBERMAN</code>—which barely exists on its own outside a surname—acts as the editorial breadcrumb signaling that adding a single opening consonant restores <strong>Beagle, Doberman, Collie,</strong> and <strong>Poodle</strong>.
+                </p>
+            </div>
+            <p>
+                The practical rule for decoding deletion categories is simple: hunt for the most structurally awkward tile on the board—such as <code>OBERMAN</code> or <code>PATOOT</code>—and ask what familiar proper noun or everyday object lies exactly one letter away (at the front, at the back, or swapped in the middle). Once one word unlocks the hidden domain (dog breeds, capital cities, months), every remaining member reveals itself within seconds.
+            </p>
+
+            <h2>Archetype 4: Pure Phonetic Homophones</h2>
+            <p>
+                Silent pronunciation categories rely on disconnecting visual orthography from spoken sound. In English, historical spelling fossils—silent <em>w</em> in <em>write/who</em>, silent <em>k</em> in <em>knot</em>, silent <em>ewe</em> vowels, or letter-name sounds—create rich clusters of words that look completely unrelated in print yet sound identical when spoken aloud. Look at Puzzle #1260, which stacked six letter-sounding words across the board (<em>EYE, WHY, TEA, GEE, SEA, EWE</em>) as an elaborate decoy while keeping the true Purple set as <strong>Pronoun Homophones</strong>: <code>EWE</code> (<em>you</em>), <code>EYE</code> (<em>I</em>), <code>HEE</code> (<em>he</em>), and <code>WEE</code> (<em>we</em>).
+            </p>
+            <p>
+                Short three- and four-letter tiles like <code>CARAT</code>, <code>KORN</code>, <code>LEAK</code>, and <code>CHARRED</code> (which formed a "Vegetable Homophones" Purple set in Puzzle #1246 for <em>carrot, corn, leek, chard</em>) should always trigger an out-loud vocalization check. Pronounce the tiles rapidly without staring at the screen. If a clean grammatical class (pronouns, vegetables, Greek letters, numbers, or common first names) suddenly jumps out when spoken, you have cracked the homophone lock.
+            </p>
+
+            <h2>Archetype 5: Meta &amp; Self-Referential Categories</h2>
+            <p>
+                Occasionally the Connections editor breaks the fourth wall entirely, turning the game's own user interface, history, or grid colors into the linking rule. In Puzzle #1265, the Purple tier was literally titled <strong>"ASSOCIATED WITH THE COLOR PURPLE"</strong>, connecting Pulitzer novelist <code>ALICE WALKER</code> (author of <em>The Color Purple</em>), <code>FLOWERY LANGUAGE</code> ("purple prose"), musician <code>PRINCE</code> (<em>Purple Rain</em>), and <code>ROYALTY</code> (ancient Tyrian purple dye). Similarly, grids occasionally unite words linked to "Yellow," "Green," or "Blue," or words describing the word "Connection" itself. If an endgame set mixes a living or historical author with an abstract stylistic idiom, consider whether a shared color, numeral, or game concept bridges them.
+            </p>
+
+            <h2>Archetype 6: Strict Orthographic &amp; Structural Constraints</h2>
+            <p>
+                The rarest—and often most celebrated—Purple pattern abandons semantics and sound altogether to evaluate pure visual typography. Examples include words containing five instances of a single vowel (<code>ABRACADABRA</code>, <code>BEEKEEPER</code>, <code>INVISIBILITY</code>, <code>PROTOZOOLOGY</code> from Puzzle #1248), words ending in palindromes (<code>AFTERNOON</code>, <code>PATOOT</code>, <code>RHEOSTATS</code>, <code>SHREDDER</code> from Puzzle #1249), or words composed exclusively of letters found on one row of a QWERTY keyboard or Roman numerals. Because human brains prioritize meaning first, orthographic categories almost always remain invisible until Yellow and Green are cleared off the board.
+            </p>
+
+            <h2>Complete Diagnostic Matrix: Decoding the Remaining 8 Tiles</h2>
+            <div class="table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Visual Cue on Remaining Tiles</th>
+                            <th>Likely Purple Archetype</th>
+                            <th>Immediate Diagnostic Test</th>
+                            <th>Canonical Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4 short nouns/verbs with no shared topic</td>
+                            <td><code>___ WORD</code> or <code>WORD ___</code> Compound</td>
+                            <td>Test anchor verbs/nouns (<em>dive, soul, fire, pop, cut</em>) before &amp; after each tile</td>
+                            <td><code>DUMPSTER, SCUBA, STAGE, SWAN</code> (&rarr; Dive)</td>
+                        </tr>
+                        <tr>
+                            <td>One awkward long word + unrelated nouns</td>
+                            <td>Embedded Prefix or Suffix Substring</td>
+                            <td>Mask first 3 letters or last 3–5 letters regardless of pronunciation</td>
+                            <td><code>CAMISOLE, MISTLETOE, MONARCH, PINWHEEL</code></td>
+                        </tr>
+                        <tr>
+                            <td>Strange non-standard word like <code>OBERMAN</code></td>
+                            <td>Letter Deletion / Addition</td>
+                            <td>Prepend or append consonants A–Z to test familiar sets</td>
+                            <td><code>EAGLE, OBERMAN, OLLIE, OODLE</code></td>
+                        </tr>
+                        <tr>
+                            <td>Cluster of 3–4 letter words &amp; interjections</td>
+                            <td>Phonetic Homophones</td>
+                            <td>Look away from screen and pronounce all 4 aloud rapidly</td>
+                            <td><code>EWE, EYE, HEE, WEE</code></td>
+                        </tr>
+                        <tr>
+                            <td>Suspicious repeated double letters / length</td>
+                            <td>Orthographic / Typographic Rule</td>
+                            <td>Count vowels, check palindromes, test backward spelling</td>
+                            <td><code>ABRACADABRA, BEEKEEPER, INVISIBILITY, PROTOZOOLOGY</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>The 5-Step Endgame Purple Scan Routine</h2>
+            <p>
+                Before clicking Submit on your final groups, run every remaining 4- or 8-tile cluster through this rapid 30-second diagnostic order—ranked from highest historical frequency to lowest:
+            </p>
+            <ol>
+                <li><strong>Run the Two-Way Compound Check:</strong> Place a mental blank line before and after the shortest word (<code>___ X</code> and <code>X ___</code>) and check whether a common partner creates an idiomatic phrase for all four words.</li>
+                <li><strong>Vocalize Every Tile Out Loud:</strong> Say the tiles cleanly to bypass spelling traps and surface homophones or pronoun/animal echoes.</li>
+                <li><strong>Slice Terminal and Opening Letter Groups:</strong> Physically separate the last three, four, and five letters of every multisyllabic noun—especially words ending in <em>-ole, -toe, -arch, -eel, -core,</em> or <em>-gist</em>.</li>
+                <li><strong>Test Single-Letter Mutations:</strong> Add a mental consonant to the front or back of any peculiar short word to test whether a known category (breeds, fruits, capitals, elements) emerges.</li>
+                <li><strong>Audit Visual Letter Patterns:</strong> Count repeating vowels, inspect internal substrings for palindromes, and check backward letter sequences only after semantic and phonetic checks return empty.</li>
+            </ol>
+
+            <div class="callout-box">
+                <p>
+                    <strong>Put This Taxonomy to Work Safely:</strong> Whenever you isolate eight uncertain tiles on today's board, test your candidate groupings risk-free on our <a href="../scratchboard.html">Interactive Scratchboard</a> before committing a precious official guess, or study how today's Purple tier was built inside <a href="../breakdowns.html">Today's Breakdown</a>.
+                </p>
+            </div>
+
+            <section style="margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--stone);">
+                <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0;">Continue Reading in the Strategy Library</h2>
+                <div class="related-grid">
+                    <a href="compound-words-and-missing-link-phrases.html" class="related-card">
+                        <strong>Compound &amp; Missing-Link Phrases</strong>
+                        <span>Crack "___ Word" and "Word ___" categories with the Shortest-Outlier Technique.</span>
+                    </a>
+                    <a href="homophones-phonetics-and-sound-traps.html" class="related-card">
+                        <strong>Homophones &amp; Phonetic Traps</strong>
+                        <span>Bypass silent-reading biases to decode sound-only and silent-letter categories.</span>
+                    </a>
+                    <a href="visual-orthographic-anagrams-palindromes.html" class="related-card">
+                        <strong>Visual &amp; Orthographic Tricks</strong>
+                        <span>Spot terminal palindromes, five-vowel invariants, Roman numerals, and letter drops.</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Connections Assistant Labs / Joel A. Wade. Independent Cognitive Puzzle Companion.</p>
+            <p style="font-size: 11px; opacity: 0.8; margin: 4px auto 12px; max-width: 600px;">Connections Grouping Assistant is an independent educational companion and is not affiliated with, sponsored by, or endorsed by The New York Times Company.</p>
+            <div class="footer-links">
+                <a href="../index.html">Daily Hints</a>
+                <a href="../guides.html">Articles</a>
+                <a href="../scratchboard.html">Scratchboard</a>
+                <a href="../breakdowns.html">Breakdowns</a>
+                <a href="../about.html">About</a>
+                <a href="../privacy.html">Privacy Policy</a>
+                <a href="../terms.html">Terms of Service</a>
+                <a href="../contact.html">Contact Us</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

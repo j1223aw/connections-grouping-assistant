@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227690723872378" crossorigin="anonymous"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERDGNDJ01Q"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ERDGNDJ01Q');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn why full-board pre-solving—mapping all 16 tiles into four verified quartets before submitting—prevents 5-word traps, avoids the 8-tile endgame wall, and doubles streak survival.">
+    <title>The Pre-Solving Method: Why Mapping All Four Groups Before Submitting Doubles Streak Survival | Connections Assistant</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232d3436'/%3E%3Crect x='4' y='4' width='10' height='10' rx='2.5' fill='%23f9ca24'/%3E%3Crect x='18' y='4' width='10' height='10' rx='2.5' fill='%236ab04c'/%3E%3Crect x='4' y='18' width='10' height='10' rx='2.5' fill='%234834d4'/%3E%3Crect x='18' y='18' width='10' height='10' rx='2.5' fill='%23be2edd'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20261121c">
+
+    <style>
+        .article-card {
+            background: var(--surface);
+            border: 2px solid var(--border-lip);
+            border-radius: var(--radius-card);
+            box-shadow: 4px 4px 0px var(--border-lip);
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+        .article-card h1 { font-family: 'Fraunces', serif; font-size: 31px; line-height: 1.2; margin: 10px 0 12px 0; color: var(--ink); }
+        .article-card h2 { font-family: 'Fraunces', serif; font-size: 22px; margin: 28px 0 12px 0; padding-bottom: 6px; border-bottom: 2px solid var(--stone); color: var(--ink); }
+        .article-card h3 { font-family: 'Fraunces', serif; font-size: 17px; margin: 20px 0 8px 0; color: var(--ink); }
+        .article-card p, .article-card li { font-size: 15px; color: var(--ink-muted); line-height: 1.72; margin-bottom: 14px; }
+        .article-card ul, .article-card ol { padding-left: 22px; margin-bottom: 16px; }
+        .author-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-muted); padding: 10px 0 18px 0; border-bottom: 2px solid var(--stone); margin-bottom: 20px; }
+        .example-board-box { background: #FAF8F5; border: 2px solid var(--border-lip); border-left: 7px solid #2563EB; border-radius: 12px; padding: 16px 18px; margin: 18px 0; box-shadow: 2px 2px 0 var(--border-lip); }
+        .tile-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+        .tile-chip { background: #EFEFE6; border: 1.5px solid var(--border-lip); border-radius: 6px; padding: 8px 6px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #141413; }
+        .callout-box { background: #EFF6FF; border: 1.5px solid #2563EB; border-radius: 10px; padding: 16px 18px; margin: 18px 0; }
+        .callout-box p:last-child { margin-bottom: 0; }
+        .table-wrap { overflow-x: auto; margin: 18px 0; border: 2px solid var(--border-lip); border-radius: 10px; }
+        .comparison-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #FFFFFF; }
+        .comparison-table th { background: #141413; color: #FFFFFF; text-align: left; padding: 10px 12px; font-weight: 700; }
+        .comparison-table td { padding: 10px 12px; border-top: 1px solid var(--stone-border); color: var(--ink-muted); vertical-align: top; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+        .related-card { display: block; text-decoration: none; background: #FAF8F5; border: 1.5px solid var(--border-lip); border-radius: 10px; padding: 14px; color: inherit; box-shadow: 2px 2px 0 var(--border-lip); }
+        .related-card strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+        .related-card span { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; display: block; }
+        @media (max-width: 600px) { .tile-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .article-card { padding: 18px; } }
+    </style>
+
+    <link rel="canonical" href="https://connectionsassistant.com/guides/pre-solving-method-perfect-streaks.html">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "The Pre-Solving Method: Why Mapping All Four Groups Before Submitting Doubles Streak Survival",
+      "description": "Learn how full-board 16-tile partitioning eliminates 5-word trap errors, neutralizes Bridge Tile overlaps, and enables Reverse Rainbow solves.",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Person",
+        "name": "Joel A. Wade",
+        "url": "https://connectionsassistant.com/about.html#leadership"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connections Assistant Labs",
+        "url": "https://connectionsassistant.com/"
+      },
+      "mainEntityOfPage": "https://connectionsassistant.com/guides/pre-solving-method-perfect-streaks.html"
+    }
+    </script>
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="The Pre-Solving Method: Why Mapping All Four Groups Before Submitting Doubles Streak Survival">
+    <meta property="og:description" content="Master full-board 16-word partitioning before clicking Submit once to eliminate decoy streaks and unlock Reverse Rainbows.">
+    <meta property="og:url" content="https://connectionsassistant.com/guides/pre-solving-method-perfect-streaks.html">
+    <meta property="og:image" content="https://connectionsassistant.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Pre-Solving Method for Perfect Word-Grid Streaks">
+    <meta name="twitter:description" content="Why mapping all four groups before your first click transforms 50/50 traps into deterministic partitions.">
+    <meta name="twitter:image" content="https://connectionsassistant.com/og-image.png">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="../index.html" class="brand-group">
+                <span class="brand-title">Connections Assistant</span>
+            </a>
+            <div class="nav-right">
+                <div class="nav-links">
+                    <a href="../index.html">Daily Hints</a>
+                    <a href="../scratchboard.html">Scratchboard</a>
+                    <a href="../breakdowns.html">Breakdowns</a>
+                    <a href="../guides.html" class="active">Articles</a>
+                    <a href="../nyt-connections-guide.html">Guide</a>
+                    <a href="../strategy.html">Strategy</a>
+                    <a href="../faq.html">FAQ</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav style="margin: 14px 0; font-size: 13px; color: var(--ink-muted);">
+            <a href="../index.html" style="color: var(--ink); text-decoration: none; font-weight: 600;">Home</a> &rsaquo;
+            <a href="../guides.html" style="color: var(--ink); text-decoration: none; font-weight: 600;">Articles</a> &rsaquo;
+            <span>The Pre-Solving Method</span>
+        </nav>
+
+        <main class="article-card">
+            <span style="display:inline-block; background:#EFF6FF; color:#1E40AF; border:1.5px solid #2563EB; border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">
+                SOLVING METHODOLOGY &bull; 8 MIN READ
+            </span>
+            <h1>The Pre-Solving Method: Why Mapping All Four Groups Before Submitting Doubles Streak Survival</h1>
+            <div class="author-byline">
+                <span>By <strong>Joel A. Wade</strong>, Founder &amp; Lead Architect</span>
+                <span>&bull;</span>
+                <span>Published November 30, 2026</span>
+                <span>&bull;</span>
+                <span>Methodology &amp; Combinatorial Risk</span>
+            </div>
+
+            <p>
+                Watch two equally literate players open the exact same morning 16-word puzzle. Player A spots four comforting synonyms inside fifteen seconds, taps Submit immediately, smiles when the yellow banner slides into place, grabs a quick green cluster, and then crashes into a brick wall on the remaining eight tiles—burning all four mistakes trying to untangle an opaque Purple wordplay rule paired with an ambiguous Blue trivia set. Player B spends four quiet minutes arranging every single tile on paper or on a scratchboard, makes zero guesses until all sixteen words sit inside four crisp columns, and walks away with a clean Reverse Rainbow.
+            </p>
+            <p>
+                The gap between Player A and Player B has almost nothing to do with vocabulary size. It comes down to a single procedural discipline known as <strong>Pre-Solving</strong> (or <em>full-board partitioning</em>). Instead of treating a 16-tile grid as four sequential multiple-choice questions that you grade one by one, Pre-Solving treats the puzzle as what it mathematically is: an exact partition of sixteen elements into four mutually exclusive quartets where every single decision imposes tight boundary constraints on the rest of the board.
+            </p>
+
+            <h2>Greedy Sequential Solving vs. Full-Board Partitioning</h2>
+            <p>
+                When you play <strong>Greedy Sequential Solving</strong>, you lock onto the first quartet that satisfies a clear definition and submit it without checking whether any of those four tiles is desperately needed elsewhere on the grid. Why is that dangerous? Because puzzle editors rarely create a 4-word Yellow category in isolation. Instead, they craft categories so that one tile inside a tempting 4- or 5-word semantic neighborhood acts as a <strong>Bridge Tile</strong> belonging to Green, Blue, or Purple.
+            </p>
+            <p>
+                Even when a greedy Yellow submission happens to be wrong only occasionally—or worse, even when it is <em>partly</em> right but triggers a "One away..." warning—clicking Submit prematurely locks your brain into an unverified framing and spends precious life tokens while twelve tiles remain chaotic. Worse still, imagine submitting a greedy Yellow quartet that actually contains a Bridge Tile from Blue by mistake: you get penalized, still do not know which of your four tiles caused the miss, and have burned 25% of your total error budget without gaining a clean partition of the remaining twelve words.
+            </p>
+            <p>
+                Pre-Solving inverts the workflow completely. You forbid yourself from clicking Submit until you can assign <strong>every one of the sixteen tiles</strong> to an explicit four-word label. If Tiles 1–12 fit neatly into three verified themes, yet Tiles 13–16 look like grammatical and semantic gibberish—for example, a novelist, an abstract phrase, a single-word pop icon, and an ancient concept—you immediately discover that one of your earlier groups stole a Bridge Tile that rightfully belongs with the leftovers. Catching that theft mentally costs zero mistakes. Catching it after clicking costs your streak.
+            </p>
+
+            <h2>The Combinatorial Trap of the "8-Tile Endgame Wall"</h2>
+            <p>
+                Suppose you solve Yellow and Green sequentially and leave eight tiles on the screen corresponding to Blue and Purple. Why do so many long streaks die at 8 tiles remaining? From combinatorics, choosing a 4-tile subset out of 8 distinct items yields \(\binom{8}{4} = 70\) possible quartets, or 35 complementary pairs of groups. At 16 tiles, there are dozens of semantic anchors bouncing around; once Yellow and Green vanish, the board is deliberately stripped down to its two least intuitive mechanics—often an unfamiliar pop-culture set paired with a compound blank or letter-drop puzzle.
+            </p>
+            <p>
+                When you only hold two incomplete hypotheses among eight words, you have no contextual cross-check left to validate either group independently. By contrast, when you map all sixteen tiles together before clearing anything, you retain full visibility over every cross-category decoy on the board. Frequently, the hardest word inside Purple actually looks <em>obvious</em> when viewed alongside a Yellow decoy word you have not yet discarded, or solving Blue first exposes the lone outlier that completes a backward compound link in Purple. You turn an unstructured 8-tile guessing match into a deterministic sudoku-like deduction where every tile has to justify its placement twice: once inside its own group, and once by not stranding a cousin tile elsewhere.
+            </p>
+
+            <h2>Worked Partition Exhibit: Mapping Puzzle #1268 Before Your First Click</h2>
+            <p>
+                Examine how full-board partitioning disarms multiple overlapping decoys on a real sixteen-word grid (Puzzle #1268, November 30, 2026):
+            </p>
+
+            <div class="example-board-box">
+                <strong>Board Inventory (Alphabetized Working List of All 16 Tiles):</strong>
+                <div class="tile-strip">
+                    <div class="tile-chip">BANDIT</div>
+                    <div class="tile-chip">CITY</div>
+                    <div class="tile-chip">DUMPSTER</div>
+                    <div class="tile-chip">HAWK</div>
+                    <div class="tile-chip">MOVE</div>
+                    <div class="tile-chip">OPINION</div>
+                    <div class="tile-chip">PEDDLE</div>
+                    <div class="tile-chip">RACCOON</div>
+                    <div class="tile-chip">ROBIN</div>
+                    <div class="tile-chip">SCUBA</div>
+                    <div class="tile-chip">SPORTS</div>
+                    <div class="tile-chip">STAGE</div>
+                    <div class="tile-chip">STYLE</div>
+                    <div class="tile-chip">SWAN</div>
+                    <div class="tile-chip">VEND</div>
+                    <div class="tile-chip">ZORRO</div>
+                </div>
+                <p style="margin-bottom:0; font-size:13.5px;">
+                    Notice how greedy instincts scream immediately upon opening the board: <code>HAWK, ROBIN, SWAN</code> trigger avian activation (with <code>RACCOON</code> nearby as woodland wildlife), while <code>BANDIT, ZORRO, ROBIN</code> hint at outlaws, and <code>SPORTS, STAGE, STYLE</code> tempt a broad arts-and-leisure guess.
+                </p>
+            </div>
+
+            <p>
+                Watch what happens when we refuse to submit a single group until all sixteen slots balance cleanly:
+            </p>
+            <ol>
+                <li><strong>Anchor on Monosemous Outliers First:</strong> <code>PEDDLE</code> and <code>VEND</code> have almost zero secondary nouns or idioms—they practically force transitive verb readings meaning <em>sell</em>. Checking the remaining tiles under the verb sense snaps <code>HAWK</code> (to cry wares aloud) and <code>MOVE</code> (to move inventory) straight out of their animal/chess decoys. That gives tentative <strong>Group A (Sell):</strong> <code>HAWK, MOVE, PEDDLE, VEND</code>.</li>
+                <li><strong>Track the Next Cleanest Constraint:</strong> <code>ZORRO</code> and <code>RACCOON</code> sit awkwardly next to ordinary words unless interpreted through visual motif—black eye masks! Adding <code>BANDIT</code> and <code>ROBIN</code> (Batman's masked partner) completes <strong>Group B (Masked figures):</strong> <code>BANDIT, RACCOON, ROBIN, ZORRO</code>. Notice <code>ROBIN</code> could not join a bird group without leaving <code>ZORRO</code> and <code>RACCOON</code> completely orphaned.</li>
+                <li><strong>Audit the Remaining 8 Tiles Together:</strong> Left over are <code>CITY, DUMPSTER, OPINION, SCUBA, SPORTS, STAGE, STYLE, SWAN</code>. Now two awkward concrete tiles—<code>DUMPSTER</code> and <code>SCUBA</code>—immediately force a compound-phrase scan. What single word follows both <em>dumpster ___</em> and <em>scuba ___</em>? <strong>DIVE</strong>! Testing all eight tiles yields <code>DUMPSTER, SCUBA, STAGE, SWAN</code> (<strong>Group C: ___ Dive</strong>).</li>
+                <li><strong>Verify the Final Quartet Positively (Never Blindly):</strong> The last four tiles must cohere cleanly on their own merits before we trust our earlier assignments: <code>CITY, OPINION, SPORTS, STYLE</code>. Every single one names a classic <strong>Newspaper Section</strong>. All four quartets balance at <code>4 + 4 + 4 + 4 = 16</code> with zero stranded orphans and zero leftover guesses!</li>
+            </ol>
+
+            <section id="presolve-lab" style="background:#FAF8F5; border:2px solid var(--border-lip); border-left:7px solid #2563EB; border-radius:14px; box-shadow:4px 4px 0 var(--border-lip); padding:20px; margin:24px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="display:inline-block; background:#EFF6FF; color:#1E40AF; border:1px solid #2563EB; border-radius:5px; padding:2px 8px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">INTERACTIVE SANDBOX</span>
+                        <h3 style="margin:6px 0 0 0; font-size:18px;">16-Tile Pre-Solve Partitioning Sandbox</h3>
+                    </div>
+                    <span id="psLabCounter" style="font-family:'JetBrains Mono', monospace; font-size:12px; background:#FFFFFF; padding:4px 10px; border:1.5px solid var(--border-lip); border-radius:6px; font-weight:700;">Partitioned: 0/16</span>
+                </div>
+                <p style="font-size:13.5px; margin-bottom:12px;">
+                    Practice full-board partitioning on this 16-word Bridge Tile training grid (<code>ORGAN</code> tempts both anatomy and compounds; <code>FLUTE</code> teases <code>CHAMPAGNE</code>; <code>HORN</code> teases <code>___ PIPE</code>). Select a bucket below, click tiles to assign all 16 words into 4 balanced columns, and verify zero Bridge Tiles are stranded.
+                </p>
+                <div id="psBucketTabs" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:8px; margin-bottom:12px;"></div>
+                <div id="psPoolGrid" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:14px;"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" id="psVerifyBtn" class="btn-tactile btn-primary" style="font-size:12.5px; padding:8px 14px;">Verify Full 4&times;4 Partition</button>
+                    <button type="button" id="psShuffleBtn" class="btn-tactile btn-secondary" style="font-size:12.5px; padding:8px 14px;">Shuffle Unassigned</button>
+                    <button type="button" id="psResetBtn" class="btn-tactile btn-secondary" style="font-size:12.5px; padding:8px 14px;">Reset Sandbox</button>
+                </div>
+                <div id="psFeedback" style="display:none; margin-top:12px; padding:12px 14px; border-radius:8px; border:1.5px solid var(--border-lip); font-size:13.5px; font-weight:600;"></div>
+            </section>
+            <script>
+            (function() {
+                const GROUPS = [
+                    { name: "Vital Organs", words: ["HEART", "KIDNEY", "LIVER", "LUNG"] },
+                    { name: "Musical Instruments", words: ["BASSOON", "FLUTE", "HORN", "ORGAN"] },
+                    { name: "Things That Are Popped", words: ["BALLOON", "BUBBLE", "CHAMPAGNE", "COLLAR"] },
+                    { name: "___ Pipe", words: ["BAG", "DRAIN", "EXHAUST", "STOVE"] }
+                ];
+                const COLORS = ["#F9CA24", "#6AB04C", "#4834D4", "#9B51E0"];
+                let pool = GROUPS.flatMap(g => g.words).sort();
+                let buckets = [[], [], [], []];
+                let activeBucket = 0;
+
+                const tabsEl = document.getElementById("psBucketTabs");
+                const poolEl = document.getElementById("psPoolGrid");
+                const countEl = document.getElementById("psLabCounter");
+                const fbEl = document.getElementById("psFeedback");
+
+                function render() {
+                    const total = buckets.reduce((s, b) => s + b.length, 0);
+                    countEl.textContent = "Partitioned: " + total + "/16";
+                    tabsEl.innerHTML = "";
+                    buckets.forEach((b, i) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.style.cssText = "text-align:left; padding:8px 10px; border-radius:8px; cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:11px; border:2px solid #141413; background:" + (activeBucket === i ? "#FFFFFF" : "#EFEFE6") + "; border-top:5px solid " + COLORS[i] + "; font-weight:700;";
+                        btn.innerHTML = "Bucket " + (i + 1) + " (" + b.length + "/4)<div style='font-size:10px; color:#555; margin-top:4px; min-height:24px;'>" + (b.length ? b.join(", ") : "Click tiles to add") + "</div>";
+                        btn.onclick = () => { activeBucket = i; render(); };
+                        tabsEl.appendChild(btn);
+                    });
+
+                    poolEl.innerHTML = "";
+                    pool.forEach(w => {
+                        const owner = buckets.findIndex(b => b.includes(w));
+                        const tile = document.createElement("button");
+                        tile.type = "button";
+                        tile.textContent = w;
+                        tile.style.cssText = "padding:9px 4px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; cursor:pointer;" + (owner >= 0 ? "background:" + COLORS[owner] + "; color:" + (owner >= 2 ? "#FFFFFF" : "#141413") + ";" : "background:#FFFFFF; color:#141413;");
+                        tile.onclick = () => {
+                            fbEl.style.display = "none";
+                            if (owner >= 0) {
+                                buckets[owner] = buckets[owner].filter(x => x !== w);
+                            } else if (buckets[activeBucket].length < 4) {
+                                buckets[activeBucket].push(w);
+                            } else {
+                                fbEl.style.display = "block";
+                                fbEl.style.background = "#FEF3C7";
+                                fbEl.style.color = "#92400E";
+                                fbEl.textContent = "Bucket " + (activeBucket + 1) + " already has 4 tiles. Switch to another bucket tab or click an assigned tile to unassign it.";
+                            }
+                            render();
+                        };
+                        poolEl.appendChild(tile);
+                    });
+                }
+
+                document.getElementById("psVerifyBtn").onclick = () => {
+                    fbEl.style.display = "block";
+                    const incomplete = buckets.some(b => b.length !== 4);
+                    if (incomplete) {
+                        fbEl.style.background = "#FEF3C7";
+                        fbEl.style.color = "#92400E";
+                        fbEl.textContent = "Pre-Solving Rule: Partition all 16 words cleanly (4 per bucket) before verifying!";
+                        return;
+                    }
+                    const targetSets = GROUPS.map(g => new Set(g.words));
+                    const solved = buckets.map(b => targetSets.findIndex(ts => b.every(w => ts.has(w))));
+                    if (solved.every(idx => idx !== -1) && new Set(solved).size === 4) {
+                        fbEl.style.background = "#DCFCE7";
+                        fbEl.style.color = "#166534";
+                        fbEl.textContent = "Clean 4x4 Partition! You neutralized ORGAN (Vital Organs vs. Musical Instruments), HORN/ORGAN (___ Pipe), and FLUTE/CHAMPAGNE with zero stranded orphans.";
+                    } else {
+                        const badCount = solved.filter(idx => idx === -1).length;
+                        fbEl.style.background = "#FEE2E2";
+                        fbEl.style.color = "#991B1B";
+                        fbEl.textContent = badCount + " bucket(s) contain a misplaced Bridge Tile. Audit ORGAN (Musical Instrument), HORN, and ___ PIPE (Bag, Drain, Exhaust, Stove) before locking in!";
+                    }
+                };
+                document.getElementById("psShuffleBtn").onclick = () => {
+                    for (let i = pool.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [pool[i], pool[j]] = [pool[j], pool[i]];
+                    }
+                    render();
+                };
+                document.getElementById("psResetBtn").onclick = () => {
+                    buckets = [[], [], [], []];
+                    activeBucket = 0;
+                    fbEl.style.display = "none";
+                    render();
+                };
+                render();
+            })();
+            </script>
+
+            <h2>How Pre-Solving Unlocks the "Reverse Rainbow"</h2>
+            <p>
+                Among veteran puzzle players, completing a puzzle with zero mistakes is step one; submitting categories in strict reverse difficulty order—<strong>Purple, then Blue, then Green, then Yellow</strong> (a <em>Reverse Rainbow</em>)—is the ultimate mastery test. You cannot reliably attempt a Reverse Rainbow without Pre-Solving, because you must compare all four solved categories side by side before deciding which group the editor ranked as Purple versus Blue or Green versus Yellow.
+            </p>
+            <p>
+                Once your sixteen tiles sit in four confirmed columns, rank them using this editorial hierarchy from top to bottom:
+            </p>
+            <ul>
+                <li><strong>Assign Purple (Submit 1st):</strong> Any category governed by <em>word manipulation outside literal meaning</em>—fill-in-the-blank collocations (<code>___ DIVE</code>), phonetic homophones, letter drops, embedded substrings, palindromes, or self-referential meta rules (like Puzzle #1265's <code>ALICE WALKER, FLOWERY LANGUAGE, PRINCE, ROYALTY</code> linked to the color purple).</li>
+                <li><strong>Assign Blue (Submit 2nd):</strong> Encyclopedic, cultural, or non-synonymous associative categories—proper names, movie titles, historical trivia, mascot lists, or <em>things sharing a visual attribute</em> like <code>BANDIT, RACCOON, ROBIN, ZORRO</code> ("Figures with eye masks") or <code>CITY, OPINION, SPORTS, STYLE</code> when framed as real-world sections rather than word meanings.</li>
+                <li><strong>Assign Green vs. Yellow (Submit 3rd &amp; 4th):</strong> When both remaining tiers are semantic, <strong>Yellow</strong> carries high-frequency literal synonyms sharing one crisp part of speech (like four common verbs or nouns), whereas <strong>Green</strong> tends to lean slightly more idiomatic, figurative, slang-based, or domain-specific.</li>
+            </ul>
+
+            <div class="callout-box">
+                <p>
+                    <strong>Note on Editorial Ties:</strong> Occasionally Blue and Green blur (for instance, both <em>newspaper sections</em> and <em>masked figures</em> look encyclopedic on Puzzle #1268). Pre-Solving still keeps your win rate untouched—even if Blue and Green swap order on a Reverse Rainbow bid, you finish the board in four flawless clicks with zero lives spent.
+                </p>
+            </div>
+
+            <h2>Method Comparison: Greedy vs. Partial vs. Full Pre-Solving</h2>
+            <div class="table-wrap">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Workflow Style</th>
+                            <th>Submissions Before Full Map</th>
+                            <th>5-Word Trap Vulnerability</th>
+                            <th>8-Tile Endgame Exposure</th>
+                            <th>Reverse Rainbow Capability</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Greedy Sequential</strong></td>
+                            <td>Immediate after any 4-word fit</td>
+                            <td>High — often clicks the decoy Bridge Tile</td>
+                            <td>High — frequently faces opaque Purple + Blue leftover</td>
+                            <td>Impossible without luck</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Partial Pre-Solve (12 Tiles)</strong></td>
+                            <td>Maps 3 groups, leaves 4th unchecked</td>
+                            <td>Moderate — misses errors until leftovers fail to cohere</td>
+                            <td>Low — final quartet is exposed early</td>
+                            <td>Low — cannot compare unverified 4th tier</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Full 16-Tile Pre-Solve</strong></td>
+                            <td>Zero until <code>4+4+4+4=16</code> verified</td>
+                            <td>Near Zero — Bridge Tiles get caught via orphan balancing</td>
+                            <td>Eliminated — hard groups solve via cross-tile context</td>
+                            <td>Full — lets you order Purple &rarr; Blue &rarr; Green &rarr; Yellow</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Your 5-Stage Daily Pre-Solve Protocol</h2>
+            <p>
+                Adopt this repeatable routine for seven consecutive mornings and track how sharply your mistake count drops:
+            </p>
+            <ol>
+                <li><strong>Open a Zero-Risk Workspace First:</strong> Rather than tapping tiles nervously on the live board where an accidental double-tap submits an unverified group, lay out candidates using our <a href="../scratchboard.html">Interactive Scratchboard</a> or jot four quick rows on scrap paper.</li>
+                <li><strong>Hit Shuffle Twice Before Anchoring:</strong> Spatial layout intentionally places decoy clusters in Row 1 or diagonal pairs. Double-shuffling breaks Row-1 visual priming before you commit any hypotheses.</li>
+                <li><strong>Draft Tentatively Using Soft Brackets:</strong> Write down any clean quartet you see, but keep overlapping candidate words flagged with a star (<code>HAWK*</code>) until you verify whether another column requires that tile.</li>
+                <li><strong>Refuse "Blind Leftover" Submissions:</strong> Never count three solved groups and blindly click the remaining four words without naming their uniting rule. If you cannot articulate what binds Tiles 13–16, assume one of your earlier groups is wrong and audit every starred Bridge Tile.</li>
+                <li><strong>Rank by Abstractness &amp; Execute Four Clean Clicks:</strong> Confirm all four labels, sort from wordplay/meta down to literal synonyms, and submit cleanly—protecting your streak through disciplined board arithmetic rather than speed.</li>
+            </ol>
+
+            <section style="margin-top: 28px; padding-top: 20px; border-top: 2px solid var(--stone);">
+                <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0;">Continue Reading in the Strategy Library</h2>
+                <div class="related-grid">
+                    <a href="five-word-trap-elimination.html" class="related-card">
+                        <strong>Solving the 5-Word Trap</strong>
+                        <span>Use deterministic Orphan-Tile Audits when five words crowd a single theme.</span>
+                    </a>
+                    <a href="rainbow-herring-architecture.html" class="related-card">
+                        <strong>Anatomy of a 4-Color Rainbow Herring</strong>
+                        <span>Learn why cross-tier decoys silence "One away..." and how partitioning exposes them.</span>
+                    </a>
+                    <a href="purple-category-wordplay-taxonomy.html" class="related-card">
+                        <strong>Purple-Tier Wordplay Taxonomy</strong>
+                        <span>Spot all six recurring Tier 4 mechanics while auditing your final eight tiles.</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Connections Assistant Labs / Joel A. Wade. Independent Cognitive Puzzle Companion.</p>
+            <p style="font-size: 11px; opacity: 0.8; margin: 4px auto 12px; max-width: 600px;">Connections Grouping Assistant is an independent educational companion and is not affiliated with, sponsored by, or endorsed by The New York Times Company.</p>
+            <div class="footer-links">
+                <a href="../index.html">Daily Hints</a>
+                <a href="../guides.html">Articles</a>
+                <a href="../scratchboard.html">Scratchboard</a>
+                <a href="../breakdowns.html">Breakdowns</a>
+                <a href="../about.html">About</a>
+                <a href="../privacy.html">Privacy Policy</a>
+                <a href="../terms.html">Terms of Service</a>
+                <a href="../contact.html">Contact Us</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

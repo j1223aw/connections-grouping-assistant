@@ -12,14 +12,27 @@
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Free NYT Connections puzzle companion and scratchboard. Test candidate word groups, explore category connections, and avoid decoy traps.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232d3436'/%3E%3Crect x='4' y='4' width='10' height='10' rx='2.5' fill='%23f9ca24'/%3E%3Crect x='18' y='4' width='10' height='10' rx='2.5' fill='%236ab04c'/%3E%3Crect x='4' y='18' width='10' height='10' rx='2.5' fill='%234834d4'/%3E%3Crect x='18' y='18' width='10' height='10' rx='2.5' fill='%23be2edd'/%3E%3C/svg%3E">
-    <title>Connections Grouping Assistant | Word Puzzle Strategy & Solver</title>
+    <meta name="description" content="Daily NYT Connections hints, clues, and spoiler-free category breakdowns for Monday, Mon, Nov 30, 2026 (Puzzle #1268). Avoid decoy traps with expert strategy.">
+    <link rel="canonical" href="https://connectionsassistant.com/">
     
-    <!-- Google Fonts for Editorial Neo-Brutalism -->
+    <meta property="og:title" content="Today's NYT Connections Hints, Clues & Breakdown | Connections Grouping Assistant">
+    <meta property="og:description" content="Zero-spoiler hints, trap alerts, and daily board analysis for NYT Connections Puzzle #1268 (November 30, 2026).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://connectionsassistant.com/">
+    <meta property="og:image" content="https://connectionsassistant.com/og-image.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Today's NYT Connections Hints, Clues & Breakdown | Connections Grouping Assistant">
+    <meta name="twitter:description" content="Zero-spoiler hints, trap alerts, and daily board analysis for NYT Connections Puzzle #1268 (November 30, 2026).">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232d3436'/%3E%3Crect x='4' y='4' width='10' height='10' rx='2.5' fill='%23f9ca24'/%3E%3Crect x='18' y='4' width='10' height='10' rx='2.5' fill='%236ab04c'/%3E%3Crect x='4' y='18' width='10' height='10' rx='2.5' fill='%234834d4'/%3E%3Crect x='18' y='18' width='10' height='10' rx='2.5' fill='%23be2edd'/%3E%3C/svg%3E">
+    <title>Today's NYT Connections Hints, Clues & Breakdown | Connections Grouping Assistant</title>
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261121c">
 
     <style>
         :root {
@@ -28,786 +41,439 @@
             --stone: #EFECE6;
             --stone-border: #D8D3C8;
             --ink: #141413;
-            --ink-muted: #5C5850;
-            --border-lip: #141413;
-
-            /* Exact Connections Color Tiers */
-            --tier-yellow: #F9DF6D;
+            --ink-muted: #5C5A55;
+            --accent: #E05A47;
+            --accent-soft: #FDF0ED;
+            --tier-yellow: #F9E076;
             --tier-green: #A0C35A;
-            --tier-blue: #B0C4EF;
-            --tier-purple: #BA81C5;
-            --tier-purple-shimmer: linear-gradient(135deg, #BA81C5, #795290, #BA81C5);
-
-            --radius-tile: 8px;
+            --tier-blue: #B0C4DE;
+            --tier-purple: #DDA0DD;
+            --border-lip: #141413;
             --radius-card: 16px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         body {
             background-color: var(--canvas);
             color: var(--ink);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.5;
-            padding-bottom: 60px;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
         }
 
-        /* Top Bar & Streak Counter */
-        header {
-            background: var(--surface);
-            border-bottom: 2px solid var(--border-lip);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav-container {
-            max-width: 960px;
+        .main-container {
+            max-width: 880px;
             margin: 0 auto;
-            padding: 12px 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .brand-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-        .brand-title {
-            font-family: 'Fraunces', serif;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--ink);
-            letter-spacing: -0.02em;
-        }
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .streak-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: #FFF1E5;
-            border: 1.5px solid #FF8C38;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #C04B00;
-            cursor: pointer;
-            user-select: none;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--ink);
-            font-size: 13px;
-            font-weight: 600;
-            margin-left: 14px;
-            transition: color 0.15s;
-        }
-        .nav-links a:hover { color: #523ee8; }
-
-        /* Mobile Layout Constraints */
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 16px;
+            padding: 24px 16px 64px 16px;
+            box-sizing: border-box;
         }
 
-        /* Daily Warmup Micro-Drawer */
-        .warmup-drawer {
-            background: #F3EFF9;
-            border: 1.5px dashed var(--tier-purple);
-            border-radius: 12px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            color: var(--ink);
-        }
-        .warmup-btn {
-            background: var(--tier-purple);
-            color: white;
-            border: 1.5px solid var(--border-lip);
-            box-shadow: 0 2px 0 var(--border-lip);
-            font-weight: 700;
-            font-size: 11px;
-            padding: 4px 10px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        /* Solver Bento Container */
-        .solver-bento {
-            background: var(--surface);
+        /* Hero CTA Card for Scratchboard */
+        .scratchboard-hero-card {
+            background: linear-gradient(135deg, #2d3436 0%, #1e272e 100%);
+            color: #ffffff;
             border: 2px solid var(--border-lip);
             border-radius: var(--radius-card);
             box-shadow: 4px 4px 0px var(--border-lip);
-            padding: 20px;
-            margin-bottom: 24px;
-        }
-
-        .hero-text {
-            text-align: center;
-            margin-bottom: 16px;
-        }
-        .hero-text h1 {
-            font-family: 'Fraunces', serif;
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 4px;
-        }
-        .hero-text p {
-            color: var(--ink-muted);
-            font-size: 13px;
-        }
-
-        /* Tier Pill Legend / Cognitive Filter Bar */
-        .tier-spectrum-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 16px;
-        }
-        .tier-pill {
-            padding: 7px 4px;
-            border-radius: 8px;
-            border: 1.5px solid var(--border-lip);
-            text-align: center;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 2px 0px var(--border-lip);
-            transition: all 0.1s ease;
-            user-select: none;
+            padding: 24px;
+            margin: 20px 0 28px 0;
             display: flex;
             flex-direction: column;
-            gap: 1px;
+            gap: 16px;
+            box-sizing: border-box;
         }
-        .tier-pill:active, .tier-pill.active {
-            transform: translateY(2px);
-            box-shadow: 0 0 0 var(--border-lip);
-        }
-        .tier-pill-yellow { background: var(--tier-yellow); color: #1A1A1A; }
-        .tier-pill-green  { background: var(--tier-green); color: #1A1A1A; }
-        .tier-pill-blue   { background: var(--tier-blue); color: #1A1A1A; }
-        .tier-pill-purple {
-            background: var(--tier-purple);
-            color: #FFFFFF;
-            position: relative;
-            overflow: hidden;
-        }
-        .tier-pill-purple::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(60deg, transparent, rgba(255,255,255,0.35), transparent);
-            transform: rotate(30deg);
-            animation: shimmer 3.5s infinite;
-        }
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) rotate(30deg); }
-            100% { transform: translateX(100%) rotate(30deg); }
+        @media (min-width: 640px) {
+            .scratchboard-hero-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 28px;
+            }
         }
 
-        /* Explainer Popover (Dynamic) */
-        .tier-rule-explainer {
-            font-family: 'JetBrains Mono', monospace;
+        .cta-content {
+            flex: 1;
+        }
+
+        .cta-badge {
+            display: inline-block;
+            background: #f9ca24;
+            color: #2d3436;
             font-size: 11px;
-            background: #F4F1EA;
-            border: 1px solid var(--stone-border);
-            padding: 8px 12px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            display: none;
-            color: var(--ink);
-        }
-
-        /* 4x4 Grid - Mobile Compact, Tactile Neo-Brutal */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 16px;
-            width: 100%;
-        }
-        input[type="text"] {
-            width: 100%;
-            aspect-ratio: 1.6 / 1;
-            background: var(--stone);
-            border: 2px solid var(--border-lip);
-            border-radius: var(--radius-tile);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 13px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            text-align: center;
-            color: var(--ink);
-            box-shadow: 0 2px 0 var(--border-lip);
-            transition: all 0.12s ease;
-            padding: 2px 4px;
-        }
-        input[type="text"]:focus {
-            background: #FFFFFF;
-            outline: none;
-            border-color: #523ee8;
-            box-shadow: 0 3px 0 #523ee8;
-            transform: translateY(-1px);
-        }
-        input[type="text"].filled {
-            background: #FFFFFF;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
         }
 
-        /* Action Buttons Row */
-        .action-row {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
+        .scratchboard-hero-card h3 {
+            margin: 0 0 6px 0;
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            color: #ffffff;
+            letter-spacing: -0.01em;
         }
-        .btn-tactile {
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 2px solid var(--border-lip);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 800;
-            font-size: 13px;
-            cursor: pointer;
-            box-shadow: 0 3px 0 var(--border-lip);
-            transition: all 0.1s ease;
+
+        .scratchboard-hero-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #dfe6e9;
+            line-height: 1.5;
+        }
+
+        .btn-launch-scratchboard {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            user-select: none;
-            text-decoration: none;
-        }
-        .btn-tactile:active {
-            transform: translateY(3px);
-            box-shadow: 0 0 0 var(--border-lip);
-        }
-        .btn-secondary {
-            background: #EFECE6;
-            color: var(--ink);
-            flex: 1;
-            min-width: 130px;
-        }
-        .btn-practice {
-            background: #EBF8FF;
-            color: #0369A1;
-            border-color: #0369A1;
-            box-shadow: 0 3px 0 #0369A1;
-            font-size: 12px;
-            padding: 12px 10px;
-        }
-        .btn-primary {
-            background: #141413;
-            color: #FFFFFF;
-            flex: 2;
-            min-width: 160px;
-        }
-        .btn-primary:disabled {
-            background: #8E8A82;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: 0 3px 0 var(--border-lip);
-        }
-
-        /* Results & Progressive Disclosure Section */
-        #results { margin-top: 14px; width: 100%; }
-
-        .results-header-bar {
-            background: #F4F1EA;
-            border: 1.5px solid var(--border-lip);
-            border-radius: 10px;
-            padding: 8px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .toggle-switch-container {
-            display: flex;
-            background: var(--surface);
-            border: 1.5px solid var(--border-lip);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .toggle-opt {
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            color: var(--ink);
-        }
-        .toggle-opt.active {
-            background: var(--ink);
-            color: #FFFFFF;
-        }
-
-        /* Interactive Tier Solution Cards */
-        .tier-result-card {
-            border: 2px solid var(--border-lip);
-            border-radius: 12px;
-            box-shadow: 0 3px 0 var(--border-lip);
-            margin-bottom: 12px;
-            overflow: hidden;
-            background: #FFFFFF;
-            transition: all 0.2s ease;
-        }
-        .card-header-band {
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1.5px solid var(--border-lip);
-        }
-        .band-yellow { background: var(--tier-yellow); color: #1A1A1A; }
-        .band-green  { background: var(--tier-green); color: #1A1A1A; }
-        .band-blue   { background: var(--tier-blue); color: #1A1A1A; }
-        .band-purple { background: var(--tier-purple); color: #FFFFFF; }
-
-        .band-title {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-        .band-badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
-            background: rgba(0,0,0,0.15);
-            padding: 2px 6px;
-            border-radius: 4px;
-        }
-        .band-purple .band-badge { background: rgba(255,255,255,0.25); }
-
-        .card-body {
-            padding: 14px;
-        }
-        .nudge-text {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--ink);
-            margin-bottom: 10px;
-        }
-        .card-action-bar {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
-        .btn-card-action {
-            padding: 6px 12px;
-            font-size: 11px;
-            font-weight: 700;
-            border-radius: 6px;
-            border: 1.5px solid var(--border-lip);
-            cursor: pointer;
-            box-shadow: 0 2px 0 var(--border-lip);
-            background: #FAF8F5;
-            color: var(--ink);
-        }
-        .btn-card-action:active { transform: translateY(2px); box-shadow: 0 0 0; }
-
-        .anchor-words-reveal {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 700;
-            background: #F3F1EC;
-            border-left: 3px solid var(--border-lip);
-            padding: 6px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-            margin: 8px 0;
-            display: none;
-        }
-        .full-group-reveal {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed var(--stone-border);
-            display: none;
-        }
-        .full-words-list {
+            background: #f9ca24;
+            color: #141413;
             font-size: 15px;
             font-weight: 800;
-            letter-spacing: 0.02em;
-            margin-bottom: 4px;
-        }
-        .full-semantic-exp {
-            font-size: 12px;
-            color: var(--ink-muted);
-        }
-
-        /* Red Herring Banner */
-        .red-herring-alert {
-            background: #FEF3C7;
-            border: 1.5px solid #D97706;
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 12px;
-            color: #92400E;
-            font-weight: 700;
-            margin-top: 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* Upgraded Viral Share Modal / Trigger */
-        .btn-save {
-            background: #F9DF6D;
-            color: #1A1A1A;
-            width: 100%;
-            margin-top: 14px;
-            display: none;
-        }
-
-        /* Celebration & Contextual Tipping Card */
-        .support-container {
-            background: var(--surface);
-            border: 2px solid var(--border-lip);
-            border-radius: var(--radius-card);
-            box-shadow: 4px 4px 0px var(--border-lip);
-            padding: 20px;
-            margin: 28px 0;
-            text-align: center;
-        }
-        .support-container h4 {
-            font-family: 'Fraunces', serif;
-            font-size: 18px;
-            margin-bottom: 6px;
-        }
-        .support-container p {
-            color: var(--ink-muted);
-            font-size: 13px;
-            max-width: 480px;
-            margin: 0 auto 16px auto;
-        }
-        .support-btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .btn-support {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 13px;
-            text-decoration: none;
-            border: 1.5px solid var(--border-lip);
-            box-shadow: 0 3px 0 var(--border-lip);
-            transition: all 0.1s ease;
-        }
-        .btn-support:active { transform: translateY(3px); box-shadow: 0 0 0; }
-        .btn-kofi { background: #FF5E5B; color: #FFFFFF; }
-        .btn-paypal { background: #0070BA; color: #FFFFFF; }
-
-        /* Bento Tier Link Cards */
-        .tier-card-bento {
-            border: 2px solid var(--border-lip);
+            padding: 14px 22px;
             border-radius: 12px;
-            box-shadow: 0 3px 0 var(--border-lip);
-            padding: 16px;
-            margin-bottom: 14px;
-            background: var(--surface);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            text-decoration: none;
+            border: 2px solid var(--border-lip);
+            box-shadow: 3px 3px 0px #000;
+            white-space: nowrap;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .tier-card-bento.yellow { border-top: 6px solid var(--tier-yellow); }
-        .tier-card-bento.green  { border-top: 6px solid var(--tier-green); }
-        .tier-card-bento.blue   { border-top: 6px solid var(--tier-blue); }
-        .tier-card-bento.purple { border-top: 6px solid var(--tier-purple); }
-
-        .tier-badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 6px;
-            border: 1.5px solid var(--border-lip);
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-bottom: 8px;
-            width: fit-content;
+        .btn-launch-scratchboard:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #000;
         }
-        .badge-yellow { background: var(--tier-yellow); color: #1A1A1A; }
-        .badge-green  { background: var(--tier-green); color: #1A1A1A; }
-        .badge-blue   { background: var(--tier-blue); color: #1A1A1A; }
-        .badge-purple { background: var(--tier-purple); color: #FFFFFF; }
 
-        /* SEO Editorial Clusters */
-        .article-section {
+        /* Content Card Component */
+        .content-card {
             background: var(--surface);
             border: 2px solid var(--border-lip);
             border-radius: var(--radius-card);
             box-shadow: 4px 4px 0px var(--border-lip);
             padding: 24px;
             margin-bottom: 24px;
+            box-sizing: border-box;
         }
-        .article-section h2 {
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--stone);
+        }
+
+        .section-header h2 {
+            margin: 0;
             font-family: 'Fraunces', serif;
             font-size: 22px;
-            margin-bottom: 12px;
-            border-bottom: 2px solid var(--stone);
-            padding-bottom: 8px;
-        }
-        .article-section h3 {
-            font-size: 16px;
-            font-weight: 700;
-            margin: 18px 0 6px 0;
-        }
-        .article-section p {
-            font-size: 14px;
-            color: var(--ink-muted);
-            margin-bottom: 12px;
-            line-height: 1.6;
-        }
-        .article-section ul { padding-left: 20px; color: var(--ink-muted); font-size: 14px; margin-bottom: 12px; }
-        .article-section li { margin-bottom: 6px; }
-
-        footer {
-            text-align: center;
-            padding: 24px 16px;
-            font-size: 12px;
-            color: var(--ink-muted);
-        }
-        .footer-links a {
             color: var(--ink);
-            text-decoration: underline;
-            margin: 0 8px;
-            font-weight: 600;
-        }
-
-        /* Today's Board Words & Scratchboard Module */
-        .today-board-deck {
-            background: #FAF8F5;
-            border: 2px solid var(--border-lip);
-            border-radius: 14px;
-            box-shadow: 3px 3px 0 var(--border-lip);
-            padding: 16px 18px;
-            margin-bottom: 20px;
-        }
-        .today-board-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1.5px solid var(--stone-border);
-        }
-        .today-header-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .today-live-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            font-weight: 800;
-            background: #141413;
-            color: #FFFFFF;
-            padding: 3px 8px;
-            border-radius: 4px;
-            letter-spacing: 0.05em;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .today-live-tag .pulse-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #10B981;
-            display: inline-block;
-            box-shadow: 0 0 6px #10B981;
-            animation: livePulse 2s infinite;
-        }
-        @keyframes livePulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.8); }
-        }
-        .today-title-text {
-            font-family: 'Fraunces', Georgia, serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--ink);
-            margin: 0;
             letter-spacing: -0.01em;
         }
-        .today-spoiler-pill {
+
+        .badge-pill {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             font-weight: 700;
-            color: #047857;
-            background: #ECFDF5;
-            border: 1.5px solid #10B981;
-            border-radius: 6px;
-            padding: 3px 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-        .today-board-subtext {
-            font-size: 13px;
-            color: var(--ink-muted);
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-        .today-chips-container {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            margin-bottom: 14px;
-        }
-        .today-word-chip {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            font-weight: 800;
-            background: #FFFFFF;
-            border: 1.5px solid var(--border-lip);
-            border-radius: 6px;
-            padding: 9px 4px;
-            text-align: center;
-            color: var(--ink);
-            box-shadow: 0 2px 0 var(--border-lip);
             text-transform: uppercase;
-            letter-spacing: 0.03em;
-            user-select: none;
-            transition: all 0.12s ease;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border-lip);
         }
-        .today-word-chip:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 3px 0 var(--border-lip);
-            background: #FDFCF9;
+        .badge-zero-spoiler {
+            background: #e6f9ed;
+            color: #1b663e;
         }
-        .today-deck-actions {
-            display: flex;
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Starting Board Grid */
+        .starting-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
+            margin: 16px 0;
+            width: 100%;
+            box-sizing: border-box;
         }
-        .btn-deck-load {
-            background: #F9DF6D;
-            color: #141413;
+        .board-tile {
+            background: var(--stone);
+            border: 1.5px solid var(--border-lip);
+            border-radius: 8px;
+            padding: 10px 2px;
+            text-align: center;
+            font-size: clamp(10px, 2.7vw, 13px);
             font-weight: 800;
-        }
-        .btn-deck-load:hover {
-            background: #F8D849;
-        }
-        .btn-deck-copy {
-            background: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
             color: var(--ink);
-            font-weight: 800;
-        }
-        .btn-deck-copy:hover {
-            background: #F3F1EC;
-        }
-        .btn-deck-clear {
-            background: #EFECE6;
-            color: var(--ink-muted);
-            font-weight: 700;
-        }
-        .today-breakdown-callout {
-            background: #F3EFF9;
-            border: 1.5px dashed var(--tier-purple);
-            border-radius: 8px;
-            padding: 9px 12px;
+            user-select: none;
             display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            min-width: 0;
+            width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            hyphens: auto;
+            line-height: 1.15;
+        }
+
+        /* Accordion / Spoiler Toggle */
+        details.spoiler-toggle {
+            background: var(--canvas);
+            border: 1.5px solid var(--border-lip);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: background 0.2s ease;
+        }
+        details.spoiler-toggle[open] {
+            background: #ffffff;
+        }
+        details.spoiler-toggle summary {
+            padding: 14px 16px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
+            outline: none;
+        }
+        details.spoiler-toggle summary::-webkit-details-marker {
+            display: none;
+        }
+        details.spoiler-toggle summary::after {
+            content: "Reveal ▾";
             font-size: 12px;
-        }
-        .today-breakdown-callout a {
-            color: #523ee8;
             font-weight: 800;
-            text-decoration: underline;
+            color: var(--ink-muted);
+            background: var(--stone);
+            border: 1px solid var(--border-lip);
+            border-radius: 4px;
+            padding: 2px 6px;
         }
-        .today-breakdown-callout a:hover {
-            color: #3f2ec4;
+        details.spoiler-toggle[open] summary::after {
+            content: "Hide ▴";
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .spoiler-body {
+            padding: 16px;
+            border-top: 1.5px solid var(--border-lip);
+            font-size: 14.5px;
+            line-height: 1.6;
         }
 
-        /* Toast Notification */
-        .ca-toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: #141413;
-            color: #FFFFFF;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 12px 18px;
+        /* Clue Box Colors */
+        .hint-box {
+            padding: 12px 14px;
             border-radius: 8px;
-            border: 2px solid #FFFFFF;
-            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.35);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transform: translateY(120px);
-            opacity: 0;
-            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            pointer-events: none;
+            border: 1.5px solid var(--border-lip);
+            margin-top: 8px;
+            font-weight: 600;
         }
-        .ca-toast.show {
-            transform: translateY(0);
-            opacity: 1;
+        .hint-yellow { background: #fffbeb; color: #92400e; }
+        .hint-green  { background: #f0fdf4; color: #166534; }
+        .hint-blue   { background: #eff6ff; color: #1e40af; }
+        .hint-purple { background: #faf5ff; color: #6b21a8; }
+
+        /* Solved Category Row */
+        .solved-group {
+            border: 1.5px solid var(--border-lip);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .solved-yellow { background: var(--tier-yellow); }
+        .solved-green  { background: var(--tier-green); }
+        .solved-blue   { background: var(--tier-blue); }
+        .solved-purple { background: var(--tier-purple); }
+
+        .solved-group h4 {
+            margin: 0 0 4px 0;
+            font-size: 14.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .solved-words {
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
         }
 
-        /* Tile Load Animation */
-        @keyframes tilePop {
-            0% { transform: scale(0.95); background: #FEF08A; }
-            50% { transform: scale(1.02); background: #FEF08A; }
-            100% { transform: scale(1); background: #FFFFFF; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border: 2px solid var(--border-lip);
+            border-radius: 12px;
+            margin: 16px 0 8px 0;
+            background: #000;
         }
-        .tile-pop {
-            animation: tilePop 0.35s ease forwards;
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
         }
 
-        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-container {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 14px 8px 14px;
+                gap: 8px 0;
+            }
+            .brand-group {
+                order: 0;
+                display: flex;
+                align-items: center;
+            }
+            .brand-title {
+                font-size: 18px;
+                white-space: nowrap;
+                letter-spacing: -0.01em;
+            }
+            .nav-right {
+                display: contents;
+            }
+            .streak-pill {
+                order: 1;
+                font-size: 11.5px;
+                padding: 4px 10px;
+                margin-left: auto;
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+            .nav-links {
+                order: 2;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                overflow-x: auto;
+                white-space: nowrap;
+                padding: 6px 0 2px 0;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+            .nav-links a {
+                margin: 0;
+                font-size: 12px;
+                font-weight: 700;
+                padding: 5px 10px;
+                border-radius: 8px;
+                background: var(--stone);
+                border: 1px solid var(--stone-border);
+                color: var(--ink);
+                text-decoration: none;
+                flex-shrink: 0;
+                transition: background 0.15s, color 0.15s;
+            }
+            .nav-links a:hover,
+            .nav-links a.active {
+                background: #141413;
+                color: #ffffff !important;
+                border-color: #141413;
+            }
+        }
+
         @media (max-width: 600px) {
-            .container { padding: 10px; }
-            .solver-bento { padding: 14px; }
-            .hero-text h1 { font-size: 20px; }
-            .hero-text p { display: none; }
-            input[type="text"] { font-size: 11px; padding: 0; }
-            .tier-pill { padding: 5px 2px; font-size: 9px; }
-            .action-row { flex-direction: column; }
-            .btn-tactile { width: 100%; }
-            .today-chips-container { gap: 4px; }
-            .today-word-chip { font-size: 10px; padding: 6px 2px; letter-spacing: 0.01em; }
-            .today-deck-actions { flex-direction: column; }
-            .today-deck-actions .btn-tactile { width: 100%; }
-            .ca-toast { bottom: 16px; right: 16px; left: 16px; text-align: center; justify-content: center; }
+            html, body {
+                overflow-x: hidden;
+            }
+            .main-container {
+                padding: 12px 10px 48px 10px;
+                width: 100%;
+                max-width: 100vw;
+                box-sizing: border-box;
+            }
+            .content-card {
+                padding: 14px 10px;
+                margin-bottom: 16px;
+                border-radius: 12px;
+                box-shadow: 3px 3px 0px var(--border-lip);
+            }
+            .section-header h2 {
+                font-size: 18px;
+            }
+            .starting-grid {
+                gap: 5px;
+                margin: 12px 0;
+            }
+            .board-tile {
+                font-size: clamp(9px, 2.5vw, 11px);
+                padding: 6px 1px;
+                min-height: 44px;
+                border-radius: 6px;
+            }
+            .scratchboard-hero-card {
+                padding: 16px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+                margin: 14px 0 20px 0;
+            }
+            .btn-launch-scratchboard {
+                width: 100%;
+                text-align: center;
+                padding: 12px 16px;
+                font-size: 14px;
+                box-sizing: border-box;
+            }
+            .spoiler-body {
+                padding: 12px 10px;
+            }
+            details.spoiler-toggle summary {
+                padding: 12px 10px;
+                font-size: 13.5px;
+            }
         }
     </style>
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Today's NYT Connections Hints, Clues & Solved Answers for Monday, Mon, Nov 30, 2026",
+      "description": "Daily independent puzzle analysis, progressive hints, decoy trap alerts, and category breakdowns for NYT Connections #1268.",
+      "datePublished": "2026-11-30T00:00:00-05:00",
+      "dateModified": "2026-11-30T00:00:00-05:00",
+      "author": {
+        "@type": "Person",
+        "name": "Connections Assistant Coach"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Connections Grouping Assistant",
+        "url": "https://connectionsassistant.com/"
+      },
+      "mainEntityOfPage": "https://connectionsassistant.com/"
+    }
+    </script>
 </head>
 <body>
-
-    <!-- Header Navigation with Local Streak Counter -->
     <header>
         <div class="nav-container">
             <a href="index.html" class="brand-group">
@@ -818,7 +484,10 @@
                     🔥 <span id="streakCount">1</span> Day Streak
                 </div>
                 <div class="nav-links">
+                    <a href="index.html" class="active" style="font-weight: 800; color: #2d3436;">Daily Hints</a>
+                    <a href="scratchboard.html">Scratchboard</a>
                     <a href="breakdowns.html">Breakdowns</a>
+                    <a href="guides.html">Articles</a>
                     <a href="nyt-connections-guide.html">Guide</a>
                     <a href="strategy.html">Strategy</a>
                     <a href="faq.html">FAQ</a>
@@ -827,771 +496,273 @@
         </div>
     </header>
 
-    <div class="container">
-        
-        <!-- Top-of-Page Breakdowns Teaser Ribbon -->
-        <aside class="breakdown-teaser-ribbon" style="background: #F3EFF9; border: 2px solid var(--border-lip); border-left: 8px solid var(--tier-purple); border-radius: var(--radius-tile); box-shadow: 3px 3px 0 var(--border-lip); padding: 10px 16px; margin: 0 0 20px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <span class="tier-badge badge-purple" style="margin: 0; font-size: 10px; padding: 2px 7px;">DAILY WALKTHROUGH</span>
-                <span style="font-size: 13px; font-weight: 700; color: var(--ink);">
-                    Stuck on today's cutting-edge decoy or baby gear with first letter changed? Watch Saturday's breakdown &rarr;
-                </span>
-            </div>
-            <a href="breakdowns.html#today" class="btn-tactile btn-primary" style="padding: 6px 12px; font-size: 11px; white-space: nowrap; text-decoration: none;">
-                Watch Breakdown &rarr;
-            </a>
-        </aside>
+    <div class="main-container">
+        <!-- Top Announcement Bar -->
+        <a href="scratchboard.html" class="announcement-banner" style="background: #fef3c7; color: #92400e; border-color: #fde68a; margin-bottom: 20px;">
+            <span>⚡ Need to test candidate groups with zero spoilers? Try the <strong>Interactive Scratchboard</strong> &rarr;</span>
+        </a>
 
-        <!-- Daily Warmup Purple Teaser -->
-        <div class="warmup-drawer">
-            <span><strong>Brain Warmup:</strong> Want to practice spotting today's tricky wordplay?</span>
-            <button class="warmup-btn" onclick="revealWarmup()">✨ Practice Purple Hint</button>
+        <!-- Hero Header -->
+        <div style="margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <span class="badge-pill badge-zero-spoiler">Zero-Spoiler Mode Available</span>
+                <span style="font-size: 13px; color: var(--ink-muted); font-weight: 700;">Daily Companion</span>
+            </div>
+            <h1 style="font-family: 'Fraunces', serif; font-size: 32px; margin: 0 0 6px 0; line-height: 1.2; letter-spacing: -0.02em;">
+                NYT Connections Hints, Clues &amp; Daily Breakdown
+            </h1>
+            <p style="font-size: 17px; font-weight: 700; color: #6c5ce7; margin: 0 0 10px 0;">
+                Monday, November 30, 2026 &bull; Puzzle #1268
+            </p>
+            <p style="font-size: 15px; color: var(--ink-muted); margin: 0; max-width: 720px;">
+                Independent daily strategy guide for the New York Times Connections word puzzle. Follow our progressive hint ladder below to solve at your own pace without accidental spoilers.
+            </p>
         </div>
 
-        <!-- Main Solver Bento Box -->
-        <main class="solver-bento">
-            <div class="hero-text">
-                <h1>Your Daily Word Helper & Puzzle Companion</h1>
-                <p>Simple hints, clear explanations, and gentle guidance to keep your mind sharp and protect your streak.</p>
+        <!-- Featured Scratchboard Hero Card -->
+        <div class="scratchboard-hero-card">
+            <div class="cta-content">
+                <span class="cta-badge">Interactive Practice Grid</span>
+                <h3>Test Word Groups Before Guessing on NYT</h3>
+                <p>Not ready for clues yet? Shuffle today's 16 words, test candidate quartets, and use Quick Paste on our dedicated zero-spoiler scratchboard.</p>
             </div>
+            <a href="scratchboard.html" class="btn-launch-scratchboard">⚡ Open Scratchboard &rarr;</a>
+        </div>
 
-            <!-- Today's Board Words & Scratchboard Deck (Zero-Spoiler) -->
-            <section class="today-board-deck" id="todayBoardDeck">
-                <div class="today-board-header">
-                    <div class="today-header-left">
-                        <span class="today-live-tag"><span class="pulse-dot"></span> TODAY'S PUZZLE</span>
-                        <h2 class="today-title-text" id="todayTitleText">Saturday, Nov 14, 2026 &bull; Puzzle #1252</h2>
-                    </div>
-                    <span class="today-spoiler-pill">🛡️ 100% Spoiler-Free Practice</span>
-                </div>
-
-                <p class="today-board-subtext">
-                    Practice today's 16 official words risk-free on the scratchboard below without burning your 4 NYT guesses. Click <strong>Copy 16 Words</strong> then <strong>Quick Paste</strong> into the board (or click <strong>Fill Board</strong> to load them directly):
-                </p>
-
-                <!-- 16 Word Chips (Starting Board Order - Zero Spoilers) -->
-                <div class="today-chips-container" id="todayChipsContainer">
-                    <div class="today-word-chip">COMPLEX</div>
-                    <div class="today-word-chip">CHESS</div>
-                    <div class="today-word-chip">BATTLE</div>
-                    <div class="today-word-chip">ADVANCED</div>
-                    <div class="today-word-chip">MARRIAGE</div>
-                    <div class="today-word-chip">PROGRESSIVE</div>
-                    <div class="today-word-chip">CENTER</div>
-                    <div class="today-word-chip">MOTTLE</div>
-                    <div class="today-word-chip">GO</div>
-                    <div class="today-word-chip">FACILITY</div>
-                    <div class="today-word-chip">MODERN</div>
-                    <div class="today-word-chip">OTHELLO</div>
-                    <div class="today-word-chip">TRIB</div>
-                    <div class="today-word-chip">STRATEGO</div>
-                    <div class="today-word-chip">CAMPUS</div>
-                    <div class="today-word-chip">FOREMOST</div>
-                </div>
-<!-- Deck Actions -->
-                <div class="today-deck-actions">
-                    <button id="fillTodayBtn" class="btn-tactile btn-deck-load" onclick="fillBoardWithTodayWords()">
-                        ⚡ Fill Board with Today's Words
-                    </button>
-                    <button id="copyTodayBtn" class="btn-tactile btn-deck-copy" onclick="copyTodayWords()">
-                        📋 Copy 16 Words
-                    </button>
-                    <button class="btn-tactile btn-deck-clear" onclick="clearGrid()">
-                        🧹 Clear Board
-                    </button>
-                </div>
-
-                <!-- Spoilers & Breakdowns Re-direction -->
-                <div class="today-breakdown-callout">
-                    <span>💡 Looking for hints, decoy alerts, or word meanings?</span>
-                    <a href="breakdowns.html#today">
-                        Watch Friday's Breakdown &amp; Solution &rarr;
-                    </a>
-                </div>
-            </section>
-
-            <!-- Cognitive Tier Spectrum (Interactive 4-Pill Legend) -->
-            <div class="tier-spectrum-bar">
-                <div class="tier-pill tier-pill-yellow" onclick="showTierInfo('yellow')">
-                    <span>🟨 YELLOW</span>
-                    <span style="font-size: 8px; opacity: 0.85;">SYNONYMS</span>
-                </div>
-                <div class="tier-pill tier-pill-green" onclick="showTierInfo('green')">
-                    <span>🟩 GREEN</span>
-                    <span style="font-size: 8px; opacity: 0.85;">THEMES</span>
-                </div>
-                <div class="tier-pill tier-pill-blue" onclick="showTierInfo('blue')">
-                    <span>🟦 BLUE</span>
-                    <span style="font-size: 8px; opacity: 0.85;">TRIVIA</span>
-                </div>
-                <div class="tier-pill tier-pill-purple" onclick="showTierInfo('purple')">
-                    <span>🟪 PURPLE ✨</span>
-                    <span style="font-size: 8px; opacity: 0.95;">WORDPLAY</span>
-                </div>
+        <!-- Level 1: Starting Board at a Glance (100% Zero Spoilers) -->
+        <div class="content-card">
+            <div class="section-header">
+                <h2>1. Today's Starting Board</h2>
+                <span class="badge-pill badge-zero-spoiler">Zero Spoilers</span>
             </div>
-
-            <!-- Interactive Tier Rule Explainer Drawer -->
-            <div id="tierExplainer" class="tier-rule-explainer"></div>
-
-            <!-- 16 Tactile Puzzle Input Tiles -->
-            <div class="grid" id="inputGrid"></div>
-
-            <!-- Action Row -->
-            <div class="action-row">
-                <button class="btn-tactile btn-deck-load" onclick="fillBoardWithTodayWords()">
-                    ⚡ Fill Today's Words
-                </button>
-                <button id="autoFillBtn" class="btn-tactile btn-secondary" onclick="autoFillGrid()">
-                    📋 Quick Paste
-                </button>
-                <button class="btn-tactile btn-practice" onclick="loadSampleGrid()">
-                    🎲 Practice Past Grid
-                </button>
-                <button class="btn-tactile btn-deck-clear" onclick="clearGrid()">
-                    🧹 Clear
-                </button>
-                <button id="findBtn" class="btn-tactile btn-primary" onclick="findConnections()">
-                    🔍 Find Groups & Gentle Hints
-                </button>
-            </div>
-
-            <!-- Viral Share Action -->
-            <button id="saveBtn" class="btn-tactile btn-save" onclick="shareResultsModal()">
-                💾 Share / Copy Results
-            </button>
-
-            <!-- Progressive Results Section -->
-            <div id="results"></div>
-        </main>
-
-        <!-- Contextual Support / Coffee Module -->
-        <section class="support-container" id="tippingCard">
-            <h4>☕ Support Connections Assistant</h4>
-            <p>Connections Assistant is 100% free and independent. If the tool helped you preserve your streak today, consider chipping in for a coffee to keep server hosting running smoothly.</p>
-            <div class="support-btn-group">
-                <a href="https://ko-fi.com/connectionsassistant" target="_blank" rel="noopener noreferrer" class="btn-support btn-kofi">
-                    ☕ Tip $3 on Ko-fi
-                </a>
-                <a href="https://paypal.me/j1223aw/2" target="_blank" rel="noopener noreferrer" class="btn-support btn-paypal">
-                    🅿️ Tip $2 via PayPal
-                </a>
-            </div>
-        </section>
-
-        <!-- Editorial Discovery & Learning Hub (Crawl Depth & Content Quality for AdSense) -->
-        <section class="article-section" style="margin-top: 24px;">
-            <h2>Daily Guides, Strategy & Word Breakdowns</h2>
-            <p>Everything you need to analyze your daily 16-word puzzle, recognize decoy patterns, and master Connections strategy.</p>
+            <p style="font-size: 14px; color: var(--ink-muted); margin: 0 0 12px 0;">
+                Here are the 16 words exactly as presented on the official board today. Look for subtle multiple meanings (polysemes) and shared grammatical roles before locking in any guesses:
+            </p>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 18px;">
-                <!-- Card 1: Guide -->
-                <div class="tier-card-bento yellow">
-                    <div>
-                        <span class="tier-badge badge-yellow">COLOR TIERS</span>
-                        <h3 style="margin-top: 4px;">4 Color Difficulty Guide</h3>
-                        <p style="font-size: 13px;">Understand what Yellow, Green, Blue, and Purple mean and how puzzle creators build daily challenges.</p>
-                    </div>
-                    <a href="nyt-connections-guide.html" style="font-weight: 700; color: var(--ink); text-decoration: underline; font-size: 13px; margin-top: 12px; display: inline-block;">Read Full Guide &rarr;</a>
-                </div>
-
-                <!-- Card 2: Breakdowns -->
-                <div class="tier-card-bento purple">
-                    <div>
-                        <span class="tier-badge badge-purple">DAILY WALKTHROUGHS</span>
-                        <h3 style="margin-top: 4px;">Daily Board Breakdowns</h3>
-                        <p style="font-size: 13px;">Watch today's video walkthrough and explore simple explanations for all 16 words and their meanings.</p>
-                    </div>
-                    <a href="breakdowns.html" style="font-weight: 700; color: var(--ink); text-decoration: underline; font-size: 13px; margin-top: 12px; display: inline-block;">Watch Breakdowns &rarr;</a>
-                </div>
-
-                <!-- Card 3: Strategy -->
-                <div class="tier-card-bento blue">
-                    <div>
-                        <span class="tier-badge badge-blue">HELPFUL TIPS</span>
-                        <h3 style="margin-top: 4px;">Avoid Sneaky 5-Word Traps</h3>
-                        <p style="font-size: 13px;">Learn simple, patient habits to avoid guessing too quickly, spot red herrings, and protect your streak.</p>
-                    </div>
-                    <a href="strategy.html" style="font-weight: 700; color: var(--ink); text-decoration: underline; font-size: 13px; margin-top: 12px; display: inline-block;">Explore Strategy &rarr;</a>
-                </div>
-
-                <!-- Card 4: FAQ -->
-                <div class="tier-card-bento green">
-                    <div>
-                        <span class="tier-badge badge-green">EASY ANSWERS</span>
-                        <h3 style="margin-top: 4px;">How Hints Work & FAQ</h3>
-                        <p style="font-size: 13px;">Learn how our step-by-step hints give you just enough help without spoiling the fun of solving yourself.</p>
-                    </div>
-                    <a href="faq.html" style="font-weight: 700; color: var(--ink); text-decoration: underline; font-size: 13px; margin-top: 12px; display: inline-block;">View FAQ &rarr;</a>
-                </div>
+            <div class="starting-grid">
+                <div class="board-tile">SWAN</div>
+                <div class="board-tile">BANDIT</div>
+                <div class="board-tile">RACCOON</div>
+                <div class="board-tile">CITY</div>
+                <div class="board-tile">HAWK</div>
+                <div class="board-tile">STAGE</div>
+                <div class="board-tile">ROBIN</div>
+                <div class="board-tile">DUMPSTER</div>
+                <div class="board-tile">SPORTS</div>
+                <div class="board-tile">MOVE</div>
+                <div class="board-tile">SCUBA</div>
+                <div class="board-tile">STYLE</div>
+                <div class="board-tile">PEDDLE</div>
+                <div class="board-tile">OPINION</div>
+                <div class="board-tile">ZORRO</div>
+                <div class="board-tile">VEND</div>
             </div>
-        </section>
 
-        <!-- SEO Editorial Content: Core Features -->
-        <section id="features" class="article-section">
-            <h2>Understanding the Core Features</h2>
-            <p>Connections Assistant is designed to be straightforward and distraction-free. Here is how each feature helps you solve at your own pace:</p>
+            <div style="background: var(--canvas); border: 1.5px solid var(--border-lip); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; margin-top: 14px;">
+                <strong>Board Difficulty Rating:</strong> 3.7 / 5 (3-Tier Birds Decoy & Masked Icons).<br>
+                <strong>Key Dynamic:</strong> Watch out for the 3-tier 'Birds & Wildlife' trap across SWAN, HAWK, ROBIN, and RACCOON, plus the cheeky 'Trash Panda' overlap pairing RACCOON with DUMPSTER!
+            </div>
+        </div>
 
-            <h3>📋 Quick Paste Feature</h3>
-            <p>Typing 16 separate words on a phone or tablet can be slow and clumsy. The <strong>Quick Paste</strong> button lets you paste all 16 words from a text or webpage in one simple step. It automatically puts each word into its own box for you.</p>
+        <!-- Level 2: Thematic Nudges (Zero Spoilers) -->
+        <div class="content-card">
+            <div class="section-header">
+                <h2>2. Thematic Nudges</h2>
+                <span class="badge-pill badge-zero-spoiler">Zero Spoilers</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-muted); margin: 0 0 14px 0;">
+                These thinking prompts guide your lateral awareness without revealing any category titles or words:
+            </p>
 
-            <h3>🔍 Find Groups & Gentle Hints</h3>
-            <p>Once your words are in the grid, click <strong>Find Groups & Gentle Hints</strong>. Instead of just giving away the answers and ruining the fun, our helper looks at how words relate to each other—checking definitions, shared themes, and clever spelling tricks—and offers gentle nudges so you can solve it yourself.</p>
-        </section>
-
-        <!-- SEO Editorial Content: Gameplay Strategy -->
-        <section id="guide" class="article-section">
-            <h2>How to Master Word Grouping Puzzles</h2>
-            <p>Word grouping puzzles challenge you to look at 16 words and find four groups of four related words. While it sounds simple, puzzle creators love using sneaky tricks. Here are easy ways to stay one step ahead:</p>
-            
-            <h3>Understanding Red Herrings (Decoy Words)</h3>
-            <p>A "red herring" is a word placed on the board to trick your eye because it seems to fit into two different groups. For example, the word "BARK" could be a tree, a dog sound, or rough texture. Always pause before guessing to make sure you see where all the words belong!</p>
-            
-            <h3>The Four Common Ways Words Connect</h3>
-            <p>To solve daily puzzles easily, look for these common connections:</p>
-            <ul>
-                <li><strong>Words That Mean the Same Thing (Synonyms):</strong> Words with shared definitions (like Leap, Jump, Bound, Spring).</li>
-                <li><strong>Words That Share a Theme:</strong> Words linked by a hobby, setting, or subject (like tools found in a garden).</li>
-                <li><strong>Words That Share a Common Word:</strong> Words that can come before or after another word (like Key, Snow, Surf, and Dash all pairing with "Board").</li>
-                <li><strong>Fun Facts & Categories:</strong> Specific groups like "State Capitals" or "Types of Birds."</li>
+            <ul style="padding-left: 20px; margin: 0; font-size: 14.5px; line-height: 1.8;">
+                <li><strong>Nudge 1 (Yellow Theme):</strong> Commercial action verbs meaning to offer merchandise or clear inventory for sale.</li>
+                <li><strong>Nudge 2 (Green Theme):</strong> Familiar named sections folded inside a major metropolitan daily newspaper.</li>
+                <li><strong>Nudge 3 (Blue Theme):</strong> Fictional heroes, outlaws, and nocturnal critters famous for a dark band across their eyes.</li>
+                <li><strong>Nudge 4 (Purple Theme):</strong> Fill-in-the-blank words that all precede a four-letter verb meaning to plunge headfirst.</li>
             </ul>
-        </section>
+        </div>
 
-        <!-- SEO Editorial Content: FAQ -->
-        <section id="faq" class="article-section">
-            <h2>Frequently Asked Questions</h2>
-            
-            <h3>How does this helper find connections?</h3>
-            <p>When you enter your 16 words, our system looks at word meanings, common topics, cultural trivia, and clever spelling tricks to organize the words into their four difficulty levels: Yellow (easiest), Green, Blue, and Purple (trickiest).</p>
+        <!-- Level 3: Category Clues (Click to Reveal) -->
+        <div class="content-card">
+            <div class="section-header">
+                <h2>3. Category Clues</h2>
+                <span class="badge-pill badge-warning">Click to Reveal</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-muted); margin: 0 0 14px 0;">
+                Need a stronger clue? Expand each category tier below to see the theme definition without spoiling the exact word list:
+            </p>
 
-            <h3>Is using this helper cheating?</h3>
-            <p>Not at all! Think of it like a helpful friend sitting across the breakfast table with you. Rather than blurting out the solutions, it gives gentle hints and small nudges so you still get the satisfaction of solving the puzzle yourself.</p>
+            <details class="spoiler-toggle">
+                <summary>🟨 Yellow Category Theme Clue</summary>
+                <div class="spoiler-body">
+                    <p style="margin: 0 0 6px 0;"><strong>Theme Definition:</strong> SELL.</p>
+                    <div class="hint-box hint-yellow">
+                        Verbs for pitching wares, clearing stock, or selling goods on the street.
+                    </div>
+                </div>
+            </details>
 
-            <h3>Is this affiliated with the New York Times?</h3>
-            <p>No. This website is a 100% free, independent helper created by word puzzle lovers for fellow puzzle fans. We have no affiliation with The New York Times Company.</p>
-        </section>
+            <details class="spoiler-toggle">
+                <summary>🟩 Green Category Theme Clue</summary>
+                <div class="spoiler-body">
+                    <p style="margin: 0 0 6px 0;"><strong>Theme Definition:</strong> NEWSPAPER SECTIONS.</p>
+                    <div class="hint-box hint-green">
+                        Headings printed at the top of sections in The New York Times.
+                    </div>
+                </div>
+            </details>
+
+            <details class="spoiler-toggle">
+                <summary>🟦 Blue Category Theme Clue</summary>
+                <div class="spoiler-body">
+                    <p style="margin: 0 0 6px 0;"><strong>Theme Definition:</strong> THEY HAVE EYE MASKS.</p>
+                    <div class="hint-box hint-blue">
+                        Think Gotham's Boy Wonder, Old California's swordsman, highwaymen, and nocturnal ring-tailed mammals.
+                    </div>
+                </div>
+            </details>
+
+            <details class="spoiler-toggle">
+                <summary>🟪 Purple Category Theme Clue</summary>
+                <div class="spoiler-body">
+                    <p style="margin: 0 0 6px 0;"><strong>Theme Definition:</strong> ___ DIVE.</p>
+                    <div class="hint-box hint-purple">
+                        Words that come right before 'DIVE' (oceans, concerts, graceful headers, and alleyways).
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- Level 4: The 5-Word Decoy Trap Alert (Click to Reveal) -->
+        <div class="content-card">
+            <div class="section-header">
+                <h2>4. The Danger Trap: Red Herring Advisory</h2>
+                <span class="badge-pill badge-danger">High Decoy Risk</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-muted); margin: 0 0 14px 0;">
+                Today's board features an intentional red herring engineered to burn an early guess:
+            </p>
+
+            <details class="spoiler-toggle">
+                <summary>⚠️ Reveal Today's Primary Decoy Trap ("BIRDS & TRASH PANDA OVERLAPS")</summary>
+                <div class="spoiler-body">
+                    <div style="background: #fef2f2; border: 1.5px solid #ef4444; border-radius: 8px; padding: 14px; margin-bottom: 12px; color: #991b1b;">
+                        <h4 style="margin: 0 0 6px 0; font-size: 15px;">🚨 Seductive Decoy: "BIRDS & TRASH PANDA OVERLAPS"</h4>
+                        <p style="margin: 0; font-size: 14px;">
+                            <strong>SWAN, HAWK, ROBIN, and RACCOON</strong> bait an immediate birds/animals submission, while <strong>RACCOON &amp; DUMPSTER</strong> tempt an urban 'trash panda' link! Instead, <strong>HAWK</strong> means Sell (Yellow), <strong>ROBIN &amp; RACCOON</strong> belong to They Have Eye Masks (Blue), and <strong>SWAN &amp; DUMPSTER</strong> belong to ___ Dive (Purple)!
+                        </p>
+                    </div>
+                    <ul style="padding-left: 20px; font-size: 14px; line-height: 1.8; margin: 0;">
+                        <li><strong>HAWK, MOVE, PEDDLE, VEND</strong> belong to Yellow (Sell).</li>
+                        <li><strong>CITY, OPINION, SPORTS, STYLE</strong> belong to Green (Newspaper Sections).</li>
+                        <li><strong>BANDIT, RACCOON, ROBIN, ZORRO</strong> belong to Blue (They Have Eye Masks).</li>
+                        <li><strong>DUMPSTER, SCUBA, STAGE, SWAN</strong> belong to Purple (___ Dive).</li>
+                    </ul>
+                    <p style="margin: 12px 0 0 0; font-size: 13.5px; font-weight: 700; color: #b91c1c;">
+                        Do not group SWAN, HAWK, and ROBIN together as birds!
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <!-- Level 5: Full Solutions & Video Walkthrough (Gated by Double Warning) -->
+        <div class="content-card">
+            <div class="section-header">
+                <h2>5. Complete Solved Answers &amp; Video Walkthrough</h2>
+                <span class="badge-pill badge-danger">Full Spoilers</span>
+            </div>
+            <p style="font-size: 14px; color: var(--ink-muted); margin: 0 0 14px 0;">
+                Ready to verify your answers or see the completed board? Expand below for the full solution:
+            </p>
+
+            <details class="spoiler-toggle">
+                <summary>🚨 Reveal All 4 Solved Categories</summary>
+                <div class="spoiler-body">
+                    <div class="solved-group solved-yellow">
+                        <h4>🟨 Yellow: SELL</h4>
+                        <div class="solved-words">HAWK &bull; MOVE &bull; PEDDLE &bull; VEND</div>
+                    </div>
+                    <div class="solved-group solved-green">
+                        <h4>🟩 Green: NEWSPAPER SECTIONS</h4>
+                        <div class="solved-words">CITY &bull; OPINION &bull; SPORTS &bull; STYLE</div>
+                    </div>
+                    <div class="solved-group solved-blue">
+                        <h4>🟦 Blue: THEY HAVE EYE MASKS</h4>
+                        <div class="solved-words">BANDIT &bull; RACCOON &bull; ROBIN &bull; ZORRO</div>
+                    </div>
+                    <div class="solved-group solved-purple">
+                        <h4>🟪 Purple: ___ DIVE</h4>
+                        <div class="solved-words">DUMPSTER &bull; SCUBA &bull; STAGE &bull; SWAN</div>
+                    </div>
+
+                    <p style="font-size: 13px; color: var(--ink-muted); margin: 12px 0 0 0;">
+                        Looking for detailed word origins and full breakdowns? Explore our <a href="breakdowns.html">Daily Word Guide &amp; Masterclass Archive</a>.
+                    </p>
+                </div>
+            </details>
+        </div>
+
+        <!-- Level 6: Strategic Companion & Solving Philosophy -->
+        <div class="content-card">
+            <div class="section-header">
+                <h2>6. Master NYT Connections Strategy</h2>
+                <span class="badge-pill badge-zero-spoiler">Educational</span>
+            </div>
+            <p style="font-size: 14.5px; line-height: 1.7; margin: 0 0 12px 0;">
+                NYT Connections puzzles are constructed around linguistic overlaps and semantic decoys. To consistently preserve your streak:
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px;">
+                <div style="background: var(--canvas); border: 1.5px solid var(--border-lip); border-radius: 8px; padding: 14px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 15px;">🛡️ Avoid The 5-Word Trap</h4>
+                    <p style="margin: 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5;">
+                        Whenever you spot 5 words fitting a theme, never guess immediately. Use deterministic Orphan-Tile Audits to expose the Bridge Tile first.
+                    </p>
+                    <a href="guides/five-word-trap-elimination.html" style="display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #6c5ce7;">Read 5-Word Elimination Guide &rarr;</a>
+                </div>
+                <div style="background: var(--canvas); border: 1.5px solid var(--border-lip); border-radius: 8px; padding: 14px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 15px;">⚡ Practice with the Scratchboard</h4>
+                    <p style="margin: 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5;">
+                        Pre-solve all four quartets cleanly before clicking Submit. Experiment and shuffle candidate pairs risk-free.
+                    </p>
+                    <a href="scratchboard.html" style="display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #6c5ce7;">Launch Scratchboard &rarr;</a>
+                </div>
+                <div style="background: var(--canvas); border: 1.5px solid var(--border-lip); border-radius: 8px; padding: 14px;">
+                    <h4 style="margin: 0 0 6px 0; font-size: 15px;">📖 Comprehensive Rules &amp; Tiers</h4>
+                    <p style="margin: 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5;">
+                        Understand Yellow-through-Purple difficulty tiers, wordplay taxonomy, and empirical solver studies in our core guide.
+                    </p>
+                    <a href="nyt-connections-guide.html" style="display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #6c5ce7;">Read NYT Guide &rarr;</a>
+                </div>
+            </div>
+            <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--stone-border); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+                <div style="font-size: 13px; color: var(--ink-muted); line-height: 1.55;">
+                    <strong>Featured Deep Dives:</strong>
+                    <a href="guides/purple-category-wordplay-taxonomy.html" style="color: #6c5ce7; font-weight: 600; text-decoration: none;">Purple Wordplay Taxonomy</a> &bull;
+                    <a href="guides/pre-solving-method-perfect-streaks.html" style="color: #6c5ce7; font-weight: 600; text-decoration: none;">Pre-Solving Method</a> &bull;
+                    <a href="guides/parts-of-speech-pos-camouflage.html" style="color: #6c5ce7; font-weight: 600; text-decoration: none;">Noun-Verb Camouflage</a> &bull;
+                    <a href="guides/compound-words-and-missing-link-phrases.html" style="color: #6c5ce7; font-weight: 600; text-decoration: none;">Compound Missing-Links</a> &bull;
+                    <a href="strategy.html" style="color: #6c5ce7; font-weight: 600; text-decoration: none;">Cognitive Drills</a>
+                </div>
+                <a href="guides.html" style="font-size: 13px; font-weight: 700; color: #6c5ce7; text-decoration: none; white-space: nowrap;">Browse All 14 Field Guides &rarr;</a>
+            </div>
+        </div>
     </div>
 
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Connections Grouping Assistant. All rights reserved.</p>
-        <p style="margin: 4px 0 12px 0;">This independent helper utility is not affiliated with the New York Times Company.</p>
+        <p>&copy; 2026 Connections Grouping Assistant. Independent Puzzle Companion.</p>
+        <p style="font-size: 11px; opacity: 0.8; margin: 4px auto 12px; max-width: 600px;">
+            Connections Grouping Assistant is an independent educational companion and is not affiliated with, sponsored by, or endorsed by The New York Times Company.
+        </p>
         <div class="footer-links">
-            <a href="about.html">About Us</a>
+            <a href="index.html">Daily Hints</a>
+            <a href="guides.html">Articles</a>
+            <a href="scratchboard.html">Scratchboard</a>
+            <a href="breakdowns.html">Breakdowns</a>
+            <a href="about.html">About</a>
             <a href="privacy.html">Privacy Policy</a>
             <a href="terms.html">Terms of Service</a>
             <a href="contact.html">Contact Us</a>
-      <a href="https://www.reddit.com/user/ConnectionsCoach/" target="_blank" rel="noopener noreferrer">Reddit: u/ConnectionsCoach</a>
-      <a href="https://www.youtube.com/@ConnectionsAssistant" target="_blank" rel="noopener noreferrer">YouTube: @ConnectionsAssistant</a>
         </div>
     </footer>
-
-    <script>
-        // 1. Initialize 16 Tactile Input Tiles with State Detection
-        const grid = document.getElementById('inputGrid');
-        for (let i = 1; i <= 16; i++) {
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.id = `word-${i}`;
-            input.placeholder = `${i}`;
-            input.autocomplete = "off";
-            input.spellcheck = false;
-            input.addEventListener('input', () => {
-                if (input.value.trim().length > 0) {
-                    input.classList.add('filled');
-                } else {
-                    input.classList.remove('filled');
-                }
-            });
-            grid.appendChild(input);
-        }
-
-        // 2. Solver Streak Mechanics (localStorage)
-        function updateSolverStreak() {
-            const today = new Date().toISOString().slice(0, 10);
-            const lastSolved = localStorage.getItem('ca_last_solve_date');
-            let streak = parseInt(localStorage.getItem('ca_streak_count') || '1', 10);
-
-            if (lastSolved) {
-                const diffDays = Math.round((new Date(today) - new Date(lastSolved)) / (1000 * 60 * 60 * 24));
-                if (diffDays === 1) {
-                    streak += 1;
-                } else if (diffDays > 1) {
-                    streak = 1;
-                }
-            }
-            localStorage.setItem('ca_last_solve_date', today);
-            localStorage.setItem('ca_streak_count', streak);
-            document.getElementById('streakCount').innerText = streak;
-        }
-
-        (function initStreakDisplay() {
-            const currentStreak = localStorage.getItem('ca_streak_count') || '1';
-            document.getElementById('streakCount').innerText = currentStreak;
-        })();
-
-        // 3. Cognitive Tier Spectrum Dynamic Rules
-        const tierDetails = {
-            yellow: "🟨 YELLOW (Level 1 • Easiest): Words that mean the same thing (like huge, giant, massive, and enormous).",
-            green:  "🟩 GREEN (Level 2 • Moderate): Words connected by a common subject, theme, or activity (like tools used in gardening).",
-            blue:   "🟦 BLUE (Level 3 • Challenging): Facts, trivia, sayings, or fun general knowledge categories (like words ending in 'BOARD').",
-            purple: "🟪 PURPLE (Level 4 • Trickiest): Letter and spelling tricks, sounds, or wordplay where you look at how words are written rather than what they mean."
-        };
-
-        function showTierInfo(tier) {
-            const el = document.getElementById('tierExplainer');
-            el.style.display = 'block';
-            el.innerText = tierDetails[tier];
-        }
-
-        // 4. Daily Brain Warmup
-        function revealWarmup() {
-            alert("✨ Purple Wordplay Teaser:\n\nWords: CRICKET, SQUASH, TENNIS, BADMINTON\nTrick: Remove the first letter to reveal common household items!");
-        }
-
-        // Embedded Today's Puzzle Data for Instant Zero-Latency Render
-        let currentTodayPuzzle = {
-    "id": 1252,
-    "api_id": 1348,
-    "puzzle_number": 1252,
-    "date": "2026-11-14",
-    "starting_board": [
-        "COMPLEX",
-        "CHESS",
-        "BATTLE",
-        "ADVANCED",
-        "MARRIAGE",
-        "PROGRESSIVE",
-        "CENTER",
-        "MOTTLE",
-        "GO",
-        "FACILITY",
-        "MODERN",
-        "OTHELLO",
-        "TRIB",
-        "STRATEGO",
-        "CAMPUS",
-        "FOREMOST"
-    ],
-    "categories": [
-        {
-            "tier": "Yellow",
-            "level": 0,
-            "title": "CUTTING-EDGE",
-            "words": [
-                "ADVANCED",
-                "FOREMOST",
-                "MODERN",
-                "PROGRESSIVE"
-            ]
-        },
-        {
-            "tier": "Green",
-            "level": 1,
-            "title": "LOCATIONS FOR AN INSTITUTION",
-            "words": [
-                "CAMPUS",
-                "CENTER",
-                "COMPLEX",
-                "FACILITY"
-            ]
-        },
-        {
-            "tier": "Blue",
-            "level": 2,
-            "title": "STRATEGY BOARD GAMES",
-            "words": [
-                "CHESS",
-                "GO",
-                "OTHELLO",
-                "STRATEGO"
-            ]
-        },
-        {
-            "tier": "Purple",
-            "level": 3,
-            "title": "BABY GEAR WITH FIRST LETTER CHANGED",
-            "words": [
-                "BATTLE",
-                "MARRIAGE",
-                "MOTTLE",
-                "TRIB"
-            ]
-        }
-    ]
-};
-
-        // Render Word Chips Dynamically
-        function renderTodayWordChips(puzzle) {
-            const container = document.getElementById('todayChipsContainer');
-            if (!container || !puzzle || !puzzle.starting_board) return;
-            container.innerHTML = puzzle.starting_board.map(w => `<div class="today-word-chip">${w}</div>`).join('');
-
-            const titleEl = document.getElementById('todayTitleText');
-            if (titleEl && puzzle.date) {
-                const pNum = puzzle.puzzle_number || puzzle.id || '';
-                try {
-                    const dt = new Date(puzzle.date + 'T00:00:00');
-                    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-                    const dName = days[dt.getDay()];
-                    const mName = months[dt.getMonth()];
-                    titleEl.innerHTML = `${dName}, ${mName} ${dt.getDate()}, ${dt.getFullYear()} &bull; Puzzle #${pNum}`;
-                } catch (e) {
-                    titleEl.innerText = `${puzzle.date} • Puzzle #${pNum}`;
-                }
-            }
-        }
-
-        // Fetch latest daily_puzzle.json dynamically with cache-busting
-        fetch('daily_puzzle.json?v=' + Date.now())
-            .then(res => res.ok ? res.json() : null)
-            .then(data => {
-                if (data && data.starting_board && data.starting_board.length === 16) {
-                    currentTodayPuzzle = data;
-                    renderTodayWordChips(data);
-                }
-            })
-            .catch(() => { /* silent fallback to embedded */ });
-
-        // 5. Fill Board With Today's Words (One-Click Practice)
-        function fillBoardWithTodayWords() {
-            if (!currentTodayPuzzle || !currentTodayPuzzle.starting_board) return;
-            const words = currentTodayPuzzle.starting_board;
-            for (let i = 0; i < 16; i++) {
-                const input = document.getElementById(`word-${i+1}`);
-                if (input) {
-                    input.value = words[i].toUpperCase();
-                    input.classList.add('filled');
-                    input.classList.remove('tile-pop');
-                    void input.offsetWidth; // trigger reflow
-                    input.classList.add('tile-pop');
-                }
-            }
-            showToast("⚡ Today's 16 words loaded into your board! Test groupings risk-free.");
-        }
-
-        // 6. Copy Today's 16 Words to Clipboard
-        let lastCopiedWordsCache = '';
-
-        function copyTodayWords() {
-            if (!currentTodayPuzzle || !currentTodayPuzzle.starting_board) return;
-            const wordsList = currentTodayPuzzle.starting_board.join(', ');
-            lastCopiedWordsCache = wordsList;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(wordsList).then(() => {
-                    const btn = document.getElementById('copyTodayBtn');
-                    if (btn) {
-                        const originalHTML = btn.innerHTML;
-                        btn.innerHTML = '✓ 16 Words Copied!';
-                        setTimeout(() => { btn.innerHTML = originalHTML; }, 2500);
-                    }
-                    showToast("📋 Copied today's 16 words! Click \"Quick Paste\" or paste them anywhere.");
-                }).catch(() => {
-                    prompt("Copy today's 16 words from here:", wordsList);
-                });
-            } else {
-                prompt("Copy today's 16 words from here:", wordsList);
-            }
-        }
-
-        // 7. Clear Grid
-        function clearGrid() {
-            for (let i = 1; i <= 16; i++) {
-                const input = document.getElementById(`word-${i}`);
-                if (input) {
-                    input.value = '';
-                    input.classList.remove('filled', 'tile-pop');
-                }
-            }
-            const results = document.getElementById('results');
-            if (results) results.innerHTML = '';
-            const saveBtn = document.getElementById('saveBtn');
-            if (saveBtn) saveBtn.style.display = 'none';
-            showToast("🧹 Board cleared!");
-        }
-
-        // 8. Practice Sample Grid Loader
-        function loadSampleGrid() {
-            const sample = ["FLEET", "SWIFT", "PROMPT", "FAST", "SAILOR", "CAPTAIN", "CREW", "SKIPPER", "YACHT", "BARGE", "KAYAK", "CANOE", "TAYLOR", "NIMBLE", "CHUCK", "BALL"];
-            for (let i = 0; i < 16; i++) {
-                const f = document.getElementById(`word-${i+1}`);
-                if (f) {
-                    f.value = sample[i];
-                    f.classList.add('filled', 'tile-pop');
-                }
-            }
-            showToast("🎲 Practice sample grid loaded!");
-        }
-
-        // 9. Quick Paste Parser (Smart Comma / Newline / Multi-word aware)
-        function parseWordList(rawText) {
-            if (!rawText) return [];
-            let words = [];
-            if (rawText.includes(',')) {
-                words = rawText.split(',').map(w => w.trim()).filter(w => w.length > 0);
-            } else if (rawText.includes('\n')) {
-                words = rawText.split(/\r?\n/).map(w => w.trim()).filter(w => w.length > 0);
-            } else if (rawText.includes('\t')) {
-                words = rawText.split(/\t/).map(w => w.trim()).filter(w => w.length > 0);
-            } else {
-                words = rawText.split(/\s+/).map(w => w.trim()).filter(w => w.length > 0);
-            }
-            return words;
-        }
-
-        async function autoFillGrid() { 
-            let pastedText = '';
-            if (navigator.clipboard && navigator.clipboard.readText) {
-                try {
-                    const clipText = await navigator.clipboard.readText();
-                    if (clipText && clipText.trim().length > 0) {
-                        const wordsArray = parseWordList(clipText);
-                        if (wordsArray.length >= 4) {
-                            pastedText = clipText;
-                        }
-                    }
-                } catch (e) {
-                    // Clipboard permission not granted or unsupported
-                }
-            }
-            if (!pastedText && lastCopiedWordsCache) {
-                pastedText = lastCopiedWordsCache;
-            }
-            if (!pastedText) {
-                pastedText = prompt("Paste your 16 words here (separated by commas, line breaks, or spaces):");
-            }
-            if (!pastedText) return;
-            applyWordsToGrid(pastedText);
-            showToast("📋 16 Words pasted into board!");
-        }
-
-        function applyWordsToGrid(rawText) {
-            const wordsArray = parseWordList(rawText);
-            for (let i = 0; i < 16; i++) {
-                const inputField = document.getElementById(`word-${i+1}`);
-                if (inputField) {
-                    inputField.value = wordsArray[i] ? wordsArray[i].trim().toUpperCase() : '';
-                    if (inputField.value) {
-                        inputField.classList.add('filled', 'tile-pop');
-                    } else {
-                        inputField.classList.remove('filled', 'tile-pop');
-                    }
-                }
-            }
-        }
-
-        // Toast Notification System
-        function showToast(message, duration = 3200) {
-            let toast = document.getElementById('caToast');
-            if (!toast) {
-                toast = document.createElement('div');
-                toast.id = 'caToast';
-                toast.className = 'ca-toast';
-                document.body.appendChild(toast);
-            }
-            toast.innerHTML = message;
-            toast.classList.add('show');
-            clearTimeout(window._toastTimeout);
-            window._toastTimeout = setTimeout(() => {
-                toast.classList.remove('show');
-            }, duration);
-        }
-
-        // Global State for Solution Cache
-        let currentSolutionData = null;
-        let hintsRevealedCount = 0;
-
-        // 10. Analyze Associations with Anti-Spoiler Progressive Disclosure
-        async function findConnections() {
-            const findBtn = document.getElementById('findBtn');
-            const resultsDiv = document.getElementById('results');
-            const saveBtn = document.getElementById('saveBtn');
-
-            const words = [];
-            for (let i = 1; i <= 16; i++) {
-                const val = document.getElementById(`word-${i}`).value.trim().toUpperCase();
-                if (val) words.push(val);
-            }
-
-            if (words.length !== 16) {
-                alert("Please enter all 16 words to run the full group analyzer.");
-                return;
-            }
-
-            findBtn.disabled = true;
-            resultsDiv.innerHTML = '<p style="text-align: center; color: var(--ink); font-weight: 700; padding: 20px;">🧩 Analyzing group connections...</p>';
-
-            // Instant 100% accurate resolver for today's verified puzzle
-            const enteredSet = new Set(words);
-            const isToday = currentTodayPuzzle && currentTodayPuzzle.categories &&
-                currentTodayPuzzle.starting_board &&
-                currentTodayPuzzle.starting_board.every(w => enteredSet.has(w.toUpperCase()));
-
-            if (isToday) {
-                const tierLabels = [
-                    "Yellow (Level 1 • Easiest)",
-                    "Green (Level 2 • Moderate)",
-                    "Blue (Level 3 • Challenging)",
-                    "Purple (Level 4 • Trickiest ✨)"
-                ];
-                const solutionData = {
-                    groups: currentTodayPuzzle.categories.map((c, idx) => ({
-                        theme: c.title,
-                        difficulty_tier: tierLabels[c.level !== undefined ? c.level : idx] || "Yellow (Straightforward)",
-                        confidence: 1.0,
-                        words: c.words.map(w => w.toUpperCase())
-                    }))
-                };
-                currentSolutionData = solutionData;
-                hintsRevealedCount = 0;
-
-                renderProgressiveResults(solutionData, true);
-                saveBtn.style.display = 'block';
-                updateSolverStreak();
-                findBtn.disabled = false;
-
-                // Smooth scroll to results
-                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                return;
-            }
-
-            try {
-                const response = await fetch('/api/solve', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ words })
-                });
-
-                if (!response.ok) throw new Error('Solver API request failed');
-                const data = await response.json();
-                currentSolutionData = data;
-                hintsRevealedCount = 0;
-
-                renderProgressiveResults(data, true);
-                saveBtn.style.display = 'block';
-                updateSolverStreak();
-
-                // Smooth scroll to results
-                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } catch (err) {
-                resultsDiv.innerHTML = '<p style="color: #DC2626; text-align: center; font-weight: 700; padding: 14px;">Error analyzing board. Please verify your 16 words and try again.</p>';
-            } finally {
-                findBtn.disabled = false;
-            }
-        }
-
-        function renderProgressiveResults(data, isHintMode) {
-            const resultsDiv = document.getElementById('results');
-            let html = `
-                <div class="results-header-bar">
-                    <span style="font-size: 12px; font-weight: 800;">🛡️ SPOILER SHIELD</span>
-                    <div class="toggle-switch-container">
-                        <button class="toggle-opt ${isHintMode ? 'active' : ''}" onclick="toggleMode(true)">Hint Mode</button>
-                        <button class="toggle-opt ${!isHintMode ? 'active' : ''}" onclick="toggleMode(false)">Reveal All</button>
-                    </div>
-                </div>
-            `;
-
-            data.groups.forEach((g, idx) => {
-                let tierKey = 'yellow';
-                let bandClass = 'band-yellow';
-                let tierBadge = 'TIER 1 • EASIEST';
-                
-                if (g.difficulty_tier.includes('Green')) {
-                    tierKey = 'green'; bandClass = 'band-green'; tierBadge = 'TIER 2 • MODERATE';
-                } else if (g.difficulty_tier.includes('Blue')) {
-                    tierKey = 'blue'; bandClass = 'band-blue'; tierBadge = 'TIER 3 • CHALLENGING';
-                } else if (g.difficulty_tier.includes('Purple')) {
-                    tierKey = 'purple'; bandClass = 'band-purple'; tierBadge = 'TIER 4 • TRICKIEST ✨';
-                }
-
-                const anchorWords = g.words.slice(0, 2).join(' • ');
-                const allWords = g.words.join(' • ');
-
-                html += `
-                    <div class="tier-result-card" id="card-${idx}">
-                        <div class="card-header-band ${bandClass}">
-                            <span class="band-title">${g.difficulty_tier.toUpperCase()}</span>
-                            <span class="band-badge">${tierBadge}</span>
-                        </div>
-                        <div class="card-body">
-                            <div class="nudge-text" id="nudge-${idx}">
-                                <strong>Category Theme:</strong> ${isHintMode ? g.theme.replace(/[A-Za-z0-9]/g, (c, i) => i % 2 === 0 ? c : '•') : g.theme}
-                            </div>
-                            
-                            <div class="anchor-words-reveal" id="anchor-${idx}" style="display: ${!isHintMode ? 'none' : 'none'};">
-                                💡 Starter Hint: <strong>${anchorWords}</strong> + [2 words to find]
-                            </div>
-
-                            <div class="full-group-reveal" id="full-${idx}" style="display: ${!isHintMode ? 'block' : 'none'};">
-                                <div class="full-words-list">${allWords}</div>
-                                <div class="full-semantic-exp">${g.theme}</div>
-                            </div>
-
-                            ${isHintMode ? `
-                                <div class="card-action-bar" id="actions-${idx}">
-                                    <button class="btn-card-action" onclick="revealAnchor(${idx})">👀 Give Me 2 Words</button>
-                                    <button class="btn-card-action" onclick="revealFull(${idx})">⚡ Reveal All 4 Words</button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-            });
-
-            // Simulated Red Herring bridge detector
-            html += `
-                <div class="red-herring-alert">
-                    <span>⚠️</span>
-                    <span><strong>Helpful Warning:</strong> Watch out for sneaky decoy words that look like they could fit into more than one group!</span>
-                </div>
-            `;
-
-            resultsDiv.innerHTML = html;
-        }
-
-        function toggleMode(hintMode) {
-            if (!currentSolutionData) return;
-            renderProgressiveResults(currentSolutionData, hintMode);
-        }
-
-        function revealAnchor(idx) {
-            hintsRevealedCount++;
-            const anchor = document.getElementById(`anchor-${idx}`);
-            if (anchor) anchor.style.display = 'block';
-        }
-
-        function revealFull(idx) {
-            const anchor = document.getElementById(`anchor-${idx}`);
-            const full = document.getElementById(`full-${idx}`);
-            const actions = document.getElementById(`actions-${idx}`);
-            if (anchor) anchor.style.display = 'none';
-            if (full) full.style.display = 'block';
-            if (actions) actions.style.display = 'none';
-        }
-
-        // 8. Dual-Mode Social Share Flow
-        function shareResultsModal() {
-            if (!currentSolutionData) return;
-            const choice = confirm("Click OK to copy the Full Category Breakdown, or Cancel to copy your Spoiler-Free Assist Score for social sharing!");
-            if (choice) {
-                // Full Breakdown
-                let shareText = "Connections Grouping Assistant Results\nhttps://connectionsassistant.com\n\n";
-                currentSolutionData.groups.forEach(g => {
-                    let emoji = "🟨";
-                    if (g.difficulty_tier.includes("Green")) emoji = "🟩";
-                    if (g.difficulty_tier.includes("Blue")) emoji = "🟦";
-                    if (g.difficulty_tier.includes("Purple")) emoji = "🟪";
-                    shareText += `${emoji} ${g.difficulty_tier}: ${g.theme}\n${g.words.join(' • ')}\n\n`;
-                });
-                navigator.clipboard.writeText(shareText.trim()).then(() => alert("Full breakdown copied to clipboard!"));
-            } else {
-                // Assist Score
-                const streak = localStorage.getItem('ca_streak_count') || '1';
-                const scoreText = `🟨🟩🟦🟪 Connections Assistant\nSolved today's grid with a ${streak}-day streak!\nCheck your board: https://connectionsassistant.com`;
-                navigator.clipboard.writeText(scoreText).then(() => alert("Spoiler-free Assist Score copied to clipboard!"));
-            }
-        }
-    </script>
 </body>
 </html>

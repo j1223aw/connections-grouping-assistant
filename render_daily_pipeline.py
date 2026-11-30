@@ -66,12 +66,12 @@ async def step_render_drop_2(puzzle_path: Path) -> Path:
     return sol_path
 
 
-async def step_render_drop_3() -> Path:
+async def step_render_drop_3(puzzle_path: Path) -> Path:
     log_banner("Step 5: Rendering Drop 3 — 16:9 Long-Form Deep Dive Masterclass")
-    import generate_daily_deep_dive
-    await generate_daily_deep_dive.main()
+    from generate_daily_deep_dive import generate_deep_dive_masterclass
+    await generate_deep_dive_masterclass(puzzle_path)
     from generate_masterclass_thumbnail import generate_thumbnail
-    await generate_thumbnail()
+    await generate_thumbnail(puzzle_path)
     master_path = ROOT_DIR / "output_masterclass" / "today_deep_dive_masterclass.mp4"
     print(f"[✓] Drop 3 successfully rendered: {master_path.name}")
     return master_path
@@ -104,7 +104,13 @@ def step_stage_manual_upload(puzzle_path: Path):
         "🧩 Practice today's 16 words risk-free (Zero Spoilers) without burning your 4 NYT guesses! "
         "Link in channel bio (connectionsassistant.com) or tap the Related Video above for the full breakdown."
     )
-    drop1_tags = "NYT Connections, Connections hints, NYT Connections today, Connections Assistant, spoiler-free practice board, gentle hints, connections hints without spoilers, brain health, word puzzle"
+    # Drop 1: Hints Short (Infused with top competitor tags from SERP & YouTube scraping)
+    drop1_tags = (
+        "NYT Connections, Connections hints, NYT Connections today, Connections hints today, "
+        "Rangsk, Connections Rangsk, Chris Remington, Connections Companion, Mashable Connections, "
+        "WordFinder, Tom's Guide Connections, Forbes Connections, gentle hints, "
+        "connections hints without spoilers, spoiler-free practice board, Connections Assistant, word puzzle, brain health"
+    )
     drop1_thumb = OUTPUT_SHORTS_DIR / "frames" / "scene_3.png"
     drop1_video = OUTPUT_SHORTS_DIR / "today_connections_hints.mp4"
 
@@ -154,7 +160,14 @@ THUMBNAIL FILE: {drop1_thumb}
         "#NYTConnections #ConnectionsSolution #WordPuzzle #BrainTeaser #Shorts #KeepSharp #WordGames"
     )
     drop2_comment = "🧩 Practice today's 16 words risk-free (Zero Spoilers) via our channel bio (connectionsassistant.com), or tap the Related Video for full word meanings & origins!"
-    drop2_tags = "NYT Connections, Connections solution today, Connections full walkthrough, NYT Connections answers, Connections hints, Connections Assistant, Connections practice board, brain games"
+    # Drop 2: Full Solution Short (Infused with top competitor tags from SERP & YouTube scraping)
+    drop2_tags = (
+        "NYT Connections, Connections solution today, Connections full walkthrough, "
+        "NYT Connections answers, Connections hints, Rangsk, Connections Rangsk, "
+        "Chris Remington, Connections Companion, Mashable Connections, WordFinder, "
+        "Tom's Guide Connections, Forbes Connections, Wordle Solver, Connections Assistant, "
+        "Connections practice board, brain games"
+    )
     drop2_thumb = OUTPUT_SHORTS_DIR / "solution_frames" / "frame_4b_purple_solved.png"
     drop2_video = OUTPUT_SHORTS_DIR / "today_connections_full_solution.mp4"
 
@@ -180,16 +193,20 @@ THUMBNAIL FILE: {drop2_thumb}
     meta2_file.write_text(meta2_content, encoding="utf-8")
 
     # Drop 3: Masterclass Metadata
+    drop3_metadata_content = ""
     try:
         from generate_daily_deep_dive import write_video_metadata
         write_video_metadata(puzzle_path)
+        meta3_file = ROOT_DIR / "output_masterclass" / "today_deep_dive_metadata.txt"
+        if meta3_file.exists():
+            drop3_metadata_content = meta3_file.read_text(encoding="utf-8")
     except Exception as e:
         print(f"[!] Warning staging Masterclass metadata: {e}")
 
     # Combined Guide
     guide_file = OUTPUT_SHORTS_DIR / "MANUAL_UPLOAD_GUIDE.txt"
     guide_content = f"""======================================================================
-CONNECTIONS ASSISTANT — DAILY YOUTUBE SHORTS MANUAL UPLOAD GUIDE
+CONNECTIONS ASSISTANT — DAILY MULTI-FORMAT MANUAL UPLOAD GUIDE
 Puzzle Date: {pdate} | Puzzle #{pid}
 ======================================================================
 
@@ -217,14 +234,15 @@ Puzzle Date: {pdate} | Puzzle #{pid}
 - Video File:      {ROOT_DIR / "output_masterclass" / "today_deep_dive_masterclass.mp4"}
 - Thumbnail File:  {ROOT_DIR / "output_masterclass" / "today_deep_dive_thumbnail.png"}
 - Metadata File:   {ROOT_DIR / "output_masterclass" / "today_deep_dive_metadata.txt"}
-- Title:           NYT Connections Explained Today ({pdate}) | Full Solution, Word Meanings & Clues
+
+{drop3_metadata_content}
 
 ----------------------------------------------------------------------
 >>> POST-UPLOAD WEBSITE UPDATE (1 STEP):
-After uploading Drop 1, grab its YouTube Video ID or URL (e.g. TF_eBP_eN20) and run:
-  python sync_daily_web.py --short-id <VIDEO_ID> --deploy
+After uploading Drop 1 and Drop 3, grab their YouTube Video IDs or URLs and run:
+  python sync_daily_web.py --short-id <SHORT_VIDEO_ID> --masterclass-id <MASTERCLASS_VIDEO_ID> --deploy
 
-This instantly swaps the live embed on breakdowns.html and pushes to production!
+This instantly swaps the live embeds on breakdowns.html and pushes to production!
 ======================================================================
 """
     guide_file.write_text(guide_content, encoding="utf-8")
@@ -247,6 +265,22 @@ def step_upload_drops():
     return id1, id2
 
 
+def step_social_syndication(puzzle_path: Path):
+    log_banner("Step: Generating Omni-Channel Social Syndication & Loopback Package")
+    from generate_social_syndication import generate_omni_social_package
+    generate_omni_social_package(puzzle_path)
+
+
+def step_generate_evergreen(puzzle_path: Path):
+    log_banner("Step 6c: Generating Daily Evergreen Linguistic Case Study (Local Ollama)")
+    cmd = [sys.executable, str(ROOT_DIR / "generate_daily_evergreen.py"), "--puzzle-file", str(puzzle_path)]
+    res = subprocess.run(cmd, cwd=str(ROOT_DIR))
+    if res.returncode != 0:
+        print(f"[!] Warning: Daily evergreen generation returned exit code {res.returncode} (non-blocking).")
+    else:
+        print("[✓] Daily evergreen case study generated, registered in guides.html & sitemap.xml, and audited.")
+
+
 def step_family_challenge(puzzle_path: Path):
     log_banner("Step 6: Generating Family Morning Challenge Post & HD Board")
     cmd = [sys.executable, str(ROOT_DIR / "render_family_board.py")]
@@ -267,6 +301,11 @@ def step_sync_web(deploy: bool = False, dry_run: bool = False, short_id: str | N
         deploy=deploy,
         dry_run=dry_run,
     )
+    try:
+        from generate_new_index import generate_index_html
+        generate_index_html()
+    except Exception as e:
+        print(f"[!] Warning updating index.html: {e}")
 
 
 async def run_pipeline(
@@ -275,6 +314,7 @@ async def run_pipeline(
     upload: bool = False,
     short_id: str | None = None,
     skip_renders: bool = False,
+    generate_evergreen: bool = True,
 ):
     start_time = time.time()
     log_banner("Connections Assistant — 2-Video Midnight Drop Pipeline Initiated")
@@ -296,7 +336,7 @@ async def run_pipeline(
         await step_render_drop_2(puzzle_path)
 
         # 5. Render Drop 3 (16:9 Long-Form Deep Dive Masterclass)
-        await step_render_drop_3()
+        await step_render_drop_3(puzzle_path)
     else:
         print("[~] Skipping video rendering as requested (--skip-renders).")
 
@@ -305,6 +345,16 @@ async def run_pipeline(
 
     # 6. Family Morning Challenge Post & Board Screenshot
     step_family_challenge(puzzle_path)
+
+    # 6b. Omni-Channel Social Syndication Package
+    step_social_syndication(puzzle_path)
+
+    # 6c. Daily Evergreen Linguistic Case Study (Local Ollama, non-blocking)
+    if generate_evergreen:
+        try:
+            step_generate_evergreen(puzzle_path)
+        except Exception as e:
+            print(f"[!] Evergreen generation warning (non-blocking): {e}")
 
     # Optional: Automated API Upload (off by default)
     if upload:
@@ -333,6 +383,8 @@ def main():
     parser.add_argument("--short-id", default=None, help="YouTube Short ID to embed in breakdowns.html (e.g. TF_eBP_eN20)")
     parser.add_argument("--upload", action="store_true", help="Upload Drop 1 & Drop 2 via YouTube API (default: False, manual upload)")
     parser.add_argument("--skip-renders", action="store_true", help="Skip video re-rendering (useful for metadata/web sync)")
+    parser.add_argument("--generate-evergreen", dest="generate_evergreen", action="store_true", default=True, help="Generate daily evergreen linguistic case study via local Ollama (default: True)")
+    parser.add_argument("--skip-evergreen", dest="generate_evergreen", action="store_false", help="Skip daily evergreen linguistic case study generation")
     args = parser.parse_args()
 
     asyncio.run(run_pipeline(
@@ -341,6 +393,7 @@ def main():
         upload=args.upload,
         short_id=args.short_id,
         skip_renders=args.skip_renders,
+        generate_evergreen=args.generate_evergreen,
     ))
 
 

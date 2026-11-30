@@ -13,10 +13,52 @@
   ],
   "hosting": {
     "public": "public",
+    "redirects": [
+      {
+        "source": "/guides/the-pre-solving-method.html",
+        "destination": "/guides/pre-solving-method-perfect-streaks.html",
+        "type": 301
+      },
+      {
+        "source": "/guides/homophones-and-phonetic-wordplay.html",
+        "destination": "/guides/homophones-phonetics-and-sound-traps.html",
+        "type": 301
+      },
+      {
+        "source": "/guides/compound-missing-link-phrases.html",
+        "destination": "/guides/compound-words-and-missing-link-phrases.html",
+        "type": 301
+      },
+      {
+        "source": "/guides/pop-culture-and-proper-nouns.html",
+        "destination": "/guides/pop-culture-eponyms-and-proper-nouns.html",
+        "type": 301
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, must-revalidate"
+          }
+        ]
+      }
     ],
     "rewrites": [
       {

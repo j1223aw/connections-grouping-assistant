@@ -10,6 +10,51 @@ CACHE_DIR = BASE_DIR / "puzzle_history_cache"
 
 # Curated metadata dictionary for rich decoy & wordplay notes
 METADATA = {
+    "2026-11-30": {
+        "decoy": "the 3-tier <strong>BIRDS &amp; WILDLIFE</strong> decoy trap",
+        "red_herring": "<em>SWAN, HAWK, ROBIN, and RACCOON</em> sit across the top two rows to bait an immediate birds and wildlife guess, while <em>RACCOON + DUMPSTER</em> tease a 'trash panda' link! In reality, <em>HAWK</em> means Sell (Yellow), <em>ROBIN</em> and <em>RACCOON</em> wear dark bands in They Have Eye Masks (Blue), and <em>SWAN</em> joins <em>DUMPSTER</em> in ___ Dive (Purple)!",
+        "purple_note": "The Purple category unites four words that precede 'DIVE': <em>DUMPSTER DIVE</em>, <em>SCUBA DIVE</em>, <em>STAGE DIVE</em>, and <em>SWAN DIVE</em>."
+    },
+    "2026-11-29": {
+        "decoy": "the Row-1 <strong>MYTHICAL BEASTS &amp; ANIMALS</strong> decoy trap",
+        "red_herring": "Right across the top row, <em>MANTICORE, GRIFFIN, and ZOOLOGIST</em> (plus <em>BEAR CRAWL</em>) scream mythical creatures and wildlife, while <em>HILL and MOUNTAIN CLIMBER</em> bait an elevation overlap! Instead, <em>GRIFFIN, HILL, and BELCHER</em> are Cartoon Family Surnames (Blue), <em>BEAR CRAWL, BURPEE, and MOUNTAIN CLIMBER</em> are Bodyweight Exercises (Yellow), and both <em>MANTICORE</em> and <em>ZOOLOGIST</em> belong in Purple!",
+        "purple_note": "The Purple category hides four synonyms for 'the main idea' at the end of each word: <em>DEMEANING</em> (meaning), <em>DISAPPOINT</em> (point), <em>MANTICORE</em> (core), and <em>ZOOLOGIST</em> (gist)."
+    },
+    "2026-11-28": {
+        "decoy": "the double <strong>ICE CREAM SUNDAE &amp; SEWING</strong> decoy trap",
+        "red_herring": "Today sets a wicked double 4-word trap! First, <em>FUDGE, CHERRY, NUTS, and BAR</em> scream ice cream sundae toppings—yet <em>FUDGE and NUTS</em> are Mild Oaths (Yellow) while <em>CHERRY and BAR</em> are Slot Machine Symbols (Blue). Second, <em>HEM, DARN, SKIRT, and PATCH</em> look like an airtight sewing group—yet <em>DARN</em> is Yellow, <em>HEM and SKIRT</em> mean Edge (Green), and <em>PATCH</em> belongs in Purple!",
+        "purple_note": "The Purple category unites four words that follow 'SOUL' to form iconic compounds: <em>SOUL FOOD</em>, <em>SOUL MATE</em>, <em>SOUL MUSIC</em>, and <em>SOUL PATCH</em>."
+    },
+    "2026-11-27": {
+        "decoy": "the 4-word <strong>ROYALTY &amp; RULERS</strong> decoy trap",
+        "red_herring": "<em>QUEEN, PRINCE, MONARCH, and ROYALTY</em> sit clustered on the board to bait an instant royal titles guess, while <em>MISTLETOE, KISS, and VIXEN</em> tempt a holiday theme! In reality, <em>QUEEN</em> belongs to Female Animals (Green — female cat / bee), <em>MONARCH</em> belongs to Ending in Parts of the Foot (Blue — ends in 'arch'), and only <em>PRINCE and ROYALTY</em> belong to Associated with the Color Purple (Purple)!",
+        "purple_note": "Purple goes full meta around the color purple itself: <em>ALICE WALKER</em> (author of The Color Purple), <em>FLOWERY LANGUAGE</em> ('purple prose'), <em>PRINCE</em> (Purple Rain), and <em>ROYALTY</em> (ancient Tyrian royal purple)."
+    },
+    "2026-11-26": {
+        "decoy": "the 5th-word <strong>BUBBLEGUM &amp; CAR STUNTS</strong> decoy trap",
+        "red_herring": "<em>BUBBLEGUM</em> is a classic 5th-word red herring for <em>Things That Are Popped</em> (Purple), while <em>WHEELIE and DONUTS</em> tempt a vehicle stunts category alongside <em>CONVERTIBLE</em> and <em>MANUAL</em>, and <em>BLUSH + COMPACT</em> bait a cosmetics trap! In reality, <em>BUBBLEGUM and BLUSH</em> are Shades of Pink (Yellow), <em>COMPACT</em> is a Kind of Car (Green), <em>DONUTS</em> belongs to Things Homer Simpson Likes (Blue), and <em>WHEELIE</em> completes Things That Are Popped (Purple)!",
+        "purple_note": "The Purple category unites four completely unrelated idioms and actions that all take the verb 'pop': <em>BOTTLE OF CHAMPAGNE</em> (pop a bottle), <em>POPCORN</em> (pop popcorn), <em>THE QUESTION</em> (pop the question), and <em>WHEELIE</em> (pop a wheelie)."
+    },
+    "2026-11-25": {
+        "decoy": "the deceptive <strong>SKATEBOARDING &amp; GEOMETRY</strong> decoy trap",
+        "red_herring": "<em>HALF-PIPE, RAMP, and OLLIE</em> immediately bait solvers into hunting for a fourth skateboarding term, while <em>MEDIAN, PARABOLA, and DIMENSIONS</em> tempt a math and geometry grouping! However, <em>HALF-PIPE</em> and <em>PARABOLA</em> belong to U-Shaped Things (Green), <em>RAMP</em> and <em>MEDIAN</em> are Parts of a Freeway (Yellow), <em>DIMENSIONS</em> is a Rug Specification (Blue), and <em>OLLIE</em> is actually a truncated dog breed (c-OLLIE) in Purple!",
+        "purple_note": "The Purple category takes four iconic dog breeds and removes their opening letter: <em>EAGLE</em> (Beagle minus B), <em>OBERMAN</em> (Doberman minus D), <em>OLLIE</em> (Collie minus C), and <em>OODLE</em> (Poodle minus P)."
+    },
+    "2026-11-24": {
+        "decoy": "the deceptive <strong>EXPANDING AIR &amp; INSTRUMENTS</strong> decoy trap",
+        "red_herring": "<em>ACCORDION, FIREPLACE BELLOWS, PAPER FAN, and TROMBONE</em> tempt an intuitive musical instrument and expandable air pump grouping! However, <em>TROMBONE</em> belongs to Things with Slides (Blue), while <em>ACCORDION, FIREPLACE BELLOWS, and PAPER FAN</em> belong to Things with Pleated Folds (Green) alongside <em>CUPCAKE LINER</em>. Grouping instruments together burns an instant guess!",
+        "purple_note": "The Purple category unites four wildly distinct entities across biology, commerce, hardware, and geography that are each famously defined by forming chains: <em>AMINO ACID</em> (amino acid / polypeptide chain), <em>BIG BOX STORE</em> (retail chain store), <em>LINK</em> (chain link), and <em>MOUNTAIN</em> (mountain chain / range)."
+    },
+    "2026-11-23": {
+        "decoy": "the 4-color <strong>GREEK ALPHABET LETTERS</strong> rainbow decoy trap",
+        "red_herring": "<em>ETA, IOTA, LAMBDA, and NU</em> form an irresistible decoy trap of four Greek alphabet letters! However, <em>ETA</em> belongs to Navigation App Info (Green), <em>IOTA</em> belongs to Tiny Amount (Yellow), <em>NU</em> belongs to Metal Subgenres (Blue / Nu-metal), and only <em>LAMBDA</em> belongs to Starting with Baby Animals (Purple / Lamb). Grouping them together burns an instant guess!",
+        "purple_note": "The Purple category conceals young animal names hidden at the start of each word: <em>CHICKPEA</em> (starts with 'Chick'), <em>CUBISM</em> (starts with 'Cub'), <em>LAMBDA</em> (starts with 'Lamb'), and <em>PUPIL</em> (starts with 'Pup')."
+    },
+    "2026-11-22": {
+        "decoy": "the 6-word <strong>ALPHABET LETTER HOMOPHONES</strong> decoy trap",
+        "red_herring": "<em>EYE, WHY, TEA, GEE, SEA, and EWE</em> immediately tempt an alphabet letter homophone grouping (I, Y, T, G, C, U)! However, <em>TEA</em> belongs to Bubble ___ (Blue), <em>SEA</em> belongs to Multitude (Yellow), <em>GEE</em> and <em>WHY</em> belong to Interjections (Green), and only <em>EYE</em> and <em>EWE</em> pair with <em>HEE</em> and <em>WEE</em> as Pronoun Homophones (Purple).",
+        "purple_note": "The Purple group connects words that sound identical out loud to English personal pronouns: <em>EWE</em> (you), <em>EYE</em> (I), <em>HEE</em> (he), and <em>WEE</em> (we)."
+    },
     "2026-11-13": {
         "decoy": "the 3-tier <strong>WATER &amp; OCEAN</strong> decoy trap",
         "red_herring": "<em>SURF, WAVES, WATER SKIER, and BARGE</em> tempt an immediate water/ocean grouping! However, every single one belongs to a completely different tier: <em>SURF</em> is an Internet action (Yellow), <em>WAVES</em> is a Brain compound (Purple), and <em>BARGE and WATER SKIER</em> are things that are towed (Blue). Do not burn a guess grouping them together!",
@@ -247,10 +292,14 @@ def build_standalone_archive_page(puzzle_data: dict, prev_p: dict | None, next_p
     purple = next(c for c in cats if c["tier"] == "Purple")
     
     meta = METADATA.get(p_date, {})
-    decoy_summary = meta.get("decoy", f"lateral wordplay &amp; cross-category overlaps")
+    decoy_summary = meta.get("decoy", f"overlaps bridging <strong>{yellow['title']}</strong> and <strong>{purple['title']}</strong>")
     red_herring_text = meta.get(
         "red_herring",
-        f"Solvers had to watch out for vocabulary that could easily fit into multiple categories. A great rule of thumb for boards like this is to identify the straightforward Yellow and Green synonyms first, which immediately isolates the subtle lateral wordplay in the Purple tier!"
+        (
+            f"In Puzzle #{p_num} ({long_date}), cross-tier overlap centered on terms like <em>{yellow['words'][0]}</em> "
+            f"({yellow['title']}) and <em>{blue['words'][0]}</em> ({blue['title']}), which tempted early mispairings "
+            f"before solvers locked down <em>{green['title']}</em> and isolated the Purple bond in <em>{purple['title']}</em>."
+        ),
     )
     purple_note_text = meta.get(
         "purple_note",
@@ -346,7 +395,6 @@ def build_standalone_archive_page(puzzle_data: dict, prev_p: dict | None, next_p
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227690723872378" crossorigin="anonymous"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERDGNDJ01Q"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -377,6 +425,7 @@ def build_standalone_archive_page(puzzle_data: dict, prev_p: dict | None, next_p
                 <div class="nav-links">
                     <a href="../index.html">Solver</a>
                     <a href="../breakdowns.html" class="active">Breakdowns</a>
+                    <a href="../guides.html">Articles</a>
                     <a href="../nyt-connections-guide.html">Guide</a>
                     <a href="../strategy.html">Strategy</a>
                     <a href="../faq.html">FAQ</a>
@@ -442,7 +491,7 @@ def build_standalone_archive_page(puzzle_data: dict, prev_p: dict | None, next_p
                         </h2>
                     </div>
                     <p style="font-size: 13.5px; color: var(--ink-muted); margin: 0 0 10px 0; line-height: 1.55;">
-                        Every Connections board comes with its own unique personality. Some mornings give us easy straight-down-the-line synonyms, while others feature sneaky cross-category traps designed to drain your four guesses before your morning coffee cools down! If this board gave you trouble, don't sweat it &mdash; you're in great company. Here is exactly how the 16 words sort out:
+                        Board <strong>#{p_num}</strong> ({long_date}) moves from literal anchors in <strong>{yellow['title']}</strong> ({', '.join(yellow['words'][:2])}) and contextual ties in <strong>{green['title']}</strong> ({', '.join(green['words'][:2])}) up to structural links in <strong>{blue['title']}</strong> and lateral wordplay in <strong>{purple['title']}</strong> ({', '.join(purple['words'][:2])}).
                     </p>
                     <div style="background: #FFFBEB; border: 1.5px solid #F59E0B; border-radius: 8px; padding: 11px 14px; font-size: 13px; color: #78350F; line-height: 1.5;">
                         <strong>🕵️ Coach's Red Herring Note:</strong> {red_herring_text}
@@ -504,8 +553,7 @@ def build_standalone_archive_page(puzzle_data: dict, prev_p: dict | None, next_p
             <h4>☕ Enjoying Your Morning Puzzle Companion?</h4>
             <p>We love keeping this helper fast, free, and friendly for everyone enjoying their daily morning word puzzle. If our gentle hints helped you today, consider buying us a coffee!</p>
             <div class="support-btn-group">
-                <a href="https://ko-fi.com/connectionsassistant" target="_blank" rel="noopener noreferrer" class="btn-support btn-kofi">☕ Tip $3 on Ko-fi</a>
-                <a href="https://paypal.me/j1223aw/2" target="_blank" rel="noopener noreferrer" class="btn-support btn-paypal">🅿️ Tip $2 via PayPal</a>
+                <a href="https://paypal.me/j1223aw/2" target="_blank" rel="noopener noreferrer" class="btn-support btn-paypal">☕ Tip $2 via PayPal</a>
             </div>
         </section>
 
@@ -564,15 +612,21 @@ def run():
     today_date = all_dates_desc[0] if all_dates_desc else datetime.now().strftime("%Y-%m-%d")
     core_pages = [
         ("https://connectionsassistant.com/", today_date, "daily", "1.00"),
+        ("https://connectionsassistant.com/scratchboard.html", today_date, "daily", "0.95"),
         ("https://connectionsassistant.com/breakdowns.html", today_date, "daily", "0.95"),
+        ("https://connectionsassistant.com/guides.html", today_date, "weekly", "0.90"),
         ("https://connectionsassistant.com/nyt-connections-guide.html", "2026-11-14", "weekly", "0.85"),
         ("https://connectionsassistant.com/strategy.html", "2026-11-14", "weekly", "0.85"),
         ("https://connectionsassistant.com/faq.html", "2026-11-14", "weekly", "0.80"),
         ("https://connectionsassistant.com/about.html", "2026-11-14", "monthly", "0.75"),
-        ("https://connectionsassistant.com/contact.html", "2026-11-14", "monthly", "0.50"),
-        ("https://connectionsassistant.com/privacy.html", "2026-11-14", "yearly", "0.30"),
-        ("https://connectionsassistant.com/terms.html", "2026-11-14", "yearly", "0.30"),
+        ("https://connectionsassistant.com/contact.html", today_date, "monthly", "0.50"),
+        ("https://connectionsassistant.com/privacy.html", today_date, "yearly", "0.30"),
+        ("https://connectionsassistant.com/terms.html", today_date, "yearly", "0.30"),
     ]
+    guides_dir = PUBLIC_DIR / "guides"
+    if guides_dir.exists():
+        for gf in sorted(guides_dir.glob("*.html")):
+            core_pages.append((f"https://connectionsassistant.com/guides/{gf.name}", today_date, "monthly", "0.85"))
     url_blocks = []
     for loc, lastmod, freq, prio in core_pages:
         url_blocks.append(f"""  <url>
