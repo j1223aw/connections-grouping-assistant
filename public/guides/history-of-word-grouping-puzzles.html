@@ -115,7 +115,7 @@
 
         <main class="article-card">
             <span style="display:inline-block; background:#F0FDF4; color:#166534; border:1.5px solid #16A34A; border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">
-                PUZZLE HISTORY &amp; DESIGN &bull; 8 MIN READ
+                PUZZLE HISTORY &amp; DESIGN &bull; INTERACTIVE LAB
             </span>
             <h1>From "Only Connect" Connecting Walls to Modern Daily Grids: A History of Lateral Grouping Puzzles</h1>
             <div class="author-byline">
@@ -132,6 +132,181 @@
             <p>
                 Far from inventing itself overnight in a smartphone app studio, today's 16-tile categorization puzzle stands at the end of a rich century-long lineage stretching from early cognitive classification tests and Victorian parlor riddles to British quiz television in 2008 and careful game-design refinements introduced in June 2023. Understanding where these grids came from illuminates why modern constructors craft decoys the exact way they do.
             </p>
+
+            <section id="wall-history-lab" style="background:#FAF8F5; border:2px solid var(--border-lip); border-left:7px solid #16A34A; border-radius:14px; box-shadow:4px 4px 0 var(--border-lip); padding:20px; margin:24px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="display:inline-block; background:#F0FDF4; color:#166534; border:1px solid #16A34A; border-radius:5px; padding:2px 8px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">INTERACTIVE TIME-MACHINE</span>
+                        <h3 style="margin:6px 0 0 0; font-size:18px;">Ruleset Time-Machine: 2008 Connecting Wall vs. 2023+ Daily Grid</h3>
+                    </div>
+                    <span id="whStatusBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; background:#FFFFFF; padding:4px 10px; border:1.5px solid var(--border-lip); border-radius:6px; font-weight:700;">Mistakes Left: 4 | Clock: Untimed</span>
+                </div>
+                <p style="font-size:13.5px; margin-bottom:12px;">
+                    Play this overlapping 16-clue wall (watch out for Bridge Tile <code>SWISS</code> across Cheese, Holes, and Switzerland!) while toggling between <strong>2008 BBC Connecting Wall Rules</strong> (unlimited early tries + abrupt 3-life final 8, zero <em>"One away..."</em> alerts) and <strong>2023+ Modern Daily Grid Rules</strong> (untimed, 4 global mistakes, live <em>"One away..."</em> feedback).
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; align-items:center;">
+                    <button type="button" id="whEra2008" class="btn-tactile btn-secondary" style="font-size:12px; padding:7px 12px;">2008 Connecting Wall Rules</button>
+                    <button type="button" id="whEra2023" class="btn-tactile btn-primary" style="font-size:12px; padding:7px 12px;">2023+ Modern Grid Rules</button>
+                    <button type="button" id="whTimerBtn" class="btn-tactile btn-secondary" style="font-size:12px; padding:7px 12px; display:none;">Start 2:30 Clock</button>
+                </div>
+                <div id="whSolvedList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
+                <div id="whGrid" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:12px;"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" id="whSubmitBtn" class="btn-tactile btn-primary" style="font-size:12.5px; padding:8px 14px;">Submit 4 Clues</button>
+                    <button type="button" id="whShuffleBtn" class="btn-tactile btn-secondary" style="font-size:12.5px; padding:8px 14px;">Shuffle</button>
+                    <button type="button" id="whClearBtn" class="btn-tactile btn-secondary" style="font-size:12.5px; padding:8px 14px;">Deselect</button>
+                    <button type="button" id="whResetBtn" class="btn-tactile btn-secondary" style="font-size:12.5px; padding:8px 14px;">Reset Wall</button>
+                </div>
+                <div id="whFeedback" style="display:none; margin-top:12px; padding:11px 14px; border-radius:8px; border:1.5px solid var(--border-lip); font-size:13px; font-weight:700;"></div>
+            </section>
+            <script>
+            (function() {
+                const WALL_GROUPS = [
+                    { tier: "Yellow", title: "TYPES OF CHEESE", words: ["BRIE", "CHEDDAR", "FETA", "GOUDA"], bg: "#F9CA24", ink: "#141413" },
+                    { tier: "Green", title: "THINGS WITH HOLES", words: ["BAGEL", "COLANDER", "GOLF COURSE", "SWISS"], bg: "#6AB04C", ink: "#FFFFFF" },
+                    { tier: "Blue", title: "ASSOCIATED WITH SWITZERLAND", words: ["ALPS", "CUCKOO CLOCK", "MATTERHORN", "NEUTRALITY"], bg: "#4834D4", ink: "#FFFFFF" },
+                    { tier: "Purple", title: "___ CHEESE", words: ["BIG", "COTTAGE", "CREAM", "SAY"], bg: "#9B51E0", ink: "#FFFFFF" }
+                ];
+                let era = "2023";
+                let activeWords = WALL_GROUPS.flatMap(g => g.words).sort();
+                let solved = [];
+                let selected = new Set();
+                let globalMistakes = 4;
+                let finalLives = 3;
+                let secsLeft = 150;
+                let timerId = null;
+
+                const statusEl = document.getElementById("whStatusBadge");
+                const b2008 = document.getElementById("whEra2008");
+                const b2023 = document.getElementById("whEra2023");
+                const timerBtn = document.getElementById("whTimerBtn");
+                const solvedEl = document.getElementById("whSolvedList");
+                const gridEl = document.getElementById("whGrid");
+                const fbEl = document.getElementById("whFeedback");
+
+                function fmtTime(s) {
+                    const m = Math.floor(s / 60);
+                    const r = s % 60;
+                    return m + ":" + (r < 10 ? "0" : "") + r;
+                }
+
+                function stopTimer() {
+                    if (timerId) { clearInterval(timerId); timerId = null; }
+                }
+
+                function render() {
+                    b2008.className = "btn-tactile " + (era === "2008" ? "btn-primary" : "btn-secondary");
+                    b2023.className = "btn-tactile " + (era === "2023" ? "btn-primary" : "btn-secondary");
+                    timerBtn.style.display = era === "2008" ? "inline-block" : "none";
+                    timerBtn.textContent = timerId ? "Pause Clock (" + fmtTime(secsLeft) + ")" : "Start 2:30 Clock";
+
+                    if (era === "2008") {
+                        const livesTxt = solved.length >= 2 ? "Sudden-Death Lives: " + finalLives + "/3" : "Lives: Unlimited (<2 locked)";
+                        statusEl.textContent = livesTxt + " | Clock: " + fmtTime(secsLeft);
+                    } else {
+                        statusEl.textContent = "Mistakes Left: " + globalMistakes + "/4 | Clock: Untimed";
+                    }
+
+                    solvedEl.innerHTML = "";
+                    solved.forEach(cat => {
+                        const row = document.createElement("div");
+                        const bg = era === "2008" ? "#1E293B" : cat.bg;
+                        const ink = era === "2008" ? "#FFFFFF" : cat.ink;
+                        const label = era === "2008" ? "WALL GROUP LOCKED &mdash; " + cat.title : cat.tier.toUpperCase() + " &mdash; " + cat.title;
+                        row.style.cssText = "background:" + bg + "; color:" + ink + "; border:2px solid #141413; border-radius:8px; padding:9px 12px; text-align:center;";
+                        row.innerHTML = "<div style='font-weight:800; font-size:11.5px;'>" + label + "</div><div style='font-family:\"JetBrains Mono\", monospace; font-size:11.5px; margin-top:2px;'>" + cat.words.join(", ") + "</div>";
+                        solvedEl.appendChild(row);
+                    });
+
+                    gridEl.innerHTML = "";
+                    activeWords.forEach(w => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        const on = selected.has(w);
+                        btn.textContent = w;
+                        btn.style.cssText = "padding:10px 4px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700; cursor:pointer; background:" + (on ? "#141413" : "#FFFFFF") + "; color:" + (on ? "#FFFFFF" : "#141413") + ";";
+                        btn.onclick = () => {
+                            fbEl.style.display = "none";
+                            if (selected.has(w)) selected.delete(w);
+                            else if (selected.size < 4) selected.add(w);
+                            render();
+                        };
+                        gridEl.appendChild(btn);
+                    });
+                }
+
+                function resetAll() {
+                    stopTimer();
+                    activeWords = WALL_GROUPS.flatMap(g => g.words);
+                    for (let i = activeWords.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [activeWords[i], activeWords[j]] = [activeWords[j], activeWords[i]];
+                    }
+                    solved = [];
+                    selected.clear();
+                    globalMistakes = 4;
+                    finalLives = 3;
+                    secsLeft = 150;
+                    fbEl.style.display = "none";
+                    render();
+                }
+
+                b2008.onclick = () => { era = "2008"; fbEl.style.display = "none"; render(); };
+                b2023.onclick = () => { era = "2023"; stopTimer(); fbEl.style.display = "none"; render(); };
+                timerBtn.onclick = () => {
+                    if (timerId) { stopTimer(); render(); return; }
+                    timerId = setInterval(() => {
+                        if (secsLeft > 0) secsLeft -= 1;
+                        if (secsLeft === 0) stopTimer();
+                        render();
+                    }, 1000);
+                    render();
+                };
+
+                document.getElementById("whSubmitBtn").onclick = () => {
+                    fbEl.style.display = "block";
+                    if (selected.size !== 4) {
+                        fbEl.style.background = "#FEF3C7"; fbEl.style.color = "#92400E";
+                        fbEl.textContent = "Select 4 clues before submitting.";
+                        return;
+                    }
+                    const guess = Array.from(selected);
+                    const exact = WALL_GROUPS.find(c => !solved.includes(c) && guess.every(w => c.words.includes(w)));
+                    if (exact) {
+                        solved.push(exact);
+                        activeWords = activeWords.filter(w => !exact.words.includes(w));
+                        selected.clear();
+                        fbEl.style.background = "#DCFCE7"; fbEl.style.color = "#166534";
+                        fbEl.textContent = solved.length === 4 ? "Wall Cleared! Now notice how SWISS bridged Cheese, Holes, and Switzerland." : (era === "2008" && solved.length === 2 ? "2 Groups Locked! 2008 Rule Triggered: You now have ONLY 3 lives for the final 8 clues!" : "Locked: " + exact.title);
+                        render();
+                        return;
+                    }
+                    const oneAway = WALL_GROUPS.some(c => !solved.includes(c) && guess.filter(w => c.words.includes(w)).length === 3);
+                    if (era === "2008") {
+                        if (solved.length >= 2 && finalLives > 0) finalLives -= 1;
+                        fbEl.style.background = "#FEE2E2"; fbEl.style.color = "#991B1B";
+                        fbEl.textContent = solved.length >= 2 ? "Wrong quartet! (-1 sudden-death life; 2008 walls give zero 'One away' hint.)" : "No match — early 2008 guesses cost zero lives, only clock time!";
+                    } else {
+                        if (globalMistakes > 0) globalMistakes -= 1;
+                        fbEl.style.background = oneAway ? "#FEF3C7" : "#FEE2E2";
+                        fbEl.style.color = oneAway ? "#92400E" : "#991B1B";
+                        fbEl.textContent = oneAway ? "One away! Modern 2023+ UI warns you when 3 of 4 clues match." : "Mismatch (-1 global mistake). Check SWISS or cheese idioms!";
+                    }
+                    render();
+                };
+
+                document.getElementById("whShuffleBtn").onclick = () => {
+                    for (let i = activeWords.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [activeWords[i], activeWords[j]] = [activeWords[j], activeWords[i]];
+                    }
+                    render();
+                };
+                document.getElementById("whClearBtn").onclick = () => { selected.clear(); fbEl.style.display = "none"; render(); };
+                document.getElementById("whResetBtn").onclick = resetAll;
+                resetAll();
+            })();
+            </script>
 
             <h2>Early Ancestors: Psychometric Similarities and Recreational Linguistics</h2>
             <p>

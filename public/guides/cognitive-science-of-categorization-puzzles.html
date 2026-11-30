@@ -115,7 +115,7 @@
 
         <main class="article-card">
             <span style="display:inline-block; background:#F0FDF4; color:#166534; border:1.5px solid #16A34A; border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">
-                COGNITIVE SCIENCE &bull; 8 MIN READ
+                COGNITIVE SCIENCE &bull; INTERACTIVE LAB
             </span>
             <h1>Semantic Retrieval &amp; Cognitive Flexibility: How Daily Categorization Games Exercise the Brain</h1>
             <div class="author-byline">
@@ -132,6 +132,140 @@
             <p>
                 <em>(Educational disclaimer: This article discusses descriptive research in cognitive psychology and psycholinguistics for educational and puzzle-strategy purposes; daily puzzle hobbies complement curiosity and relaxation and are not medical advice or clinical treatment.)</em> Viewed through cognitive science, a four-color categorization grid activates an unusually broad ensemble of mental operations compared to crosswords, anagrams, or five-letter guessing games.
             </p>
+
+            <section id="set-shift-lab" style="background:#FAF8F5; border:2px solid var(--border-lip); border-left:7px solid #16A34A; border-radius:14px; box-shadow:4px 4px 0 var(--border-lip); padding:20px; margin:24px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="display:inline-block; background:#F0FDF4; color:#166534; border:1px solid #16A34A; border-radius:5px; padding:2px 8px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">INTERACTIVE COGNITIVE LAB</span>
+                        <h3 style="margin:6px 0 0 0; font-size:18px;">Executive Set-Shifting &amp; Working-Memory Chunking Simulator</h3>
+                    </div>
+                    <span id="csLoadBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; background:#FFFFFF; padding:4px 10px; border:1.5px solid var(--border-lip); border-radius:6px; font-weight:700;">WM Load: 16 Raw Items (Overload)</span>
+                </div>
+                <p style="font-size:13.5px; margin-bottom:12px;">
+                    Switch active cognitive lenses below to practice shifting executive rules across overlapping stimuli (notice how <code>DAD, MOM, RADAR, ROTOR</code> belong simultaneously to family/aviation and orthographic palindromes!). Lock each lens's 4-word chunk to compress active load down into Cowan's optimal <strong>4 &plusmn; 1</strong> chunk window.
+                </p>
+                <div id="csLensBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;"></div>
+                <div id="csGrid" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:12px;"></div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <button type="button" id="csLockBtn" class="btn-tactile btn-primary" style="font-size:12.5px; padding:8px 14px;">Lock Active Chunk (0/4)</button>
+                    <button type="button" id="csResetBtn" class="btn-tactile btn-secondary" style="font-size:12.5px; padding:8px 14px;">Reset Simulator</button>
+                    <span id="csChunksDone" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-muted); font-weight:700;">Lenses Mastered: 0/3</span>
+                </div>
+                <div id="csFeedback" style="display:none; margin-top:12px; padding:12px 14px; border-radius:8px; border:1.5px solid var(--border-lip); font-size:13px; font-weight:600;"></div>
+            </section>
+            <script>
+            (function() {
+                const WORDS = ["BROTHER", "COCKPIT", "DAD", "MOM", "PILOT", "RADAR", "ROTOR", "UNCLE"];
+                const LENSES = {
+                    taxonomic: {
+                        label: "Taxonomic (Kinship)",
+                        cue: "Select 4 family-tree nouns by shared lexical hierarchy, ignoring airplane/palindrome temptations.",
+                        target: ["BROTHER", "DAD", "MOM", "UNCLE"],
+                        win: "Taxonomic Chunk Locked! Compressing 4 kinship words into 1 'Family' concept drops raw load cleanly."
+                    },
+                    thematic: {
+                        label: "Thematic (Helicopter Cockpit)",
+                        cue: "Shift to real-world aviation schema: pick 4 terms co-occurring around helicopter flight.",
+                        target: ["COCKPIT", "PILOT", "RADAR", "ROTOR"],
+                        win: "Thematic Chunk Locked! Contextual aviation schema binds non-synonymous concepts together."
+                    },
+                    orthographic: {
+                        label: "Orthographic (Palindromes)",
+                        cue: "Hard Set-Shift! Inhibit BOTH family and helicopter meanings—pick 4 strings reading identically forward and backward.",
+                        target: ["DAD", "MOM", "RADAR", "ROTOR"],
+                        win: "Inhibitory Control Victory! Suppressing family (DAD/MOM) and flight (RADAR/ROTOR) meanings unlocks pure character symmetry."
+                    }
+                };
+                const WM_STATES = [
+                    "WM Load: 16 Raw Items (Overload)",
+                    "WM Load: 12 Items + 1 Chunk (Eased)",
+                    "WM Load: 8 Items + 2 Chunks (Balanced)",
+                    "WM Load: 4 Chunks (Cowan 4±1 Optimal!)"
+                ];
+                let activeLens = "taxonomic";
+                let selected = new Set();
+                let lockedLenses = new Set();
+
+                const lensBarEl = document.getElementById("csLensBar");
+                const gridEl = document.getElementById("csGrid");
+                const loadEl = document.getElementById("csLoadBadge");
+                const lockBtn = document.getElementById("csLockBtn");
+                const doneEl = document.getElementById("csChunksDone");
+                const fbEl = document.getElementById("csFeedback");
+
+                function render() {
+                    loadEl.textContent = WM_STATES[Math.min(lockedLenses.size, 3)];
+                    doneEl.textContent = "Lenses Mastered: " + lockedLenses.size + "/3";
+                    lockBtn.textContent = "Lock Active Chunk (" + selected.size + "/4)";
+
+                    lensBarEl.innerHTML = "";
+                    Object.keys(LENSES).forEach(k => {
+                        const l = LENSES[k];
+                        const isOn = activeLens === k;
+                        const isDone = lockedLenses.has(k);
+                        const b = document.createElement("button");
+                        b.type = "button";
+                        b.textContent = (isDone ? "✓ " : "") + l.label;
+                        b.style.cssText = "padding:7px 11px; border-radius:7px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; cursor:pointer; background:" + (isOn ? "#16A34A" : (isDone ? "#DCFCE7" : "#FFFFFF")) + "; color:" + (isOn ? "#FFFFFF" : "#141413") + ";";
+                        b.onclick = () => {
+                            activeLens = k;
+                            selected.clear();
+                            fbEl.style.display = "block";
+                            fbEl.style.background = "#EFF6FF";
+                            fbEl.style.color = "#1E40AF";
+                            fbEl.textContent = "Active Rule Shifted -> " + l.cue;
+                            render();
+                        };
+                        lensBarEl.appendChild(b);
+                    });
+
+                    gridEl.innerHTML = "";
+                    WORDS.forEach(w => {
+                        const on = selected.has(w);
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.textContent = w;
+                        btn.style.cssText = "padding:10px 4px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:12px; font-weight:700; cursor:pointer; background:" + (on ? "#141413" : "#FFFFFF") + "; color:" + (on ? "#FFFFFF" : "#141413") + ";";
+                        btn.onclick = () => {
+                            if (selected.has(w)) selected.delete(w);
+                            else if (selected.size < 4) selected.add(w);
+                            fbEl.style.display = "none";
+                            render();
+                        };
+                        gridEl.appendChild(btn);
+                    });
+                }
+
+                lockBtn.onclick = () => {
+                    fbEl.style.display = "block";
+                    if (selected.size !== 4) {
+                        fbEl.style.background = "#FEF3C7"; fbEl.style.color = "#92400E";
+                        fbEl.textContent = "Select 4 words matching the active cognitive lens before locking the chunk.";
+                        return;
+                    }
+                    const cfg = LENSES[activeLens];
+                    const matches = cfg.target.filter(w => selected.has(w)).length;
+                    if (matches === 4) {
+                        lockedLenses.add(activeLens);
+                        fbEl.style.background = "#DCFCE7"; fbEl.style.color = "#166534";
+                        fbEl.textContent = cfg.win;
+                        render();
+                    } else {
+                        fbEl.style.background = "#FEE2E2"; fbEl.style.color = "#991B1B";
+                        fbEl.textContent = "Inhibitory Slip (" + matches + "/4): A prepotent decoy from an inactive lens hijacked working memory! Re-evaluate strictly under " + cfg.label + ".";
+                    }
+                };
+
+                document.getElementById("csResetBtn").onclick = () => {
+                    activeLens = "taxonomic";
+                    selected.clear();
+                    lockedLenses.clear();
+                    fbEl.style.display = "none";
+                    render();
+                };
+                render();
+            })();
+            </script>
 
             <h2>Taxonomic, Thematic, and Formal Rule Induction</h2>
             <p>

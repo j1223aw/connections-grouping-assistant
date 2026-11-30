@@ -115,7 +115,7 @@
 
         <main class="article-card">
             <span style="display:inline-block; background:#F3E8FF; color:#5B21B6; border:1.5px solid #7C3AED; border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">
-                ORTHOGRAPHIC MECHANICS &bull; 8 MIN READ
+                ORTHOGRAPHIC MECHANICS &bull; INTERACTIVE LAB
             </span>
             <h1>Orthographic Tricks: Palindromes, Letter Drops, Roman Numerals, and Visual Tile Patterns</h1>
             <div class="author-byline">
@@ -132,6 +132,134 @@
             <p>
                 Linguists refer to this pure spelling domain as <strong>orthography</strong> (or <em>graphemics</em>). When editors slip words like <code>ABRACADABRA, BEEKEEPER, INVISIBILITY, PROTOZOOLOGY</code> or <code>AFTERNOON, PATOOT, RHEOSTATS, SHREDDER</code> onto the grid, no thesaurus on Earth will connect them. Only dropping meaning completely and running a disciplined letter-level audit reveals the structural symmetry hiding in plain sight.
             </p>
+
+            <section id="orthographic-xray-lab" style="background:#FAF8F5; border:2px solid var(--border-lip); border-left:7px solid #9B51E0; border-radius:14px; box-shadow:4px 4px 0 var(--border-lip); padding:20px; margin:24px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="display:inline-block; background:#F3E8FF; color:#5B21B6; border:1px solid #7C3AED; border-radius:5px; padding:2px 8px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">INTERACTIVE X-RAY SCANNER</span>
+                        <h3 style="margin:6px 0 0 0; font-size:18px;">20-Second Graphemic X-Ray Scanner</h3>
+                    </div>
+                    <span id="oxModeBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; background:#FFFFFF; padding:4px 10px; border:1.5px solid var(--border-lip); border-radius:6px; font-weight:700;">Lens: Tail Palindromes</span>
+                </div>
+                <p style="font-size:13.5px; margin-bottom:12px;">
+                    Strip dictionary meaning away completely. Switch between the four X-Ray inspection lenses below and toggle visual masking to expose hidden character rules across real puzzle sets.
+                </p>
+                <div id="oxLensBar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+                <div style="margin-bottom:12px;">
+                    <button type="button" id="oxXrayToggle" class="btn-tactile btn-primary" style="font-size:12px; padding:7px 14px;">Activate X-Ray Overlay: ON</button>
+                </div>
+                <div id="oxGrid" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:12px;"></div>
+                <div id="oxNote" style="padding:11px 14px; border-radius:8px; border:1.5px solid var(--border-lip); background:#FFFFFF; font-size:13px; color:#141413;"></div>
+            </section>
+            <script>
+            (function() {
+                const LENSES = {
+                    palindrome: {
+                        tab: "1. Tail Palindromes",
+                        badge: "Lens: Terminal Palindrome Mirror",
+                        btnOn: "X-Ray Mask Front Letters: ON",
+                        btnOff: "X-Ray Mask Front Letters: OFF",
+                        items: [
+                            { plain: "AFTERNOON", pre: "AFTER", hi: "NOON", post: "", tag: "NOON ↔ NOON" },
+                            { plain: "PATOOT", pre: "PA", hi: "TOOT", post: "", tag: "TOOT ↔ TOOT" },
+                            { plain: "RHEOSTATS", pre: "RHEO", hi: "STATS", post: "", tag: "STATS ↔ STATS" },
+                            { plain: "SHREDDER", pre: "SH", hi: "REDDER", post: "", tag: "REDDER ↔ REDDER" }
+                        ],
+                        note: "Puzzle #1249: Masking opening syllables instantly aligns 4–6 character terminal palindromes hiding behind everyday nouns."
+                    },
+                    vowels: {
+                        tab: "2. Five-Vowel Census",
+                        badge: "Lens: Single-Vowel Census",
+                        btnOn: "X-Ray Highlight Repeated Vowels: ON",
+                        btnOff: "X-Ray Highlight Repeated Vowels: OFF",
+                        items: [
+                            { plain: "ABRACADABRA", vowel: "A", count: "5x A", tag: "Zero other vowels" },
+                            { plain: "BEEKEEPER", vowel: "E", count: "5x E", tag: "Double-E clusters" },
+                            { plain: "INVISIBILITY", vowel: "I", count: "5x I", tag: "Latinate -I- chain" },
+                            { plain: "PROTOZOOLOGY", vowel: "O", count: "5x O", tag: "Greek -OO- pairs" }
+                        ],
+                        note: "Puzzle #1248: Long unusual nouns dominated by one repeating letter trigger a 5-second vowel census check."
+                    },
+                    substring: {
+                        tab: "3. Tail Substring Slicer",
+                        badge: "Lens: Cross-Syllable Tail Slice",
+                        btnOn: "X-Ray Slice Opening Syllables: ON",
+                        btnOff: "X-Ray Slice Opening Syllables: OFF",
+                        items: [
+                            { plain: "CAMISOLE", pre: "CAMI", hi: "SOLE", post: "", tag: "Part of shoe/foot" },
+                            { plain: "MISTLETOE", pre: "MISTLE", hi: "TOE", post: "", tag: "Part of foot" },
+                            { plain: "MONARCH", pre: "MON", hi: "ARCH", post: "", tag: "Foot arch" },
+                            { plain: "PINWHEEL", pre: "PINW", hi: "HEEL", post: "", tag: "Shoe/foot heel" }
+                        ],
+                        note: "Pronunciation hides MON-ARCH and CAMI-SOLE aloud; slicing the front letters visually exposes SOLE, TOE, ARCH, HEEL."
+                    },
+                    aphaeresis: {
+                        tab: "4. Letter-Drop Restorer",
+                        badge: "Lens: Initial Aphaeresis Restore",
+                        btnOn: "X-Ray Prepend Dropped Letter: ON",
+                        btnOff: "X-Ray Prepend Dropped Letter: OFF",
+                        items: [
+                            { plain: "EAGLE", add: "B", tag: "BEAGLE (Dog breed)" },
+                            { plain: "OBERMAN", add: "D", tag: "DOBERMAN (Dog breed)" },
+                            { plain: "OLLIE", add: "C", tag: "COLLIE (Dog breed)" },
+                            { plain: "OODLE", add: "P", tag: "POODLE (Dog breed)" }
+                        ],
+                        note: "Non-dictionary string OBERMAN immediately signals single-letter deletion—prepending B, D, C, P restores four dog breeds."
+                    }
+                };
+                let mode = "palindrome";
+                let xray = true;
+
+                const barEl = document.getElementById("oxLensBar");
+                const toggleBtn = document.getElementById("oxXrayToggle");
+                const gridEl = document.getElementById("oxGrid");
+                const badgeEl = document.getElementById("oxModeBadge");
+                const noteEl = document.getElementById("oxNote");
+
+                function highlightVowel(word, ch) {
+                    return word.split("").map(c => c === ch ? "<span style='background:#DDD6FE; color:#5B21B6; padding:0 2px; border-radius:3px;'>" + c + "</span>" : "<span style='opacity:0.45;'>" + c + "</span>").join("");
+                }
+
+                function render() {
+                    const cfg = LENSES[mode];
+                    badgeEl.textContent = cfg.badge;
+                    toggleBtn.textContent = xray ? cfg.btnOn : cfg.btnOff;
+                    toggleBtn.className = "btn-tactile " + (xray ? "btn-primary" : "btn-secondary");
+
+                    barEl.innerHTML = "";
+                    Object.keys(LENSES).forEach(k => {
+                        const b = document.createElement("button");
+                        b.type = "button";
+                        b.textContent = LENSES[k].tab;
+                        b.style.cssText = "padding:6px 10px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; cursor:pointer; background:" + (mode === k ? "#5B21B6" : "#FFFFFF") + "; color:" + (mode === k ? "#FFFFFF" : "#141413") + ";";
+                        b.onclick = () => { mode = k; xray = true; render(); };
+                        barEl.appendChild(b);
+                    });
+
+                    gridEl.innerHTML = "";
+                    cfg.items.forEach(it => {
+                        const card = document.createElement("div");
+                        card.style.cssText = "background:#FFFFFF; border:1.5px solid #141413; border-radius:8px; padding:12px; font-family:'JetBrains Mono', monospace;";
+                        let displayHtml = it.plain;
+                        if (xray) {
+                            if (mode === "palindrome" || mode === "substring") {
+                                displayHtml = "<span style='opacity:0.25;'>" + it.pre + "</span><span style='background:#DCFCE7; color:#166534; padding:1px 4px; border-radius:4px;'>" + it.hi + "</span>";
+                            } else if (mode === "vowels") {
+                                displayHtml = highlightVowel(it.plain, it.vowel);
+                            } else if (mode === "aphaeresis") {
+                                displayHtml = "<span style='background:#FEF3C7; color:#92400E; padding:1px 5px; border-radius:4px; margin-right:2px;'>+" + it.add + "</span>" + it.plain;
+                            }
+                        }
+                        card.innerHTML = "<div style='font-size:15px; font-weight:700; letter-spacing:0.04em;'>" + displayHtml + "</div><div style='font-family:\"Plus Jakarta Sans\", sans-serif; font-size:12px; color:#555; margin-top:5px;'>" + (xray ? it.tag : "Plain tile text (activate X-Ray above)") + "</div>";
+                        gridEl.appendChild(card);
+                    });
+                    noteEl.innerHTML = "<strong>Graphemic Insight:</strong> " + cfg.note;
+                }
+
+                toggleBtn.onclick = () => { xray = !xray; render(); };
+                render();
+            })();
+            </script>
 
             <h2>Six Canonical Orthographic Mechanics (With Real Board Exhibits)</h2>
 

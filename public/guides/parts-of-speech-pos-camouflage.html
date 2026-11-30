@@ -115,7 +115,7 @@
 
         <main class="article-card">
             <span style="display:inline-block; background:#FEF9C3; color:#92400E; border:1.5px solid #CA8A04; border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">
-                SYNTAX &amp; MORPHOLOGY &bull; 8 MIN READ
+                SYNTAX &amp; MORPHOLOGY &bull; INTERACTIVE LAB
             </span>
             <h1>Noun-Verb Camouflage: How Part-of-Speech Shifting Hides Synonyms in Plain Sight</h1>
             <div class="author-byline">
@@ -132,6 +132,114 @@
             <p>
                 In languages with explicit verb infinitive suffixes (such as Spanish <em>-ar/-er/-ir</em> or German <em>-en</em>), a dictionary entry printed inside a puzzle square announces its grammatical role instantly. Modern English stripped away almost all grammatical endings centuries ago. Deprived of surrounding sentence context on an uppercase tile grid, readers walk straight into <strong>Noun Default Bias</strong>—and overlook hidden verb and adjective synonyms sitting directly in front of them.
             </p>
+
+            <section id="pos-slot-lab" style="background:#FAF8F5; border:2px solid var(--border-lip); border-left:7px solid #CA8A04; border-radius:14px; box-shadow:4px 4px 0 var(--border-lip); padding:20px; margin:24px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <span style="display:inline-block; background:#FEF9C3; color:#92400E; border:1px solid #CA8A04; border-radius:5px; padding:2px 8px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700;">INTERACTIVE SYNTAX LAB</span>
+                        <h3 style="margin:6px 0 0 0; font-size:18px;">5-Frame Syntactic Slot-Tester &amp; Zero-Derivation Flipper</h3>
+                    </div>
+                    <span id="posMatchBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; background:#FFFFFF; padding:4px 10px; border:1.5px solid var(--border-lip); border-radius:6px; font-weight:700;">Active Frame: Transitive Verb</span>
+                </div>
+                <p style="font-size:13.5px; margin-bottom:12px;">
+                    Pick any syntactic sentence frame below to test all 8 ambiguous tiles simultaneously—or click any individual tile to inspect how English zero-derivation hides verb categories behind everyday concrete nouns.
+                </p>
+                <div id="posFrameBtns" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+                <div id="posGrid" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:12px;"></div>
+                <div id="posDetail" style="padding:12px 14px; border-radius:8px; border:1.5px solid var(--border-lip); background:#FFFFFF; font-size:13.5px; color:#141413; margin-bottom:10px;"></div>
+                <button type="button" id="posResetBtn" class="btn-tactile btn-secondary" style="font-size:12px; padding:7px 14px;">Reset Frame</button>
+            </section>
+            <script>
+            (function() {
+                const TILES = [
+                    { w: "HAWK", noun: "Raptor bird", verb: "Sell / cry wares aloud (Transitive)" },
+                    { w: "BRUSH", noun: "Hair grooming tool", verb: "Touch lightly in passing (Transitive)" },
+                    { w: "TANK", noun: "Armored vehicle / aquarium", verb: "Plummet / fail suddenly (Intransitive)" },
+                    { w: "KISS", noun: "Affectionate peck", verb: "Graze / make gentle contact (Transitive)" },
+                    { w: "CRATER", noun: "Impact pit on the Moon", verb: "Drop sharply / collapse (Intransitive)" },
+                    { w: "BOTTOM OUT", noun: "No standalone count noun", verb: "Hit lowest floor (Intransitive phrasal)" },
+                    { w: "SKIM", noun: "Low-fat milk modifier", verb: "Glide just past surface (Transitive)" },
+                    { w: "GRAZE", noun: "Minor skin scrape", verb: "Brush past lightly (Transitive)" }
+                ];
+                const FRAMES = {
+                    trans: {
+                        btn: "\"They will ___ the item.\"",
+                        label: "Transitive Action Frame",
+                        hits: ["BRUSH", "GRAZE", "KISS", "SKIM", "HAWK"],
+                        summary: "Parallelism Lock on 4 Synonyms: BRUSH, GRAZE, KISS, and SKIM all satisfy transitive 'Touch lightly' syntax! HAWK also passes transitive syntax grammatically ('hawk wares'), showing why POS sorting narrows candidates down fast."
+                    },
+                    intrans: {
+                        btn: "\"Ratings ___ed overnight.\"",
+                        label: "Intransitive Decline Frame",
+                        hits: ["BOTTOM OUT", "CRATER", "TANK"],
+                        summary: "3/4 Collapse Cluster Identified! Unambiguous phrasal verb BOTTOM OUT forces concrete nouns CRATER and TANK to flip into intransitive verbs ('Ratings cratered / tanked / bottomed out')."
+                    },
+                    adj: {
+                        btn: "\"A very ___ view.\"",
+                        label: "Gradable Adjective Frame",
+                        hits: [],
+                        summary: "0/8 Pass: Zero tiles here pass gradable attributive adjective syntax—eliminating false modifier theories cleanly."
+                    },
+                    noun: {
+                        btn: "\"I spotted three ___s.\"",
+                        label: "Count Noun Default Bias",
+                        hits: ["BRUSH", "CRATER", "GRAZE", "HAWK", "KISS", "TANK"],
+                        summary: "Noun Default Bias Warning! Reading isolated uppercase tiles as count nouns yields 6 disjoint domains (bird, hairbrush, pit, scrape, romance, armor) with zero coherent 4-word group."
+                    },
+                    plural: {
+                        btn: "\"These ___ are...\"",
+                        label: "Mandatory Pluralia Tantum",
+                        hits: [],
+                        summary: "0/8 Pass: None of these bare forms wear mandatory plural morphology (unlike GROUNDS, SCISSORS, or TWEEZERS)."
+                    }
+                };
+                let activeFrame = "trans";
+                let inspectedWord = null;
+
+                const btnRow = document.getElementById("posFrameBtns");
+                const gridEl = document.getElementById("posGrid");
+                const badgeEl = document.getElementById("posMatchBadge");
+                const detailEl = document.getElementById("posDetail");
+
+                function render() {
+                    const f = FRAMES[activeFrame];
+                    badgeEl.textContent = "Active Frame: " + f.label;
+                    btnRow.innerHTML = "";
+                    Object.keys(FRAMES).forEach(k => {
+                        const b = document.createElement("button");
+                        b.type = "button";
+                        b.textContent = FRAMES[k].btn;
+                        b.style.cssText = "padding:6px 10px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700; cursor:pointer; background:" + (activeFrame === k ? "#141413" : "#FFFFFF") + "; color:" + (activeFrame === k ? "#FFFFFF" : "#141413") + ";";
+                        b.onclick = () => { activeFrame = k; inspectedWord = null; render(); };
+                        btnRow.appendChild(b);
+                    });
+
+                    gridEl.innerHTML = "";
+                    TILES.forEach(item => {
+                        const passes = f.hits.includes(item.w);
+                        const isPicked = inspectedWord === item.w;
+                        const isTrap = activeFrame === "noun" && passes;
+                        const bg = isPicked ? "#1E40AF" : (passes ? (isTrap ? "#FEF3C7" : "#DCFCE7") : "#FFFFFF");
+                        const ink = isPicked ? "#FFFFFF" : (passes ? (isTrap ? "#92400E" : "#166534") : "#777");
+                        const t = document.createElement("button");
+                        t.type = "button";
+                        t.innerHTML = item.w + "<span style='display:block; font-size:10px; font-weight:600; margin-top:3px;'>" + (passes ? (isTrap ? "NOUN DECOY" : "PASSES") : "FAILS") + "</span>";
+                        t.style.cssText = "padding:9px 4px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; cursor:pointer; background:" + bg + "; color:" + ink + ";";
+                        t.onclick = () => { inspectedWord = item.w; render(); };
+                        gridEl.appendChild(t);
+                    });
+
+                    if (inspectedWord) {
+                        const info = TILES.find(x => x.w === inspectedWord);
+                        detailEl.innerHTML = "<strong>" + info.w + " Zero-Derivation Profile:</strong> <em>Noun Default:</em> " + info.noun + " &bull; <em>Flipped Verb Sense:</em> " + info.verb;
+                    } else {
+                        detailEl.innerHTML = "<strong>Diagnostic Result:</strong> " + f.summary;
+                    }
+                }
+                document.getElementById("posResetBtn").onclick = () => { activeFrame = "trans"; inspectedWord = null; render(); };
+                render();
+            })();
+            </script>
 
             <h2>The Noun Default Bias on Context-Free Tiles</h2>
             <p>
