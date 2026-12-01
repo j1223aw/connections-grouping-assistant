@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261121c">
 
     <style>
         .interactive-artifact {
@@ -34,7 +34,7 @@
         }
         .tier-tab-bar {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
             margin-bottom: 20px;
         }
@@ -107,6 +107,19 @@
         .deep-dive-card.blue   { border-left: 8px solid var(--tier-blue); }
         .deep-dive-card.purple { border-left: 8px solid var(--tier-purple); }
     </style>
+
+    <link rel="canonical" href="https://connectionsassistant.com/nyt-connections-guide.html">
+
+    <!-- Open Graph / Social Media Card Meta -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="NYT Connections Rules, Strategy & How to Play | Connections Assistant">
+    <meta property="og:description" content="The ultimate beginner-to-advanced guide on how to play NYT Connections. Master color tiers, identify tricky wordplay, and avoid common traps.">
+    <meta property="og:url" content="https://connectionsassistant.com/nyt-connections-guide.html">
+    <meta property="og:image" content="https://connectionsassistant.com/todays_family_board.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NYT Connections Rules, Strategy & How to Play | Connections Assistant">
+    <meta name="twitter:description" content="The ultimate beginner-to-advanced guide on how to play NYT Connections. Master color tiers, identify tricky wordplay, and avoid common traps.">
+    <meta name="twitter:image" content="https://connectionsassistant.com/todays_family_board.png">
 </head>
 <body>
 
@@ -121,8 +134,10 @@
                     🔥 <span id="streakCount">1</span> Day Streak
                 </a>
                 <div class="nav-links">
-                    <a href="index.html">Solver</a>
+                    <a href="index.html">Daily Hints</a>
+                    <a href="scratchboard.html">Scratchboard</a>
                     <a href="breakdowns.html">Breakdowns</a>
+                    <a href="guides.html">Articles</a>
                     <a href="nyt-connections-guide.html" class="active">Guide</a>
                     <a href="strategy.html">Strategy</a>
                     <a href="faq.html">FAQ</a>
@@ -137,7 +152,7 @@
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <span class="tier-badge badge-purple" style="margin: 0; font-size: 10px; padding: 2px 7px;">DAILY WALKTHROUGH</span>
                 <span style="font-size: 13px; font-weight: 700; color: var(--ink);">
-                    Stuck on today's cutting-edge decoy or baby gear with first letter changed? Watch Saturday's breakdown &rarr;
+                    Stuck on today's deceptive "BIRDS & TRASH PANDA" decoy trap? Watch Monday's breakdown &rarr;
                 </span>
             </div>
             <a href="breakdowns.html#today" class="btn-tactile btn-primary" style="padding: 6px 12px; font-size: 11px; white-space: nowrap; text-decoration: none;">
@@ -255,11 +270,8 @@
             <h4>☕ Enjoying Your Morning Puzzle Companion?</h4>
             <p>We love keeping this helper fast, free, and easy to use for everyone enjoying their daily morning word puzzle. If our gentle hints helped you today, consider buying us a coffee!</p>
             <div class="support-btn-group">
-                <a href="https://ko-fi.com/connectionsassistant" target="_blank" rel="noopener noreferrer" class="btn-support btn-kofi">
-                    ☕ Tip $3 on Ko-fi
-                </a>
                 <a href="https://paypal.me/j1223aw/2" target="_blank" rel="noopener noreferrer" class="btn-support btn-paypal">
-                    🅿️ Tip $2 via PayPal
+                    ☕ Tip $2 via PayPal
                 </a>
             </div>
         </section>
@@ -268,6 +280,7 @@
     <!-- Global Footer -->
     <footer>
         <p>&copy; 2026 Connections Grouping Assistant. All rights reserved.</p>
+            <p style="font-size: 11px; opacity: 0.8; margin: 4px auto 12px; max-width: 600px;">Connections Grouping Assistant is an independent educational companion and is not affiliated with, sponsored by, or endorsed by The New York Times Company.</p>
         <p style="margin: 4px 0 12px 0;">This independent helper utility is not affiliated with the New York Times Company.</p>
         <div class="footer-links">
             <a href="about.html">About Us</a>

@@ -1450,7 +1450,7 @@ def generate_index_html(puzzle_file="daily_puzzle.json", output_file="public/ind
                 {day_name}, {formatted_date} &bull; Puzzle #{pid}
             </p>
             <p style="font-size: 15px; color: var(--ink-muted); margin: 0; max-width: 720px;">
-                Independent daily strategy guide for the New York Times Connections word puzzle. Follow our progressive hint ladder below to solve at your own pace without accidental spoilers.
+                Welcome to your friendly, zero-spoiler daily companion for the New York Times Connections word puzzle. Follow our gentle hint ladder at your own pace without accidental spoilers.
             </p>
         </div>
 
@@ -1557,21 +1557,21 @@ def generate_index_html(puzzle_file="daily_puzzle.json", output_file="public/ind
             </details>
         </div>
 
-        <!-- Level 4: The 5-Word Decoy Trap Alert (Click to Reveal) -->
+        <!-- Level 4: Friendly Heads-Up: Red Herring Watch (Click to Reveal) -->
         <div class="content-card">
             <div class="section-header">
-                <h2>4. The Danger Trap: Red Herring Advisory</h2>
-                <span class="badge-pill badge-danger">High Decoy Risk</span>
+                <h2>4. Friendly Heads-Up: Today's Red Herring Watch</h2>
+                <span class="badge-pill badge-warning">Decoy Watch</span>
             </div>
             <p style="font-size: 14px; color: var(--ink-muted); margin: 0 0 14px 0;">
-                Today's board features an intentional red herring engineered to burn an early guess:
+                Today's board features a playful overlap designed to tug at your first glance:
             </p>
 
             <details class="spoiler-toggle">
-                <summary>⚠️ Reveal Today's Primary Decoy Trap ("{curated['trap']['title']}")</summary>
+                <summary>⚠️ Peek at Today's Primary Decoy Overlap ("{curated['trap']['title']}")</summary>
                 <div class="spoiler-body">
                     <div style="background: #fef2f2; border: 1.5px solid #ef4444; border-radius: 8px; padding: 14px; margin-bottom: 12px; color: #991b1b;">
-                        <h4 style="margin: 0 0 6px 0; font-size: 15px;">🚨 Seductive Decoy: "{curated['trap']['title']}"</h4>
+                        <h4 style="margin: 0 0 6px 0; font-size: 15px;">🕵️ Clever Decoy Overlap: "{curated['trap']['title']}"</h4>
                         <p style="margin: 0; font-size: 14px;">
                             {curated['trap']['body']}
                         </p>
@@ -1634,9 +1634,9 @@ def generate_index_html(puzzle_file="daily_puzzle.json", output_file="public/ind
             </p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px;">
                 <div style="background: var(--canvas); border: 1.5px solid var(--border-lip); border-radius: 8px; padding: 14px;">
-                    <h4 style="margin: 0 0 6px 0; font-size: 15px;">🛡️ Avoid The 5-Word Trap</h4>
+                    <h4 style="margin: 0 0 6px 0; font-size: 15px;">🛡️ Navigate 5-Word Overlaps Calmly</h4>
                     <p style="margin: 0; font-size: 13px; color: var(--ink-muted); line-height: 1.5;">
-                        Whenever you spot 5 words fitting a theme, never guess immediately. Use deterministic Orphan-Tile Audits to expose the Bridge Tile first.
+                        Whenever 5 words seem to fit one theme, pause before submitting and let the rest of the board point out the extra Bridge Tile.
                     </p>
                     <a href="guides/five-word-trap-elimination.html" style="display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #6c5ce7;">Read 5-Word Elimination Guide &rarr;</a>
                 </div>

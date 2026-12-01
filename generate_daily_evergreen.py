@@ -158,9 +158,33 @@ def _load_curated_notes(p_date: str, pid: int) -> dict[str, str]:
     return notes
 
 
+TONE_SOFTENERS = [
+    (re.compile(r"\bcareless\s+(readers?|solvers?|players?)\b", re.I), r"hurried \1"),
+    (re.compile(r"\bcasual\s+guessers?\b", re.I), "players trying quick hunches"),
+    (re.compile(r"\belite\s+solvers?\b", re.I), "practiced solvers"),
+    (re.compile(r"\bglaringly\s+obvious\b", re.I), "delightfully clear"),
+    (re.compile(r"\b(guess|guessing|click|clicking|swap|swapping|bouncing)\s+blindly\b", re.I), r"\1 without checking the rest of the board"),
+    (re.compile(r"\bnever\s+blindly\b", re.I), "never solely by elimination"),
+    (re.compile(r"\bblind\s+leftover\b", re.I), "unverified leftover"),
+    (re.compile(r"\bfool(?:ing|ed)?\s+you\b", re.I), "nudging your first glance"),
+    (re.compile(r"\bgibberish\b", re.I), "an unexpected mismatch"),
+    (re.compile(r"\bdefinition\s+matching\s+useless\b", re.I), "single-word definitions only part of the picture"),
+    (re.compile(r"\b(?:do\s+not|don't)\s+panic\b", re.I), "take a calm breath"),
+    (re.compile(r"\bno-brainer\b", re.I), "natural starting point"),
+    (re.compile(r"\bruthlessly\b", re.I), "cleverly"),
+    (re.compile(r"\bforbid\s+yourself\b", re.I), "hold off briefly"),
+    (re.compile(r"\bbrutal\s+combinatorics\b", re.I), "surprising combinatorics"),
+    (re.compile(r"\bsenior\s+players?\b", re.I), "everyday players"),
+    (re.compile(r"\belderly\b", re.I), "all readers"),
+]
+
+
 def _format_prose_html(text: str, board_words: list[str]) -> str:
-    """Escape HTML cleanly, convert *italics*, remove placeholders/markdown, and highlight board words."""
-    safe = html.escape(str(text).strip())
+    """Escape HTML cleanly, enforce welcoming tone, convert *italics*, and highlight board words."""
+    raw_clean = str(text).strip()
+    for rx_bad, repl in TONE_SOFTENERS:
+        raw_clean = rx_bad.sub(repl, raw_clean)
+    safe = html.escape(raw_clean)
     safe = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", safe)
     safe = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", safe)
     safe = safe.replace("*", "").replace("`", "")
@@ -226,6 +250,7 @@ def _build_prompts(puzzle_data: dict[str, Any], curated: dict[str, str]) -> tupl
         f"{base_facts}\n"
         "STRICT RULES:\n"
         "- Reference ONLY the exact words and exact category titles listed above. Never invent words not on this board.\n"
+        "- Use a warm, welcoming, encouraging peer-to-peer morning-coach voice. Never use scolding, condescending, or elitist terms (such as 'careless', 'blindly', 'fooling you', 'gibberish', 'useless', 'casual guessers', 'elite solvers', 'Do not panic', 'glaringly obvious', or 'ruthlessly').\n"
         "- Write crisp, rigorous, engaging analytical English prose (no fluff, no robotic fillers, no markdown formatting).\n"
         "- Target rich length so this article teaches transferable pattern recognition.\n\n"
         "Return a valid JSON object with EXACTLY these keys:\n"
@@ -624,7 +649,7 @@ def _render_html(
                     if (mistakesLeft > 0) mistakesLeft -= 1;
                     fbEl.style.background = oneAway ? "#FEF3C7" : "#FEE2E2";
                     fbEl.style.color = oneAway ? "#92400E" : "#991B1B";
-                    fbEl.textContent = oneAway ? "One away! Three of your four tiles share one group." : "Mismatch — zero groups contain at least 3 of those tiles (possible cross-tier decoy!).";
+                    fbEl.textContent = oneAway ? "One away! Three of your four tiles share one group." : "Not a match yet — fewer than 3 of those tiles share one group (watch for cross-tier decoys!).";
                     render();
                 }};
                 document.getElementById("rpShuffleBtn").onclick = () => {{

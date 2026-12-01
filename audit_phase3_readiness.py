@@ -277,6 +277,51 @@ def audit():
         ),
     }
 
+    # CHK-012: Welcoming, Friendly & Non-Condescending Tone Mandate
+    disallowed_tone_patterns = [
+        ("careless solver/reader", re.compile(r"\bcareless\s+(?:readers?|solvers?|players?)\b", re.I)),
+        ("casual guesser", re.compile(r"\bcasual\s+guessers?\b", re.I)),
+        ("elite solver", re.compile(r"\belite\s+solvers?\b", re.I)),
+        ("glaringly obvious", re.compile(r"\bglaringly\s+obvious\b", re.I)),
+        ("blindly guessing/clicking", re.compile(r"\b(?:guess(?:ing)?|click(?:ing)?|swap(?:ping)?|bouncing)\s+blindly\b", re.I)),
+        ("never blindly", re.compile(r"\bnever\s+blindly\b", re.I)),
+        ("blind leftover", re.compile(r"\bblind\s+leftover\b", re.I)),
+        ("fooling/fooled you", re.compile(r"\bfool(?:ing|ed)\s+you\b", re.I)),
+        ("gibberish", re.compile(r"\bgibberish\b", re.I)),
+        ("definition matching useless", re.compile(r"\bdefinition\s+matching\s+useless\b", re.I)),
+        ("do not panic", re.compile(r"\b(?:do\s+not|don't)\s+panic\b", re.I)),
+        ("wrong quartet!", re.compile(r"\bwrong\s+quartet!", re.I)),
+        ("inhibitory slip", re.compile(r"\binhibitory\s+slip\b", re.I)),
+        ("patronizing age label", re.compile(r"\b(?:senior\s+players?|elderly|SeniorGames)\b", re.I)),
+        ("condescending simplicity", re.compile(r"\beven\s+a\s+(?:child|beginner|novice)\b", re.I)),
+        ("no-brainer", re.compile(r"\bno-brainer\b", re.I)),
+        ("ruthlessly", re.compile(r"\bruthlessly\b", re.I)),
+        ("forbid yourself", re.compile(r"\bforbid\s+yourself\b", re.I)),
+        ("brutal combinatorics", re.compile(r"\bbrutal\s+combinatorics\b", re.I)),
+        ("fail badly", re.compile(r"\bfail\s+badly\b", re.I)),
+    ]
+    all_tone_pages = [PUBLIC_DIR / p for p in CORE_PAGES if (PUBLIC_DIR / p).exists()] + guide_files + archive_files
+    tone_violations = []
+    for tf in all_tone_pages:
+        raw_html = tf.read_text(encoding="utf-8", errors="ignore")
+        # Inspect visible text + interactive inline scripts (so UI feedback strings are also audited)
+        no_style = re.sub(r"<style.*?>.*?</style>", " ", raw_html, flags=re.S | re.I)
+        for label, rx in disallowed_tone_patterns:
+            if rx.search(no_style):
+                tone_violations.append(f"{tf.name} ({label})")
+
+    welcome_anchors_ok = True
+    for ep in ("index.html", "guides.html", "strategy.html", "breakdowns.html", "contact.html"):
+        ep_txt = (PUBLIC_DIR / ep).read_text(encoding="utf-8", errors="ignore").lower()
+        if not any(w in ep_txt for w in ("welcome", "friendly", "gentle", "comfortable", "morning")):
+            welcome_anchors_ok = False
+
+    chk12_ok = len(tone_violations) == 0 and welcome_anchors_ok
+    results["CHK-012 (Welcoming & Non-Condescending Tone Mandate)"] = {
+        "status": "PASS" if chk12_ok else "FAIL",
+        "details": f"Audited {len(all_tone_pages)} pages. Violations: {tone_violations}. Welcoming entrypoints: {welcome_anchors_ok}.",
+    }
+
     print("\n" + "="*70)
     print("PHASE 3 VERIFICATION & COMPLIANCE AUDIT")
     print("="*70)

@@ -221,7 +221,7 @@
                     if (mistakesLeft > 0) mistakesLeft -= 1;
                     fbEl.style.background = oneAway ? "#FEF3C7" : "#FEE2E2";
                     fbEl.style.color = oneAway ? "#92400E" : "#991B1B";
-                    fbEl.textContent = oneAway ? "One away! Three of your four tiles share one group." : "Mismatch — zero groups contain at least 3 of those tiles (possible cross-tier decoy!).";
+                    fbEl.textContent = oneAway ? "One away! Three of your four tiles share one group." : "Not a match yet — fewer than 3 of those tiles share one group (watch for cross-tier decoys!).";
                     render();
                 };
                 document.getElementById("rpShuffleBtn").onclick = () => {
@@ -257,7 +257,7 @@
 
             <h2>Semantic Entropy &amp; Red-Herring Overlap Analysis</h2>
             <p>The board is saturated with primary semantic lures, most notably the wildlife theme (<code>SWAN</code>, <code>HAWK</code>, <code>ROBIN</code>, <code>RACCOON</code>) and the concept of commerce (<code>PEDDLE</code>, <code>VEND</code>, SELL). These strong, concrete associations are designed to draw attention away from the more abstract, structural categories. The true challenge is that the words are not merely nouns or verbs; they are components that must fit a specific grammatical slot, such as a word preceding &#x27;DIVE&#x27; or a section type, forcing a shift from semantic grouping to syntactic grouping.</p>
-            <p>Polysemy and part-of-speech ambiguity are rampant across the tiles. For example, &#x27;<code>MOVE</code>&#x27; functions as a verb (Yellow), a noun (Green), and potentially a concept (Purple). Similarly, &#x27;<code>CITY</code>&#x27; is a proper noun, a common noun, and a section type. This ambiguity forces the solver to treat each word not as a standalone concept, but as a variable whose grammatical role must be determined by the context of the hidden category, making simple definition matching useless.</p>
+            <p>Polysemy and part-of-speech ambiguity are rampant across the tiles. For example, &#x27;<code>MOVE</code>&#x27; functions as a verb (Yellow), a noun (Green), and potentially a concept (Purple). Similarly, &#x27;<code>CITY</code>&#x27; is a proper noun, a common noun, and a section type. This ambiguity invites you to look past isolated dictionary definitions and treat each word as a flexible puzzle piece whose grammatical role fits the hidden category.</p>
             <p>Bridge Tiles—words that could plausibly fit into multiple categories—are the primary source of entropy. Tiles like &#x27;<code>STAGE</code>&#x27; or &#x27;<code>SCUBA</code>&#x27; could be interpreted as types of activity, or they could be the necessary component for a compound noun. The difficulty lies in the fact that a seemingly perfect fit in one category (e.g., <code>STAGE</code> as a location) often prevents the formation of a more structurally sound, yet less obvious, category (e.g., ___ DIVE). Recognizing the constraint that governs the <em>entire</em> set is paramount.</p>
 
             <h3>Key Bridge Tiles &amp; Overlap Engineering</h3>

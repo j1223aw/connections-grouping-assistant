@@ -120,13 +120,13 @@
             </div>
 
             <p>
-                Nothing drains a solver's four mistakes faster than spotting a crystal-clear category—only to realize five separate words on the board legitimately satisfy it. Beginners often celebrate finding five options and treat the extra word as a minor inconvenience, guessing their favorite four and hoping for either an instant solve or a helpful <em>"One away..."</em> prompt. That instinct turns a straightforward puzzle into pure mathematical roulette. Under a four-mistake ceiling, brute-forcing five candidate subsets is mathematically rigged to break streaks.
+                Nothing drains a solver's four mistakes faster than spotting a crystal-clear category—only to realize five separate words on the board legitimately satisfy it. It is completely natural to feel encouraged when five options fit and consider testing four right away, hoping for either an instant lock or a helpful <em>"One away..."</em> nudge. Yet with only four mistakes available across the whole board, testing five overlapping subsets by feel quickly eats into your margin.
             </p>
             <p>
-                Instead of asking, <em>"Which four of these five feel strongest?"</em>, disciplined solvers invert the question entirely: <em>"Which single tile among these five is strictly required elsewhere on the board to rescue another three-word cluster?"</em> By shifting focus away from the crowded five-word pool and auditing the remaining eleven tiles first, you turn guesswork into a deterministic proof.
+                Instead of asking, <em>"Which four of these five feel strongest?"</em>, we can invert the question cleanly: <em>"Which single tile among these five is most helpful elsewhere on the board to complete another three-word cluster?"</em> By shifting focus gently away from the crowded five-word pool and checking the remaining eleven tiles first, guesswork turns into a calm, rewarding deduction.
             </p>
 
-            <h2>The Brutal Combinatorics of 5-Choose-4</h2>
+            <h2>The Surprising Math of 5-Choose-4</h2>
             <p>
                 When five distinct tiles—call them A, B, C, D, and E—all satisfy a rule, there are <strong>5 choose 4 = 5 unique four-word combinations</strong>. Suppose the true odd-one-out is tile E. On your first guess, you have only a <strong>20% chance (1 in 5)</strong> of excluding E right away. If you happen to include E in that opening submission, NYT Connections flashes <em>"One away..."</em>—which merely tells you that one of your four chosen tiles is E, leaving four equally plausible subsets for your remaining three lives. Without outside deductions, a worst-case sequence burns all four strikes before your fourth option even gets tested. Worse still, in rare six-word homophone boards (like Puzzle #1260's <code>EYE, WHY, TEA, GEE, SEA, EWE</code>), guessing combinations expands to <strong>6 choose 4 = 15 possibilities</strong>. Guessing is never optimal.
             </p>
@@ -154,7 +154,7 @@
 
             <h2>The Orphan-Tile Audit: Step-by-Step Proof Method</h2>
             <p>
-                Whenever you identify five plausible candidates for a group, freeze your mouse immediately. Do not rank the five words internally. Instead, leave all five unsubmitted and execute the four-step <strong>Orphan-Tile Audit</strong> across the other eleven tiles:
+                Whenever you identify five plausible candidates for a group, take a calm pause before clicking Submit. Rather than ranking the five words immediately, leave all five unselected for a moment and try the four-step <strong>Orphan-Tile Audit</strong> across the other eleven tiles:
             </p>
             <ol>
                 <li><strong>Park the 5 Candidates Visually:</strong> On paper or in our <a href="../scratchboard.html">Practice Scratchboard</a>, drag all five overlapping tiles to the bottom row so your visual attention stays fixed on the remaining eleven words above them.</li>
@@ -205,7 +205,7 @@
 
             <h2>Why 6-Word Traps Are Even Deadlier (And How Symmetry Solves Them)</h2>
             <p>
-                On rare occasions—such as Puzzle #1260's iconic letter-sound cluster featuring <code>EYE, WHY, TEA, GEE, SEA,</code> and <code>EWE</code>—an editor stretches a five-word ambiguity all the way to <strong>six</strong> apparent candidates. At six candidates, guessing blindly expands to <code>6 choose 4 = 15</code> possible subsets, shrinking your opening odds from 20% down to under 7%. Worse, two of those six words might actually split into a <em>secondary</em> trap elsewhere on the board (for instance, liquid terms like <code>TEA</code> and <code>SEA</code> overlapping with <code>BATH</code> and <code>WELL</code>).
+                On rare occasions—such as Puzzle #1260's iconic letter-sound cluster featuring <code>EYE, WHY, TEA, GEE, SEA,</code> and <code>EWE</code>—an editor stretches a five-word ambiguity all the way to <strong>six</strong> apparent candidates. At six candidates, guessing by trial and error expands to <code>6 choose 4 = 15</code> possible subsets, shrinking opening odds from 20% down to under 7%. Worse, two of those six words might actually split into a <em>secondary</em> overlap elsewhere on the board (for instance, liquid terms like <code>TEA</code> and <code>SEA</code> overlapping with <code>BATH</code> and <code>WELL</code>).
             </p>
             <p>
                 Solving six-word pools relies on the exact same inversion as five-word traps, doubled down into an <strong>Anchor-First Isolation</strong> workflow: find every single multi-word phrase or rigid trivia group elsewhere on the board first. In Puzzle #1260, locking down compound trivia like <em>Bubble ___</em> (which needed <code>TEA</code>, alongside <code>GUM, BATH, WRAP</code>) and pronoun homophones (which pulled <code>EYE</code> and <code>EWE</code> alongside <code>HEE</code> and <code>WEE</code>) drained three candidates out of the six-word ambiguity in rapid succession. Every bridge tile you remove elsewhere shrinks the remaining ambiguity exponentially—from 15 subsets down to 5, and then down to a deterministic certainty of 1.

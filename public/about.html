@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261121c">
 
     <style>
         .about-card {
@@ -34,13 +34,15 @@
             font-family: 'Fraunces', serif;
             font-size: 30px;
             margin-bottom: 10px;
+            color: var(--ink);
         }
         .about-card h2 {
             font-family: 'Fraunces', serif;
             font-size: 21px;
-            margin: 22px 0 10px 0;
+            margin: 24px 0 12px 0;
             padding-bottom: 6px;
             border-bottom: 2px solid var(--stone);
+            color: var(--ink);
         }
         .about-card p {
             font-size: 14.5px;
@@ -83,12 +85,163 @@
             line-height: 1.5;
             display: block;
         }
-        @media (max-width: 600px) {
+
+        /* Founding Team & Leadership Card */
+        .team-profile-card {
+            background: #FFFFFF;
+            border: 2px solid var(--border-lip);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 3px 3px 0 var(--border-lip);
+            margin: 18px 0 24px 0;
+            display: flex;
+            gap: 22px;
+            align-items: flex-start;
+        }
+        .team-avatar-box {
+            flex-shrink: 0;
+            width: 76px;
+            height: 76px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2D3436 0%, #1E272E 100%);
+            border: 2px solid var(--border-lip);
+            box-shadow: 2px 2px 0 var(--border-lip);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-family: 'Fraunces', serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .team-info {
+            flex: 1;
+        }
+        .team-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .team-name {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            margin: 0;
+        }
+        .team-role {
+            display: inline-block;
+            background: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #C8E6C9;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 10px;
+        }
+        .team-bio {
+            font-size: 14.5px;
+            color: var(--ink-muted);
+            line-height: 1.6;
+            margin: 8px 0 14px 0;
+        }
+        .team-links {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-profile-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #24292E;
+            color: #FFFFFF !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1.5px solid #1B1F23;
+            box-shadow: 2px 2px 0 var(--border-lip);
+            text-decoration: none;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-profile-link:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0 var(--border-lip);
+            background: #1B1F23;
+        }
+        .btn-repo-link {
+            background: #FAF8F5;
+            color: var(--ink) !important;
+            border: 1.5px solid var(--border-lip);
+        }
+        .btn-repo-link:hover {
+            background: #F3EFF9;
+            color: var(--ink) !important;
+        }
+
+        @media (max-width: 640px) {
             .pillar-grid {
                 grid-template-columns: 1fr;
             }
+            .team-profile-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 18px;
+            }
+            .team-header-row {
+                justify-content: center;
+            }
+            .team-links {
+                justify-content: center;
+            }
         }
     </style>
+
+    <link rel="canonical" href="https://connectionsassistant.com/about.html">
+
+    <!-- Structured Data (JSON-LD): AboutPage & Organization Leadership -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About Connections Grouping Assistant",
+      "url": "https://connectionsassistant.com/about.html",
+      "description": "About Connections Grouping Assistant: our mission, cognitive linguistics methodology, and founding engineering leadership building AI-powered puzzle analytics.",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Connections Assistant Labs",
+        "url": "https://connectionsassistant.com/",
+        "founder": {
+          "@type": "Person",
+          "name": "Joel A. Wade",
+          "jobTitle": "Founder & Lead Engineer",
+          "email": "support@connectionsassistant.com",
+          "sameAs": "https://github.com/j1223aw"
+        }
+      }
+    }
+    </script>
+
+
+    <!-- Open Graph / Social Media Card Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Us & Mission | Connections Grouping Assistant">
+    <meta property="og:description" content="Learn about the mission behind Connections Grouping Assistant: providing zero-spoiler cognitive practice to help daily word puzzle players protect their streaks.">
+    <meta property="og:url" content="https://connectionsassistant.com/about.html">
+    <meta property="og:image" content="https://connectionsassistant.com/todays_family_board.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Us & Mission | Connections Grouping Assistant">
+    <meta name="twitter:description" content="Learn about the mission behind Connections Grouping Assistant: providing zero-spoiler cognitive practice to help daily word puzzle players protect their streaks.">
+    <meta name="twitter:image" content="https://connectionsassistant.com/todays_family_board.png">
 </head>
 <body>
     <header>
@@ -98,8 +251,11 @@
             </a>
             <div class="nav-right">
                 <div class="nav-links">
-                    <a href="index.html">Solver</a>
+                    <a href="index.html">Daily Hints</a>
+                    <a href="scratchboard.html">Scratchboard</a>
                     <a href="breakdowns.html">Breakdowns</a>
+                    <a href="guides.html">Articles</a>
+                    <a href="about.html#leadership">Leadership</a>
                     <a href="nyt-connections-guide.html">Guide</a>
                     <a href="strategy.html">Strategy</a>
                     <a href="faq.html">FAQ</a>
@@ -111,14 +267,47 @@
     <div class="container">
         <main class="about-card">
             <div style="display:inline-block; background:#F3EFF9; border:1.5px solid var(--border-lip); border-radius:6px; padding:3px 10px; font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:700; margin-bottom:12px;">
-                ABOUT CONNECTIONS ASSISTANT
+                COMPANY MISSION &amp; LEADERSHIP
             </div>
-            <h1>Helping Puzzle Lovers Protect Their Streaks Without Spoilers</h1>
+            <h1>Cognitive Puzzle Intelligence &amp; Zero-Spoiler Streak Protection</h1>
             <p>
-                <strong>Connections Grouping Assistant</strong> (created and maintained by <em>ConnectionsCoach</em>) was built for a simple frustration every daily word-game player knows: seeing a clever four-word trap, wanting to test your logic on paper before risking one of your four precious New York Times guesses, and not wanting an answer key to accidentally spoil the fun.
+                <strong>Connections Grouping Assistant</strong> is a software platform engineered and operated by <strong>Connections Assistant Labs</strong>. Founded by systems engineer <strong>Joel A. Wade</strong>, the platform develops AI-powered semantic analytics, cognitive linguistics modeling, and interactive zero-spoiler scratchboards for daily word puzzle enthusiasts worldwide.
+            </p>
+            <p>
+                The platform was born from a familiar morning moment shared by puzzle solvers everywhere: encountering a clever four-word decoy, wanting to test hunches calmly without burning an official New York Times guess, and seeking friendly, encouraging clues without spoiling the thrill of solving. Every page here is written as an inviting morning coffee companion—warm, clear, and welcoming to every solver at the table.
             </p>
 
-            <h2>Our Core Philosophy</h2>
+            <h2 id="leadership">Founding Team &amp; Engineering Leadership</h2>
+            <p>
+                Connections Grouping Assistant is designed, developed, and maintained by a technical founder with deep enterprise engineering and cloud systems experience:
+            </p>
+
+            <div class="team-profile-card" id="team">
+                <div class="team-avatar-box">
+                    JW
+                </div>
+                <div class="team-info">
+                    <div class="team-header-row">
+                        <h3 class="team-name">Joel A. Wade</h3>
+                        <span class="team-role">Founder &amp; Lead Systems Engineer</span>
+                    </div>
+                    <p class="team-bio">
+                        Joel brings extensive expertise across enterprise IT infrastructure, systems engineering, cloud architecture, and automated AI/software pipelines. Applying enterprise reliability and data automation principles to cognitive gaming and natural language processing, he architected Connections Assistant's high-throughput semantic analysis engine, progressive hint systems, and zero-spoiler interactive web tools.
+                    </p>
+                    <div class="team-links">
+                        <a href="https://github.com/j1223aw" target="_blank" rel="noopener noreferrer" class="btn-profile-link">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            Engineering Portfolio on GitHub: Joel A. Wade
+                        </a>
+                        <a href="https://github.com/j1223aw/connections-grouping-assistant" target="_blank" rel="noopener noreferrer" class="btn-profile-link btn-repo-link">
+                            View Platform Architecture Repository &rarr;
+                        </a>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted);">Contact: <a href="mailto:support@connectionsassistant.com" style="color: inherit; text-decoration: underline;">support@connectionsassistant.com</a></span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Our Core Product Vision &amp; Methodology</h2>
             <div class="pillar-grid">
                 <div class="pillar-box">
                     <strong>🛡️ Zero-Spoiler Practice First</strong>
@@ -154,19 +343,21 @@
 
             <h2>Independent Fan Companion Disclaimer</h2>
             <p>
-                Connections Grouping Assistant is an independent, fan-built educational companion and strategy resource. It is <strong>not</strong> affiliated with, sponsored by, or endorsed by The New York Times Company. All daily puzzles are meant to be played on the official New York Times Games platform.
+                Connections Grouping Assistant is an independent cognitive gaming intelligence platform and strategy resource engineered by Connections Assistant Labs. It is <strong>not</strong> affiliated with, sponsored by, or endorsed by The New York Times Company. All daily puzzles are intellectual property of The New York Times and are meant to be played on the official New York Times Games platform.
             </p>
 
             <h2>Connect With Us</h2>
             <p>
-                Have feedback, a bug report, or a clever Purple category suggestion? Reach out via our <a href="contact.html">Contact page</a>, join the daily thread discussion with <a href="https://www.reddit.com/user/ConnectionsCoach/" target="_blank" rel="noopener noreferrer">u/ConnectionsCoach on Reddit</a>, or subscribe on <a href="https://www.youtube.com/@ConnectionsAssistant" target="_blank" rel="noopener noreferrer">YouTube (@ConnectionsAssistant)</a>.
+                For platform inquiries, partnership discussions, or technical support, contact our team directly at <a href="mailto:support@connectionsassistant.com">support@connectionsassistant.com</a>. You can also reach out via our <a href="contact.html">Contact page</a>, join community puzzle discussions with <a href="https://www.reddit.com/user/ConnectionsCoach/" target="_blank" rel="noopener noreferrer">u/ConnectionsCoach on Reddit</a>, or watch daily video deconstructions on <a href="https://www.youtube.com/@ConnectionsAssistant" target="_blank" rel="noopener noreferrer">YouTube (@ConnectionsAssistant)</a>.
             </p>
         </main>
 
         <footer>
-            <p>&copy; 2026 Connections Grouping Assistant. Independent Puzzle Companion.</p>
+            <p>&copy; 2026 Connections Assistant Labs / Joel A. Wade. Independent Cognitive Puzzle Companion.</p>
+            <p style="font-size: 11px; opacity: 0.8; margin: 4px auto 12px; max-width: 600px;">Connections Grouping Assistant is an independent educational companion and is not affiliated with, sponsored by, or endorsed by The New York Times Company.</p>
             <div class="footer-links">
-                <a href="index.html">Solver</a>
+                <a href="index.html">Daily Hints</a>
+                <a href="scratchboard.html">Scratchboard</a>
                 <a href="breakdowns.html">Breakdowns</a>
                 <a href="about.html">About</a>
                 <a href="privacy.html">Privacy Policy</a>

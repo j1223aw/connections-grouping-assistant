@@ -223,7 +223,7 @@
                         const ink = isPicked ? "#FFFFFF" : (passes ? (isTrap ? "#92400E" : "#166534") : "#777");
                         const t = document.createElement("button");
                         t.type = "button";
-                        t.innerHTML = item.w + "<span style='display:block; font-size:10px; font-weight:600; margin-top:3px;'>" + (passes ? (isTrap ? "NOUN DECOY" : "PASSES") : "FAILS") + "</span>";
+                        t.innerHTML = item.w + "<span style='display:block; font-size:10px; font-weight:600; margin-top:3px;'>" + (passes ? (isTrap ? "NOUN DECOY" : "FITS FRAME") : "DOESN'T FIT") + "</span>";
                         t.style.cssText = "padding:9px 4px; border-radius:6px; border:1.5px solid #141413; font-family:'JetBrains Mono', monospace; font-size:11.5px; font-weight:700; cursor:pointer; background:" + bg + "; color:" + ink + ";";
                         t.onclick = () => { inspectedWord = item.w; render(); };
                         gridEl.appendChild(t);
@@ -276,7 +276,7 @@
             </div>
 
             <div class="example-board-box">
-                <strong>Exhibit B — Intransitive Collapse Verbs ("Plummet / Fail Badly"):</strong>
+                <strong>Exhibit B — Intransitive Collapse Verbs ("Plummet / Drop Sharply"):</strong>
                 <div class="tile-strip">
                     <div class="tile-chip">BOTTOM OUT</div>
                     <div class="tile-chip">CRATER</div>
@@ -303,10 +303,10 @@
 
             <h2>Inflectional Disguises: Hidden Plurals, <code>-ING</code> Gerunds, and <code>-ED</code> Participles</h2>
             <p>
-                Zero-derivation extends even to words wearing apparent plural or tense endings. Watch out for two tricky inflectional cross-overs that trap careless readers:
+                Zero-derivation extends even to words wearing apparent plural or tense endings. Watch out for two tricky inflectional cross-overs that catch even attentive readers by surprise:
             </p>
             <ul>
-                <li><strong>The <code>-S</code> Ending Ambush:</strong> An <code>-S</code> ending normally shouts <em>plural noun</em>, yet also forms third-person singular present-tense verbs—as well as singular uncountable nouns! Words like <code>BUFFETS, CHECKS, GROUNDS, LEADS, ROCKS, SECONDS, WEATHERS</code> shift unpredictably between plural things ("coffee grounds," "musical leads") and singular verbs ("It seconds the motion," "It weathers the storm"). Notice also how <code>SECONDS</code> or <code>FORWARDS</code> can lock a verb set while fooling you with plural sports/time nouns.</li>
+                <li><strong>The <code>-S</code> Ending Ambush:</strong> An <code>-S</code> ending normally shouts <em>plural noun</em>, yet also forms third-person singular present-tense verbs—as well as singular uncountable nouns! Words like <code>BUFFETS, CHECKS, GROUNDS, LEADS, ROCKS, SECONDS, WEATHERS</code> shift unpredictably between plural things ("coffee grounds," "musical leads") and singular verbs ("It seconds the motion," "It weathers the storm"). Notice also how <code>SECONDS</code> or <code>FORWARDS</code> can lock a verb set while masquerading as plural sports or time nouns.</li>
                 <li><strong>The <code>-ING</code> Adjective vs. Verb Trap:</strong> Words ending in <code>-ING</code> split across gerund nouns (<em>jogging, baking</em>), progressive verbs, and standalone qualitative adjectives (<code>CHARMING, DASHING, STRIKING, REVOLTING</code>—"very appealing" vs. "causing disgust" vs. physical verbs!). Remember: <em>You can say "a very charming view" or "a very striking view," whereas "a very baking view" crashes grammatically.</em> Attributive intensifier tests separate true adjectives from activity gerunds instantly.</li>
                 <li><strong>Animal &amp; Body-Part Verbs:</strong> English boasts a massive stock of body-part and animal verbs (<code>ARM, BACK, ELBOW, EYE, FOOT, HAND, HEAD, SHOULDER, STOMACH</code>; <code>APE, BADGER, DUCK, FERRET, FOX, HOG, MONKEY, RAT, SNAKE, WEASEL</code>). Whenever animal or anatomy nouns lack three obvious taxonomic cousins on a grid, test whether all four name manipulative or physical human actions!</li>
             </ul>

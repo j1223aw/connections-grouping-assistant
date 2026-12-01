@@ -285,12 +285,12 @@
                     if (era === "2008") {
                         if (solved.length >= 2 && finalLives > 0) finalLives -= 1;
                         fbEl.style.background = "#FEE2E2"; fbEl.style.color = "#991B1B";
-                        fbEl.textContent = solved.length >= 2 ? "Wrong quartet! (-1 sudden-death life; 2008 walls give zero 'One away' hint.)" : "No match — early 2008 guesses cost zero lives, only clock time!";
+                        fbEl.textContent = solved.length >= 2 ? "Not a match (-1 sudden-death life — notice how 2008 walls gave zero 'One away...' nudge!)." : "Not a match — early 2008 guesses cost zero lives, only clock time!";
                     } else {
                         if (globalMistakes > 0) globalMistakes -= 1;
                         fbEl.style.background = oneAway ? "#FEF3C7" : "#FEE2E2";
                         fbEl.style.color = oneAway ? "#92400E" : "#991B1B";
-                        fbEl.textContent = oneAway ? "One away! Modern 2023+ UI warns you when 3 of 4 clues match." : "Mismatch (-1 global mistake). Check SWISS or cheese idioms!";
+                        fbEl.textContent = oneAway ? "One away! Modern 2023+ UI warns you when 3 of 4 clues match." : "Not a match yet (-1 global mistake). Check SWISS or cheese idioms!";
                     }
                     render();
                 };

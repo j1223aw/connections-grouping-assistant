@@ -127,7 +127,7 @@
             </div>
 
             <p>
-                Watch two equally literate players open the exact same morning 16-word puzzle. Player A spots four comforting synonyms inside fifteen seconds, taps Submit immediately, smiles when the yellow banner slides into place, grabs a quick green cluster, and then crashes into a brick wall on the remaining eight tiles—burning all four mistakes trying to untangle an opaque Purple wordplay rule paired with an ambiguous Blue trivia set. Player B spends four quiet minutes arranging every single tile on paper or on a scratchboard, makes zero guesses until all sixteen words sit inside four crisp columns, and walks away with a clean Reverse Rainbow.
+                Imagine two equally thoughtful solvers opening the exact same morning 16-word puzzle. Player A spots four comforting synonyms inside fifteen seconds, taps Submit right away, smiles when the yellow banner slides into place, grabs a quick green cluster, and then runs into a tricky tangle on the remaining eight tiles—spending mistakes trying to untangle an abstract Purple wordplay rule alongside an unfamiliar Blue trivia set. Player B spends four quiet minutes arranging every single tile on paper or on a scratchboard, holds back guesses until all sixteen words sit inside four crisp columns, and walks away with a clean Reverse Rainbow.
             </p>
             <p>
                 The gap between Player A and Player B has almost nothing to do with vocabulary size. It comes down to a single procedural discipline known as <strong>Pre-Solving</strong> (or <em>full-board partitioning</em>). Instead of treating a 16-tile grid as four sequential multiple-choice questions that you grade one by one, Pre-Solving treats the puzzle as what it mathematically is: an exact partition of sixteen elements into four mutually exclusive quartets where every single decision imposes tight boundary constraints on the rest of the board.
@@ -141,7 +141,7 @@
                 Even when a greedy Yellow submission happens to be wrong only occasionally—or worse, even when it is <em>partly</em> right but triggers a "One away..." warning—clicking Submit prematurely locks your brain into an unverified framing and spends precious life tokens while twelve tiles remain chaotic. Worse still, imagine submitting a greedy Yellow quartet that actually contains a Bridge Tile from Blue by mistake: you get penalized, still do not know which of your four tiles caused the miss, and have burned 25% of your total error budget without gaining a clean partition of the remaining twelve words.
             </p>
             <p>
-                Pre-Solving inverts the workflow completely. You forbid yourself from clicking Submit until you can assign <strong>every one of the sixteen tiles</strong> to an explicit four-word label. If Tiles 1–12 fit neatly into three verified themes, yet Tiles 13–16 look like grammatical and semantic gibberish—for example, a novelist, an abstract phrase, a single-word pop icon, and an ancient concept—you immediately discover that one of your earlier groups stole a Bridge Tile that rightfully belongs with the leftovers. Catching that theft mentally costs zero mistakes. Catching it after clicking costs your streak.
+                Pre-Solving inverts the workflow calmly. You hold off on clicking Submit until you can assign <strong>every one of the sixteen tiles</strong> to an explicit four-word label. If Tiles 1–12 fit neatly into three verified themes, yet Tiles 13–16 look like an odd grammatical mismatch—for example, a novelist, an abstract phrase, a single-word pop icon, and an ancient concept—you immediately notice that one of your earlier groups borrowed a Bridge Tile that rightfully belongs with the leftovers. Catching that overlap mentally costs zero mistakes and keeps your solve stress-free.
             </p>
 
             <h2>The Combinatorial Trap of the "8-Tile Endgame Wall"</h2>
@@ -189,7 +189,7 @@
                 <li><strong>Anchor on Monosemous Outliers First:</strong> <code>PEDDLE</code> and <code>VEND</code> have almost zero secondary nouns or idioms—they practically force transitive verb readings meaning <em>sell</em>. Checking the remaining tiles under the verb sense snaps <code>HAWK</code> (to cry wares aloud) and <code>MOVE</code> (to move inventory) straight out of their animal/chess decoys. That gives tentative <strong>Group A (Sell):</strong> <code>HAWK, MOVE, PEDDLE, VEND</code>.</li>
                 <li><strong>Track the Next Cleanest Constraint:</strong> <code>ZORRO</code> and <code>RACCOON</code> sit awkwardly next to ordinary words unless interpreted through visual motif—black eye masks! Adding <code>BANDIT</code> and <code>ROBIN</code> (Batman's masked partner) completes <strong>Group B (Masked figures):</strong> <code>BANDIT, RACCOON, ROBIN, ZORRO</code>. Notice <code>ROBIN</code> could not join a bird group without leaving <code>ZORRO</code> and <code>RACCOON</code> completely orphaned.</li>
                 <li><strong>Audit the Remaining 8 Tiles Together:</strong> Left over are <code>CITY, DUMPSTER, OPINION, SCUBA, SPORTS, STAGE, STYLE, SWAN</code>. Now two awkward concrete tiles—<code>DUMPSTER</code> and <code>SCUBA</code>—immediately force a compound-phrase scan. What single word follows both <em>dumpster ___</em> and <em>scuba ___</em>? <strong>DIVE</strong>! Testing all eight tiles yields <code>DUMPSTER, SCUBA, STAGE, SWAN</code> (<strong>Group C: ___ Dive</strong>).</li>
-                <li><strong>Verify the Final Quartet Positively (Never Blindly):</strong> The last four tiles must cohere cleanly on their own merits before we trust our earlier assignments: <code>CITY, OPINION, SPORTS, STYLE</code>. Every single one names a classic <strong>Newspaper Section</strong>. All four quartets balance at <code>4 + 4 + 4 + 4 = 16</code> with zero stranded orphans and zero leftover guesses!</li>
+                <li><strong>Verify the Final Quartet Positively:</strong> Check that the last four tiles cohere cleanly on their own merits before trusting earlier assignments: <code>CITY, OPINION, SPORTS, STYLE</code>. Every single one names a classic <strong>Newspaper Section</strong>. All four quartets balance at <code>4 + 4 + 4 + 4 = 16</code> with zero stranded orphans and zero leftover guesses!</li>
             </ol>
 
             <section id="presolve-lab" style="background:#FAF8F5; border:2px solid var(--border-lip); border-left:7px solid #2563EB; border-radius:14px; box-shadow:4px 4px 0 var(--border-lip); padding:20px; margin:24px 0;">
@@ -274,7 +274,7 @@
                     if (incomplete) {
                         fbEl.style.background = "#FEF3C7";
                         fbEl.style.color = "#92400E";
-                        fbEl.textContent = "Pre-Solving Rule: Partition all 16 words cleanly (4 per bucket) before verifying!";
+                        fbEl.textContent = "Friendly Pre-Solve Tip: Place all 16 words into your 4 buckets first so we can verify the full board together!";
                         return;
                     }
                     const targetSets = GROUPS.map(g => new Set(g.words));
@@ -287,7 +287,7 @@
                         const badCount = solved.filter(idx => idx === -1).length;
                         fbEl.style.background = "#FEE2E2";
                         fbEl.style.color = "#991B1B";
-                        fbEl.textContent = badCount + " bucket(s) contain a misplaced Bridge Tile. Audit ORGAN (Musical Instrument), HORN, and ___ PIPE (Bag, Drain, Exhaust, Stove) before locking in!";
+                        fbEl.textContent = "Close! " + badCount + " bucket(s) have a sneaky Bridge Tile swapped—take another calm look at ORGAN (Musical Instrument), HORN, and ___ PIPE (Bag, Drain, Exhaust, Stove)!";
                     }
                 };
                 document.getElementById("psShuffleBtn").onclick = () => {
@@ -369,10 +369,10 @@
                 Adopt this repeatable routine for seven consecutive mornings and track how sharply your mistake count drops:
             </p>
             <ol>
-                <li><strong>Open a Zero-Risk Workspace First:</strong> Rather than tapping tiles nervously on the live board where an accidental double-tap submits an unverified group, lay out candidates using our <a href="../scratchboard.html">Interactive Scratchboard</a> or jot four quick rows on scrap paper.</li>
+                <li><strong>Open a Zero-Risk Workspace First:</strong> Rather than testing tiles directly on the live board where an accidental tap submits an unverified group, lay out candidates comfortably on our <a href="../scratchboard.html">Interactive Scratchboard</a> or jot four quick rows on scrap paper.</li>
                 <li><strong>Hit Shuffle Twice Before Anchoring:</strong> Spatial layout intentionally places decoy clusters in Row 1 or diagonal pairs. Double-shuffling breaks Row-1 visual priming before you commit any hypotheses.</li>
                 <li><strong>Draft Tentatively Using Soft Brackets:</strong> Write down any clean quartet you see, but keep overlapping candidate words flagged with a star (<code>HAWK*</code>) until you verify whether another column requires that tile.</li>
-                <li><strong>Refuse "Blind Leftover" Submissions:</strong> Never count three solved groups and blindly click the remaining four words without naming their uniting rule. If you cannot articulate what binds Tiles 13–16, assume one of your earlier groups is wrong and audit every starred Bridge Tile.</li>
+                <li><strong>Confirm Your Final Four Words Together:</strong> Rather than counting three solved groups and clicking the remaining four words without checking their uniting rule, take ten seconds to name what binds Tiles 13–16. If they feel disconnected, check whether one of your earlier groups borrowed a starred Bridge Tile.</li>
                 <li><strong>Rank by Abstractness &amp; Execute Four Clean Clicks:</strong> Confirm all four labels, sort from wordplay/meta down to literal synonyms, and submit cleanly—protecting your streak through disciplined board arithmetic rather than speed.</li>
             </ol>
 

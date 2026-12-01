@@ -98,7 +98,7 @@ def step_stage_manual_upload(puzzle_path: Path):
         "🟩 TIER 2 • MODERATE (Contextual Link) — Connected by a common theme or subject\n"
         "🟦 TIER 3 • CHALLENGING (Trivia & Patterns) — Specialized trivia or shared word patterns\n"
         "🟪 TIER 4 • TRICKIEST (Lateral Wordplay) — Clever wordplay or spelling tricks\n\n"
-        "#NYTConnections #WordPuzzle #BrainTeaser #ConnectionsHints #Shorts #KeepSharp #SeniorGames"
+        "#NYTConnections #WordPuzzle #BrainTeaser #ConnectionsHints #Shorts #KeepSharp #MorningPuzzle"
     )
     drop1_comment = (
         "🧩 Practice today's 16 words risk-free (Zero Spoilers) without burning your 4 NYT guesses! "
