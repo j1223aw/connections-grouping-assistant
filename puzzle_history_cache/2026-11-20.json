@@ -1,0 +1,70 @@
+{
+  "id": 1258,
+  "api_id": 1364,
+  "puzzle_number": 1258,
+  "date": "2026-11-20",
+  "starting_board": [
+    "BEAST",
+    "SPOT",
+    "CANDELABRA",
+    "TOY",
+    "TEACUP",
+    "COWSLIP",
+    "POCKET",
+    "CLOCK",
+    "REGISTER",
+    "DIPHTHONG",
+    "WIZARD",
+    "CATCH",
+    "MINIATURE",
+    "ACE",
+    "STUTTGARTER",
+    "MAVEN"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "PERSON WHO EXCELS AT SOMETHING",
+      "words": [
+        "ACE",
+        "BEAST",
+        "MAVEN",
+        "WIZARD"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "NOTICE",
+      "words": [
+        "CATCH",
+        "CLOCK",
+        "REGISTER",
+        "SPOT"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "DESCRIPTORS FOR SMALL ANIMALS",
+      "words": [
+        "MINIATURE",
+        "POCKET",
+        "TEACUP",
+        "TOY"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "ENDING IN LINGERIE",
+      "words": [
+        "CANDELABRA",
+        "COWSLIP",
+        "DIPHTHONG",
+        "STUTTGARTER"
+      ]
+    }
+  ]
+}

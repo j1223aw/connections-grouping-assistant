@@ -1,0 +1,70 @@
+{
+  "id": 1266,
+  "api_id": 1379,
+  "puzzle_number": 1266,
+  "date": "2026-11-28",
+  "starting_board": [
+    "FOOD",
+    "FUDGE",
+    "CHERRY",
+    "HEM",
+    "DARN",
+    "SKIRT",
+    "NUTS",
+    "BAR",
+    "MUSIC",
+    "BELL",
+    "MATE",
+    "BORDER",
+    "BLAST",
+    "PATCH",
+    "RIM",
+    "SEVEN"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "MILD OATHS",
+      "words": [
+        "BLAST",
+        "DARN",
+        "FUDGE",
+        "NUTS"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "EDGE",
+      "words": [
+        "BORDER",
+        "HEM",
+        "RIM",
+        "SKIRT"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "SYMBOLS ON A SLOT MACHINE",
+      "words": [
+        "BAR",
+        "BELL",
+        "CHERRY",
+        "SEVEN"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "SOUL ___",
+      "words": [
+        "FOOD",
+        "MATE",
+        "MUSIC",
+        "PATCH"
+      ]
+    }
+  ]
+}

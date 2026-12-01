@@ -1,0 +1,70 @@
+{
+  "id": 1268,
+  "api_id": 1381,
+  "puzzle_number": 1268,
+  "date": "2026-11-30",
+  "starting_board": [
+    "SWAN",
+    "BANDIT",
+    "RACCOON",
+    "CITY",
+    "HAWK",
+    "STAGE",
+    "ROBIN",
+    "DUMPSTER",
+    "SPORTS",
+    "MOVE",
+    "SCUBA",
+    "STYLE",
+    "PEDDLE",
+    "OPINION",
+    "ZORRO",
+    "VEND"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "SELL",
+      "words": [
+        "HAWK",
+        "MOVE",
+        "PEDDLE",
+        "VEND"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "NEWSPAPER SECTIONS",
+      "words": [
+        "CITY",
+        "OPINION",
+        "SPORTS",
+        "STYLE"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "THEY HAVE EYE MASKS",
+      "words": [
+        "BANDIT",
+        "RACCOON",
+        "ROBIN",
+        "ZORRO"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "___ DIVE",
+      "words": [
+        "DUMPSTER",
+        "SCUBA",
+        "STAGE",
+        "SWAN"
+      ]
+    }
+  ]
+}

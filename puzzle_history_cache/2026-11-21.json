@@ -1,0 +1,70 @@
+{
+  "id": 1259,
+  "api_id": 1371,
+  "puzzle_number": 1259,
+  "date": "2026-11-21",
+  "starting_board": [
+    "BREATH",
+    "BUTTER",
+    "FOOL",
+    "SATISFACTION",
+    "COURTESY",
+    "HORSES",
+    "OWN",
+    "DEVIL",
+    "SUGAR",
+    "TONGUE",
+    "EMPRESS",
+    "WAIT TIME",
+    "HELPFULNESS",
+    "BLACK AND WHITE",
+    "HIEROPHANT",
+    "GIRL SCOUT"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "KINDS OF COOKIES",
+      "words": [
+        "BLACK AND WHITE",
+        "BUTTER",
+        "GIRL SCOUT",
+        "SUGAR"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "THINGS RATED IN A CUSTOMER SURVEY",
+      "words": [
+        "COURTESY",
+        "HELPFULNESS",
+        "SATISFACTION",
+        "WAIT TIME"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "TAROT CARDS, WITH \"THE\"",
+      "words": [
+        "DEVIL",
+        "EMPRESS",
+        "FOOL",
+        "HIEROPHANT"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "HOLD YOUR ___",
+      "words": [
+        "BREATH",
+        "HORSES",
+        "OWN",
+        "TONGUE"
+      ]
+    }
+  ]
+}

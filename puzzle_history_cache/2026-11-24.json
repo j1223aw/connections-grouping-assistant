@@ -1,0 +1,70 @@
+{
+  "id": 1262,
+  "api_id": 1374,
+  "puzzle_number": 1262,
+  "date": "2026-11-24",
+  "starting_board": [
+    "PLAYGROUND",
+    "PAPER FAN",
+    "BIG BOX STORE",
+    "CRATER",
+    "ACCORDION",
+    "MOUNTAIN",
+    "TROMBONE",
+    "LINK",
+    "TANK",
+    "CUPCAKE LINER",
+    "AMINO ACID",
+    "MICROSCOPE",
+    "FIREPLACE BELLOWS",
+    "NOSEDIVE",
+    "POWERPOINT DECK",
+    "BOTTOM OUT"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "DROP DRAMATICALLY",
+      "words": [
+        "BOTTOM OUT",
+        "CRATER",
+        "NOSEDIVE",
+        "TANK"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "THINGS WITH PLEATED FOLDS",
+      "words": [
+        "ACCORDION",
+        "CUPCAKE LINER",
+        "FIREPLACE BELLOWS",
+        "PAPER FAN"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "THINGS WITH SLIDES",
+      "words": [
+        "MICROSCOPE",
+        "PLAYGROUND",
+        "POWERPOINT DECK",
+        "TROMBONE"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "THINGS THAT FORM CHAINS",
+      "words": [
+        "AMINO ACID",
+        "BIG BOX STORE",
+        "LINK",
+        "MOUNTAIN"
+      ]
+    }
+  ]
+}

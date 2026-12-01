@@ -1,0 +1,70 @@
+{
+  "id": 1263,
+  "api_id": 1372,
+  "puzzle_number": 1263,
+  "date": "2026-11-25",
+  "starting_board": [
+    "EAGLE",
+    "PILE",
+    "HALF-PIPE",
+    "DIMENSIONS",
+    "OLLIE",
+    "SHOULDER",
+    "WEAVE",
+    "NECK PILLOW",
+    "RAMP",
+    "PARABOLA",
+    "OODLE",
+    "MEDIAN",
+    "HORSESHOE",
+    "MATERIAL",
+    "LANE",
+    "OBERMAN"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "PARTS OF A FREEWAY",
+      "words": [
+        "LANE",
+        "MEDIAN",
+        "RAMP",
+        "SHOULDER"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "U-SHAPED THINGS",
+      "words": [
+        "HALF-PIPE",
+        "HORSESHOE",
+        "NECK PILLOW",
+        "PARABOLA"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "RUG SPECIFICATIONS",
+      "words": [
+        "DIMENSIONS",
+        "MATERIAL",
+        "PILE",
+        "WEAVE"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "DOGS BREEDS MINUS FIRST LETTER",
+      "words": [
+        "EAGLE",
+        "OBERMAN",
+        "OLLIE",
+        "OODLE"
+      ]
+    }
+  ]
+}

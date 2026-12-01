@@ -8,9 +8,12 @@ Combines:
 3. The 16-Word Complete Guide: Definitions, Pronunciations, Word Origins, and Everyday Example Sentences.
 4. British English Sub-Baritone Audio Calibration (en-GB-RyanNeural, pitch -8Hz, rate -2%, FFmpeg bass EQ).
 5. 1080p 16:9 Widescreen Neo-Brutalist Visual Engine rendered with Playwright and hardware-accelerated with NVENC.
+6. 100% Dynamic Ingestion & Strict Compile-Time Audio-Puzzle Parity Enforcement.
 """
 
+import argparse
 import asyncio
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -24,6 +27,7 @@ OUTPUT_DIR = BASE_DIR / "output_masterclass"
 TEMP_DIR = OUTPUT_DIR / "temp_deep_dive"
 FINAL_VIDEO = OUTPUT_DIR / "today_deep_dive_masterclass.mp4"
 METADATA_FILE = OUTPUT_DIR / "today_deep_dive_metadata.txt"
+DEFAULT_PUZZLE_FILE = BASE_DIR / "daily_puzzle.json"
 
 VOICE_NAME = "en-GB-RyanNeural"
 VOICE_PITCH = "-8Hz"
@@ -33,121 +37,8 @@ EQ_FILTER = "bass=g=3.5:f=110"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 TEMP_DIR.mkdir(parents=True, exist_ok=True)
 
-# Complete Curated Lexicon for Today's Puzzle (Nov 12, 2026 - Puzzle #1250)
-CURATED_LEXICON = {
-    "GOOD HEAVENS": {
-        "ipa": "[ɡʊd ˈhɛv.ənz]",
-        "pos": "interjection",
-        "definition": "A vintage exclamation expressing surprise, shock, disbelief, or mild consternation without profanity.",
-        "etymology": "Middle English euphemistic substitution for God, invoking the celestial heavens.",
-        "sentence": "'Good heavens, look at how quickly the afternoon passed!' she remarked as the sun dipped below the horizon."
-    },
-    "GREAT SCOTT": {
-        "ipa": "[ɡreɪt skɒt]",
-        "pos": "interjection",
-        "definition": "An exclamation of astonishment, wonder, or amazement, famously popularized by Doc Brown.",
-        "etymology": "19th-century American military salute to General Winfield Scott; popularized in Back to the Future.",
-        "sentence": "'Great Scott! You solved today's entire puzzle on your very first try without burning a single guess!'"
-    },
-    "HOLY SMOKES": {
-        "ipa": "[ˈhoʊ.li smoʊks]",
-        "pos": "interjection",
-        "definition": "An informal, colorful exclamation of shock, amazement, or bewildered excitement.",
-        "etymology": "Late 19th-century American colloquial euphemistic oath substituting 'smokes' for sacred terms.",
-        "sentence": "'Holy smokes, did you see how fast that shooting star blazed across the clear midnight sky?'"
-    },
-    "JIMINY CRICKET": {
-        "ipa": "[ˈdʒɪm.ɪ.ni ˈkrɪk.ɪt]",
-        "pos": "interjection",
-        "definition": "A mild, polite exclamation of surprise or bewilderment, later immortalized as Pinocchio's conscience.",
-        "etymology": "Late 19th-century English minced oath for Jesus Christ; later named as Disney's iconic cricket character.",
-        "sentence": "'Jiminy Cricket, that sudden thunderclap shook the entire living room window!'"
-    },
-    "CHANGE PURSE": {
-        "ipa": "[ˈtʃeɪndʒ pɜːrs]",
-        "pos": "noun",
-        "definition": "A small pouch or clasp wallet specifically designed for carrying loose metal coins. First word CHANGE means variation.",
-        "etymology": "Old French changier (to alter, vary) + Middle English purse (pouch, money bag).",
-        "sentence": "She popped open the polished brass clasp of her leather change purse to pay the exact transit fare."
-    },
-    "FLUX CAPACITOR": {
-        "ipa": "[flʌks kəˈpæs.ɪ.tər]",
-        "pos": "noun",
-        "definition": "The fictional core time-travel component of the DeLorean. First word FLUX denotes continuous change or flow.",
-        "etymology": "Latin fluxus (a flowing, alteration) + Late Latin capacitas (capacity, holding charge).",
-        "sentence": "Doc Brown famously sketched the Y-shaped schematic of the flux capacitor after hitting his head on a porcelain sink."
-    },
-    "SHIFT DRESS": {
-        "ipa": "[ʃɪft drɛs]",
-        "pos": "noun",
-        "definition": "A classic, straight-cut dress that hangs loose from the shoulders without a fitted waistline. First word SHIFT means change.",
-        "etymology": "Old English sciftan (to divide, arrange, change direction) + Old French drecier.",
-        "sentence": "She chose a comfortable, breathable linen shift dress for the warm outdoor summer luncheon."
-    },
-    "SWING SET": {
-        "ipa": "[swɪŋ sɛt]",
-        "pos": "noun",
-        "definition": "An outdoor playground frame with suspended seats for swinging back and forth. First word SWING represents oscillation or variation.",
-        "etymology": "Old English swingan (to toss, oscillate, sway back and forth) + Old French sette.",
-        "sentence": "Eager school children raced across the grass toward the playground's tall swing set as soon as the bell rang."
-    },
-    "ARCTIC CHAR": {
-        "ipa": "[ˈɑːrk.tɪk tʃɑːr]",
-        "pos": "noun",
-        "definition": "A cold-water fish of the salmon family native to subpolar and alpine waters. Ends in CHAR, a dry heat cooking method.",
-        "etymology": "Greek arktikos (northern) + Celtic ceara (blood-colored) + Middle English charen (to scorch).",
-        "sentence": "The dinner menu featured pan-seared Arctic char served over a bed of roasted autumn vegetables."
-    },
-    "COMEDY ROAST": {
-        "ipa": "[ˈkɒm.ə.di roʊst]",
-        "pos": "noun",
-        "definition": "A festive banquet where an honored guest is humorously teased with witty insults. Ends in ROAST, an oven cooking method.",
-        "etymology": "Greek komoidia (amusing spectacle) + Old French rostir (to brown over dry heat).",
-        "sentence": "Fellow comedians and close friends gathered on stage for the annual charity comedy roast, exchanging affectionate jabs."
-    },
-    "DOC BROWN": {
-        "ipa": "[dɒk braʊn]",
-        "pos": "noun",
-        "definition": "Dr. Emmett Brown, the eccentric time-travel inventor in Back to the Future. Ends in BROWN, to cook until golden.",
-        "etymology": "Colloquial short form of doctor (Latin docere, to teach) + Old English brūn (golden-brown surface).",
-        "sentence": "Doc Brown adjusted his protective welding goggles before routing 1.21 gigawatts of electricity into the vehicle."
-    },
-    "YOU'RE TOAST": {
-        "ipa": "[jʊər toʊst]",
-        "pos": "phrase",
-        "definition": "A colloquial idiom warning that someone is in severe trouble, finished, or defeated. Ends in TOAST, browned via radiant heat.",
-        "etymology": "Latin torrere (to scorch, parch) via Old French toster; American slang emergence in the 1980s.",
-        "sentence": "'If the head coach catches you arriving late to the championship scrimmage, you're toast!'"
-    },
-    "GLADIATOR SANDALS": {
-        "ipa": "[ˈɡlæd.i.eɪ.tər ˈsæn.dəlz]",
-        "pos": "noun",
-        "definition": "Strappy flat footwear featuring crisscrossing leather bands around the foot and ankle. Starts with GLADIATOR (Best Picture, 2000).",
-        "etymology": "Latin gladiator (swordsman, from gladius) + Greek sandalion (light wooden or leather sole).",
-        "sentence": "She paired her bohemian summer maxi dress with comfortable leather gladiator sandals."
-    },
-    "MARTY MCFLY": {
-        "ipa": "[ˈmɑːr.ti məkˈflaɪ]",
-        "pos": "noun",
-        "definition": "The teenage guitarist hero of the Back to the Future trilogy. Starts with MARTY, Delbert Mann's 1955 Best Picture winner.",
-        "etymology": "Diminutive of Martin (Latin Mars, Roman god) + Gaelic Mac an fhleisdeir (arrow maker's son).",
-        "sentence": "Marty McFly grabbed his skateboard and hooked onto the rear bumper of a passing pickup truck to reach school."
-    },
-    "MOONLIGHT SONATA": {
-        "ipa": "[ˈmuːn.laɪt səˈnɑː.tə]",
-        "pos": "noun",
-        "definition": "Ludwig van Beethoven's beloved Piano Sonata No. 14 in C-sharp minor. Starts with MOONLIGHT (Best Picture, 2016).",
-        "etymology": "Old English mōna (moon) + lēoht (light) + Italian sonata (piece played on an instrument).",
-        "sentence": "The concert hall fell into complete silence as the pianist began the gentle, melancholic chords of Beethoven's Moonlight Sonata."
-    },
-    "ROCKY ROAD": {
-        "ipa": "[ˈrɒk.i roʊd]",
-        "pos": "noun",
-        "definition": "An iconic ice cream flavor packed with rich chocolate, marshmallows, and toasted nuts. Starts with ROCKY (Best Picture, 1976).",
-        "etymology": "Old English rocc (crag, stone) + Old English rād (riding, journey, highway).",
-        "sentence": "On a warm summer evening after dinner, he enjoyed a generous waffle cone of rocky road ice cream."
-    }
-}
+# Curated Lexicon fallback mapping for reference & backward compatibility
+CURATED_LEXICON = {}
 
 SLIDE_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
@@ -386,354 +277,387 @@ SLIDE_TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-SCENES = [
-    {
-        "id": "scene_01_intro_board",
-        "act_pill": "ACT 1: THE BOARD & BACK TO THE FUTURE TRAP",
-        "footer_tag": "Puzzle #1250 Analysis",
-        "narration": (
-            "Welcome to Connections Assistant. Today, we walk through the full puzzle for New York Times Connections "
-            "Puzzle 1250 for Thursday, November 12th. At first glance, the grid presents four tempting sci-fi movie references: "
-            "Great Scott, Flux Capacitor, Doc Brown, and Marty McFly. This is a classic four-color rainbow decoy trap spanning all four tiers. "
-            "Today we will break down each category step by step, followed by the word meanings, "
-            "origins, and pronunciations for all sixteen words."
-        ),
-        "content": """
-        <div class="scene-title">Today's Step-by-Step Walkthrough</div>
-        <div class="scene-subtitle">Puzzle #1250 &bull; Spotting the 4-Color BACK TO THE FUTURE Trap</div>
-        <div class="grid-4x4">
-          <div class="word-tile" style="border: 3.5px dashed #D97706; background: #FEF3C7;">GREAT SCOTT (DECOY)</div>
-          <div class="word-tile">ROCKY ROAD</div>
-          <div class="word-tile">YOU'RE TOAST</div>
-          <div class="word-tile" style="border: 3.5px dashed #D97706; background: #FEF3C7;">FLUX CAPACITOR (DECOY)</div>
-          <div class="word-tile">MOONLIGHT SONATA</div>
-          <div class="word-tile">JIMINY CRICKET</div>
-          <div class="word-tile" style="border: 3.5px dashed #D97706; background: #FEF3C7;">MARTY MCFLY (DECOY)</div>
-          <div class="word-tile">COMEDY ROAST</div>
-          <div class="word-tile" style="border: 3.5px dashed #D97706; background: #FEF3C7;">DOC BROWN (DECOY)</div>
-          <div class="word-tile">CHANGE PURSE</div>
-          <div class="word-tile">ARCTIC CHAR</div>
-          <div class="word-tile">GOOD HEAVENS</div>
-          <div class="word-tile">SHIFT DRESS</div>
-          <div class="word-tile">GLADIATOR SANDALS</div>
-          <div class="word-tile">HOLY SMOKES</div>
-          <div class="word-tile">SWING SET</div>
+
+def ordinal_day(n: int) -> str:
+    """Format day with English ordinal suffix (1st, 2nd, 3rd, 15th, etc.)."""
+    if 11 <= (n % 100) <= 13:
+        suffix = "th"
+    else:
+        suffix = ["th", "st", "nd", "rd", "th"][min(n % 10, 4)]
+    return f"{n}{suffix}"
+
+
+def purge_temp_cache(temp_dir: Path):
+    """Purge stale slides, raw audio, and partial video segments from temp directory."""
+    if temp_dir.exists():
+        count = 0
+        for f in temp_dir.glob("*"):
+            if f.is_file():
+                try:
+                    f.unlink()
+                    count += 1
+                except Exception:
+                    pass
+        print(f"[✓] Stale temp cache purged: {count} assets removed.")
+    else:
+        temp_dir.mkdir(parents=True, exist_ok=True)
+
+
+def build_scenes_for_puzzle(puzzle_data: dict, lexicon_data: dict) -> list[dict]:
+    """Dynamically generate all 10 scenes, HTML slide layouts, and speech scripts for any puzzle."""
+    from generate_masterclass_thumbnail import TRAPS_BY_DATE
+
+    pdate = puzzle_data.get("date", "2026-11-15")
+    pid = str(puzzle_data.get("id", puzzle_data.get("puzzle_number", "1253")))
+
+    try:
+        dt = datetime.strptime(pdate, "%Y-%m-%d")
+        day_of_week = dt.strftime("%A")
+        full_date_str = f"{day_of_week}, {dt.strftime('%B')} {ordinal_day(dt.day)}"
+    except Exception:
+        day_of_week = "Today"
+        full_date_str = pdate
+
+    categories = puzzle_data.get("categories", [])
+    if len(categories) < 4:
+        raise ValueError("Invalid puzzle data: must contain exactly 4 categories.")
+
+    c_yellow = categories[0]
+    c_green = categories[1]
+    c_blue = categories[2]
+    c_purple = categories[3]
+
+    all_words = [w for c in categories for w in c.get("words", [])]
+    starting_board = puzzle_data.get("starting_board", all_words)
+
+    # Trap resolution: check registered traps or build a dynamic 4-tier decoy set
+    trap_info = TRAPS_BY_DATE.get(
+        pdate,
+        {
+            "title": 'The Sneaky Cross-Tier Decoy Trap',
+            "subtitle": "Watch out for words that tempt an immediate grouping across multiple tiers:",
+            "words": [c_yellow["words"][0], c_green["words"][0], c_blue["words"][0], c_purple["words"][0]],
+        },
+    )
+    trap_words_upper = [w.upper() for w in trap_info["words"]]
+
+    # -------------------------------------------------------------
+    # SCENE 1: Intro & Starting Grid with Decoy Trap Highlights
+    # -------------------------------------------------------------
+    grid_tiles_html = []
+    for w in starting_board:
+        if w.upper() in trap_words_upper:
+            grid_tiles_html.append(
+                f'<div class="word-tile" style="border: 3.5px dashed #D97706; background: #FEF3C7;">{w} (DECOY)</div>'
+            )
+        else:
+            grid_tiles_html.append(f'<div class="word-tile">{w}</div>')
+
+    scene_01_content = f"""
+    <div class="scene-title">Today's Step-by-Step Walkthrough</div>
+    <div class="scene-subtitle">Puzzle #{pid} &bull; Spotting {trap_info['title']}</div>
+    <div class="grid-4x4">
+      {''.join(grid_tiles_html)}
+    </div>
+    """
+
+    decoy_spoken = ", ".join(trap_info["words"][:-1]) + f", and {trap_info['words'][-1]}"
+    scene_01_narration = (
+        f"Welcome to Connections Assistant. Today, we walk through the full puzzle for New York Times Connections "
+        f"Puzzle {pid} for {full_date_str}. At first glance, the grid presents a sneaky decoy trap: "
+        f"{decoy_spoken}. This is a deceptive cross-tier grouping designed to tempt an early guess. "
+        f"Today we will break down each category step by step from yellow to purple, followed by the word meanings, "
+        f"origins, and pronunciations for all sixteen words."
+    )
+
+    # -------------------------------------------------------------
+    # Helper for Lexicon Cards & Narration
+    # -------------------------------------------------------------
+    def render_lexicon_scene(tier_name: str, tier_color: str, cat_words: list[str]) -> tuple[str, str]:
+        cards_html = []
+        speech_parts = [f"Here are the four words for {tier_name}, along with their meanings, pronunciations, and example sentences:"]
+
+        for w in cat_words:
+            entry = lexicon_data.get(w.upper(), {})
+            ipa = entry.get("ipa", "")
+            pos = entry.get("pos", "word")
+            definition = entry.get("definition", f"A key word in today's {tier_name} category.")
+            etymology = entry.get("etymology", "Etymology and word origin.")
+            sentence = entry.get("sentence", f"The word '{w}' completes today's Connections grouping.")
+
+            ipa_badge = f'<span class="lexicon-ipa">[{ipa}]</span>' if ipa else ""
+            cards_html.append(f"""
+            <div class="lexicon-card">
+              <div class="lexicon-top"><span class="lexicon-word">{w}</span>{ipa_badge}</div>
+              <div class="lexicon-def">{definition}</div>
+              <div class="lexicon-etym">{etymology}</div>
+              <div class="lexicon-sentence">"{sentence}"</div>
+            </div>
+            """)
+
+            ipa_spoken = f", pronounced {ipa}" if ipa else ""
+            speech_parts.append(
+                f"{w.title()}{ipa_spoken}. Meaning: {definition} In a sentence: {sentence}."
+            )
+
+        content = f"""
+        <div class="scene-title" style="font-size: 34px;">{tier_name} Word Meanings & Origins</div>
+        <div class="lexicon-card-grid">
+          {''.join(cards_html)}
         </div>
         """
-    },
-    {
-        "id": "scene_02_yellow_wwwwwh",
-        "act_pill": "ACT 2: 🟨 TIER 1 • EASIEST (Direct Synonyms)",
-        "footer_tag": 'Category: "GADZOOKS!"',
-        "narration": (
-            "Let us begin with Tier One, Direct Synonyms. Category title: Gadzooks! "
-            "The Who and What: vintage, colorful exclamations expressing shock, astonishment, or surprise. "
-            "Where: Level One, the top yellow banner. "
-            "When: solved early by recognizing expressive outbursts that convey mild astonishment without profanity. "
-            "Why: the constructor anchors the grid with nostalgic expressions from classic literature and screenplays. "
-            "How: confirm each phrase functions as an independent exclamation: Good Heavens, Great Scott, Holy Smokes, and Jiminy Cricket."
-        ),
-        "content": """
-        <div class="tier-banner banner-yellow">
-          <span>🟨 TIER 1 • EASIEST (Direct Synonyms)</span>
-          <span>CATEGORY: "GADZOOKS!"</span>
+        return content, " ".join(speech_parts)
+
+    # -------------------------------------------------------------
+    # Helper for WWWWWH Bento
+    # -------------------------------------------------------------
+    def render_wwwwwh_scene(
+        tier_num: int,
+        tier_label: str,
+        banner_class: str,
+        cat: dict,
+        who_what: str,
+        where_desc: str,
+        when_desc: str,
+        why_desc: str,
+        how_desc: str,
+        takeaway: str,
+    ) -> tuple[str, str]:
+        title = cat.get("title", f"Tier {tier_num}")
+        words = cat.get("words", [])
+        words_joined = ", ".join(words[:-1]) + f", and {words[-1]}"
+
+        content = f"""
+        <div class="tier-banner {banner_class}">
+          <span>{tier_label}</span>
+          <span>CATEGORY: "{title}"</span>
         </div>
         <div class="wwwwwh-bento">
-          <div class="bento-cell"><div class="bento-label">WHO & WHAT</div><div class="bento-val">Vintage, colorful exclamations expressing shock, astonishment, or surprise.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHERE</div><div class="bento-val">Level 1 Yellow Banner; serves as the foundational conceptual anchor of today's grid.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHEN TO SOLVE</div><div class="bento-val">Early in your solve; identify standalone emotional interjections of amazement.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHY IT EXISTS</div><div class="bento-val">Anchors the puzzle with nostalgic spoken phrases before compound wordplay.</div></div>
-          <div class="bento-cell"><div class="bento-label">HOW TO VALIDATE</div><div class="bento-val">Confirm exclamation use: Good Heavens, Great Scott, Holy Smokes, Jiminy Cricket.</div></div>
-          <div class="bento-cell"><div class="bento-label">KEY TAKEAWAY</div><div class="bento-val">GREAT SCOTT tempts the movie trap, but functions here as a classic exclamation.</div></div>
+          <div class="bento-cell"><div class="bento-label">WHO & WHAT</div><div class="bento-val">{who_what}</div></div>
+          <div class="bento-cell"><div class="bento-label">WHERE</div><div class="bento-val">{where_desc}</div></div>
+          <div class="bento-cell"><div class="bento-label">WHEN TO SOLVE</div><div class="bento-val">{when_desc}</div></div>
+          <div class="bento-cell"><div class="bento-label">WHY IT EXISTS</div><div class="bento-val">{why_desc}</div></div>
+          <div class="bento-cell"><div class="bento-label">HOW TO VALIDATE</div><div class="bento-val">{how_desc}</div></div>
+          <div class="bento-cell"><div class="bento-label">KEY TAKEAWAY</div><div class="bento-val">{takeaway}</div></div>
         </div>
         """
-    },
-    {
-        "id": "scene_03_yellow_lexicon",
-        "act_pill": "ACT 2: 🟨 TIER 1 WORD GUIDE",
-        "footer_tag": "Good Heavens • Great Scott • Holy Smokes • Jiminy Cricket",
-        "narration": (
-            "Here are the word meanings, origins, and examples for Tier One. "
-            "Good Heavens, pronounced [ɡʊd ˈhɛv.ənz], a polite expression of surprise, substituting heavens for the divine. In a sentence: Good heavens, look at how quickly the afternoon passed! "
-            "Great Scott, pronounced [ɡreɪt skɒt], an outburst of amazement honoring General Winfield Scott, made famous by Doc Brown. In a sentence: Great Scott! You solved today's entire puzzle on your very first try! "
-            "Holy Smokes, pronounced [ˈhoʊ.li smoʊks], a colorful American exclamation of shock or excitement. In a sentence: Holy smokes, did you see how fast that shooting star blazed across the sky? "
-            "And Jiminy Cricket, pronounced [ˈdʒɪm.ɪ.ni ˈkrɪk.ɪt], a minced oath for Jesus Christ, later Disney's conscience. In a sentence: Jiminy Cricket, that sudden thunderclap shook the entire living room window!"
-        ),
-        "content": """
-        <div class="scene-title" style="font-size: 34px;">Tier 1 Word Meanings & Origins</div>
-        <div class="lexicon-card-grid">
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">GOOD HEAVENS</span><span class="lexicon-ipa">[ɡʊd ˈhɛv.ənz]</span></div>
-            <div class="lexicon-def">A vintage exclamation expressing surprise, shock, disbelief, or mild consternation.</div>
-            <div class="lexicon-etym">Middle English euphemistic substitution for God, invoking celestial heavens.</div>
-            <div class="lexicon-sentence">"Good heavens, look at how quickly the afternoon passed!"</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">GREAT SCOTT</span><span class="lexicon-ipa">[ɡreɪt skɒt]</span></div>
-            <div class="lexicon-def">An exclamation of astonishment, wonder, or amazement; popularized in Back to the Future.</div>
-            <div class="lexicon-etym">19th-century American military salute honoring General Winfield Scott.</div>
-            <div class="lexicon-sentence">"Great Scott! You solved today's puzzle without burning a guess!"</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">HOLY SMOKES</span><span class="lexicon-ipa">[ˈhoʊ.li smoʊks]</span></div>
-            <div class="lexicon-def">An informal, colorful exclamation of shock, amazement, or bewildered excitement.</div>
-            <div class="lexicon-etym">Late 19th-century American colloquial euphemism substituting 'smokes' for sacred terms.</div>
-            <div class="lexicon-sentence">"Holy smokes, did you see how fast that shooting star blazed?"</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">JIMINY CRICKET</span><span class="lexicon-ipa">[ˈdʒɪm.ɪ.ni ˈkrɪk.ɪt]</span></div>
-            <div class="lexicon-def">A mild, polite exclamation of surprise or bewilderment, later immortalized as Pinocchio's conscience.</div>
-            <div class="lexicon-etym">Late 19th-century English minced oath; later Disney's iconic cricket.</div>
-            <div class="lexicon-sentence">"Jiminy Cricket, that sudden thunderclap shook the entire window!"</div>
-          </div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_04_green_wwwwwh",
-        "act_pill": "ACT 3: 🟩 TIER 2 • MODERATE (Contextual Link)",
-        "footer_tag": "Category: Starting With Variations",
-        "narration": (
-            "Next is Tier Two, Contextual Links. Category title: Starting With Variations. "
-            "Who and What: compound nouns or phrases whose opening words are direct synonyms for fluctuation, alteration, or change. "
-            "Where: Level Two, the green banner. "
-            "When: identified when you isolate the first word of each two-word term. "
-            "Why: tests your ability to spot shared meanings hidden at the head of everyday phrases. "
-            "How: test the leading words: Change in Change Purse, Flux in Flux Capacitor, Shift in Shift Dress, and Swing in Swing Set."
-        ),
-        "content": """
-        <div class="tier-banner banner-green">
-          <span>🟩 TIER 2 • MODERATE (Contextual Link)</span>
-          <span>CATEGORY: STARTING WITH VARIATIONS</span>
-        </div>
-        <div class="wwwwwh-bento">
-          <div class="bento-cell"><div class="bento-label">WHO & WHAT</div><div class="bento-val">Compound terms whose opening words are synonyms for fluctuation, alteration, or change.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHERE</div><div class="bento-val">Level 2 Green Banner; tests vocabulary breadth across compound word heads.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHEN TO SOLVE</div><div class="bento-val">Identifiable once you isolate the opening word of each multi-word phrase.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHY IT EXISTS</div><div class="bento-val">Hides dynamic synonyms (Change, Flux, Shift, Swing) inside unrelated objects.</div></div>
-          <div class="bento-cell"><div class="bento-label">HOW TO VALIDATE</div><div class="bento-val">Check opening synonyms: Change Purse, Flux Capacitor, Shift Dress, Swing Set.</div></div>
-          <div class="bento-cell"><div class="bento-label">KEY TAKEAWAY</div><div class="bento-val">FLUX CAPACITOR looks cinematic, but its opening word 'Flux' solves Green.</div></div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_05_green_lexicon",
-        "act_pill": "ACT 3: 🟩 TIER 2 WORD GUIDE",
-        "footer_tag": "Change Purse • Flux Capacitor • Shift Dress • Swing Set",
-        "narration": (
-            "Looking at the variation terms in context: "
-            "Change Purse, pronounced [ˈtʃeɪndʒ pɜːrs], from Old French changier, a small clasp pouch for loose coins. In a sentence: She popped open the polished brass clasp of her leather change purse. "
-            "Flux Capacitor, pronounced [flʌks kəˈpæs.ɪ.tər], from Latin fluxus, a flowing, the DeLorean's core time device. In a sentence: Doc Brown famously sketched the schematic of the flux capacitor after hitting his head. "
-            "Shift Dress, pronounced [ʃɪft drɛs], from Old English sciftan, a straight-cut dress hanging loose from the shoulders. In a sentence: She chose a comfortable linen shift dress for the warm summer luncheon. "
-            "And Swing Set, pronounced [swɪŋ sɛt], from Old English swingan, an outdoor playground frame with suspended seats. In a sentence: Eager school children raced across the grass toward the playground's tall swing set."
-        ),
-        "content": """
-        <div class="scene-title" style="font-size: 34px;">Tier 2 Word Meanings & Origins</div>
-        <div class="lexicon-card-grid">
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">CHANGE PURSE</span><span class="lexicon-ipa">[ˈtʃeɪndʒ pɜːrs]</span></div>
-            <div class="lexicon-def">A small clasp wallet designed for carrying loose coins. First word CHANGE means variation.</div>
-            <div class="lexicon-etym">Old French changier (to alter, vary) + Middle English purse (pouch).</div>
-            <div class="lexicon-sentence">"She popped open the polished brass clasp of her leather change purse."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">FLUX CAPACITOR</span><span class="lexicon-ipa">[flʌks kəˈpæs.ɪ.tər]</span></div>
-            <div class="lexicon-def">The fictional time-travel core of the DeLorean. First word FLUX denotes continuous flow or change.</div>
-            <div class="lexicon-etym">Latin fluxus (a flowing, alteration) + capacitas (capacity).</div>
-            <div class="lexicon-sentence">"Doc Brown famously sketched the schematic of the flux capacitor."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">SHIFT DRESS</span><span class="lexicon-ipa">[ʃɪft drɛs]</span></div>
-            <div class="lexicon-def">A classic straight-cut dress hanging loose without a fitted waistline. First word SHIFT means change.</div>
-            <div class="lexicon-etym">Old English sciftan (to divide, arrange, change direction).</div>
-            <div class="lexicon-sentence">"She chose a comfortable linen shift dress for the warm luncheon."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">SWING SET</span><span class="lexicon-ipa">[swɪŋ sɛt]</span></div>
-            <div class="lexicon-def">An outdoor playground frame with suspended seats. First word SWING represents oscillation.</div>
-            <div class="lexicon-etym">Old English swingan (to toss, oscillate, sway back and forth).</div>
-            <div class="lexicon-sentence">"Eager school children raced across the grass toward the tall swing set."</div>
-          </div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_06_blue_wwwwwh",
-        "act_pill": "ACT 4: 🟦 TIER 3 • CHALLENGING (Trivia & Patterns)",
-        "footer_tag": "Category: Ending In Ways To Cook Things",
-        "narration": (
-            "Now to Tier Three, Trivia and Shared Patterns. Category title: Ending In Ways To Cook Things. "
-            "Who and What: two-word phrases whose final words are recognized culinary methods for preparing food. "
-            "Where: Level Three, the blue banner. "
-            "When: recognized by focusing on the tail ends of phrases rather than their literal meanings. "
-            "Why: combines fish, comedy specials, movie characters, and slang idioms to camouflage the culinary pattern. "
-            "How: inspect the second word of each phrase: Char in Arctic Char, Roast in Comedy Roast, Brown in Doc Brown, and Toast in You're Toast."
-        ),
-        "content": """
-        <div class="tier-banner banner-blue">
-          <span>🟦 TIER 3 • CHALLENGING (Trivia & Patterns)</span>
-          <span>CATEGORY: ENDING IN WAYS TO COOK THINGS</span>
-        </div>
-        <div class="wwwwwh-bento">
-          <div class="bento-cell"><div class="bento-label">WHO & WHAT</div><div class="bento-val">Compound terms whose final words are recognized culinary methods for preparing food.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHERE</div><div class="bento-val">Level 3 Blue Banner; tests pattern recognition on phrase endings across genres.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHEN TO SOLVE</div><div class="bento-val">Recognizable once you shift attention from overall meanings to tail words.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHY IT EXISTS</div><div class="bento-val">Blends subpolar fish, comedy roasts, and movie names to mask the cooking theme.</div></div>
-          <div class="bento-cell"><div class="bento-label">HOW TO VALIDATE</div><div class="bento-val">Check culinary endings: Char (Arctic Char), Roast (Comedy Roast), Brown (Doc Brown), Toast (You're Toast).</div></div>
-          <div class="bento-cell"><div class="bento-label">KEY TAKEAWAY</div><div class="bento-val">DOC BROWN tempts the sci-fi trap, but its culinary ending 'Brown' anchors Blue.</div></div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_07_blue_lexicon",
-        "act_pill": "ACT 4: 🟦 TIER 3 WORD GUIDE",
-        "footer_tag": "Arctic Char • Comedy Roast • Doc Brown • You're Toast",
-        "narration": (
-            "Here are the word meanings and examples for Tier Three: Ending In Ways To Cook Things. "
-            "Arctic Char, pronounced [ˈɑːrk.tɪk tʃɑːr], ending in CHAR, a dry heat cooking method. In a sentence: The dinner menu featured pan-seared Arctic char served over roasted autumn vegetables. "
-            "Comedy Roast, pronounced [ˈkɒm.ə.di roʊst], ending in ROAST, an oven cooking method. In a sentence: Fellow comedians gathered on stage for the annual charity comedy roast, exchanging affectionate jabs. "
-            "Doc Brown, pronounced [dɒk braʊn], ending in BROWN, cooking food until golden. In a sentence: Doc Brown adjusted his protective welding goggles before routing electricity into the vehicle. "
-            "And You're Toast, pronounced [jʊər toʊst], ending in TOAST, browning via radiant heat. In a sentence: If the head coach catches you arriving late to scrimmage, you're toast!"
-        ),
-        "content": """
-        <div class="scene-title" style="font-size: 34px;">Tier 3 Word Meanings & Origins</div>
-        <div class="lexicon-card-grid">
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">ARCTIC CHAR</span><span class="lexicon-ipa">[ˈɑːrk.tɪk tʃɑːr]</span></div>
-            <div class="lexicon-def">A cold-water fish of the salmon family. Ends in CHAR, a high-heat browning method.</div>
-            <div class="lexicon-etym">Greek arktikos (northern) + Celtic ceara + Middle English charen (to scorch).</div>
-            <div class="lexicon-sentence">"The menu featured pan-seared Arctic char over roasted vegetables."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">COMEDY ROAST</span><span class="lexicon-ipa">[ˈkɒm.ə.di roʊst]</span></div>
-            <div class="lexicon-def">A banquet teasing an honored guest with witty insults. Ends in ROAST, an oven cooking method.</div>
-            <div class="lexicon-etym">Greek komoidia + Old French rostir (to brown over dry heat).</div>
-            <div class="lexicon-sentence">"Comedians gathered on stage for the annual charity comedy roast."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">DOC BROWN</span><span class="lexicon-ipa">[dɒk braʊn]</span></div>
-            <div class="lexicon-def">The eccentric inventor in Back to the Future. Ends in BROWN, to cook until golden.</div>
-            <div class="lexicon-etym">Colloquial doctor + Old English brūn (golden-brown surface).</div>
-            <div class="lexicon-sentence">"Doc Brown adjusted his protective welding goggles before the test."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">YOU'RE TOAST</span><span class="lexicon-ipa">[jʊər toʊst]</span></div>
-            <div class="lexicon-def">A colloquial warning that someone is in severe trouble. Ends in TOAST, browned via radiant heat.</div>
-            <div class="lexicon-etym">Latin torrere (to scorch) via Old French toster; 1980s American idiom.</div>
-            <div class="lexicon-sentence">"If the head coach catches you arriving late, you're toast!"</div>
-          </div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_08_purple_wwwwwh",
-        "act_pill": "ACT 5: 🟪 TIER 4 • TRICKIEST (Lateral Wordplay)",
-        "footer_tag": "Category: Starting With Best Picture Oscar Winners",
-        "narration": (
-            "Finally, Tier Four, Lateral Wordplay. Category title: Starting With Best Picture Oscar Winners. "
-            "Who and What: famous compound terms and proper names whose first words match Academy Award Best Picture winning films. "
-            "Where: Level Four, the purple banner. "
-            "When: solved by linking cinematic history to everyday compounds. "
-            "Why: the constructor challenges solvers to connect ancient warriors, teenage travelers, classical music, and ice cream through Hollywood's highest prize. "
-            "How: identify the Oscar winners: Gladiator from 2000 in Gladiator Sandals, Marty from 1955 in Marty McFly, Moonlight from 2016 in Moonlight Sonata, and Rocky from 1976 in Rocky Road."
-        ),
-        "content": """
-        <div class="tier-banner banner-purple">
-          <span>🟪 TIER 4 • TRICKIEST (Lateral Wordplay)</span>
-          <span>CATEGORY: STARTING WITH BEST PICTURE OSCAR WINNERS</span>
-        </div>
-        <div class="wwwwwh-bento">
-          <div class="bento-cell"><div class="bento-label">WHO & WHAT</div><div class="bento-val">Compound terms whose first words won the Academy Award for Best Picture.</div></div>
-          <div class="bento-cell"><div class="bento-label">WHERE</div><div class="bento-val">Level 4 Purple Banner; the signature cultural trivia and wordplay mechanic of Connections.</div></div>
-          <div class="bento-cell"><div class="bento-label">OSCAR WINNERS</div><div class="bento-val">GLADIATOR (2000), MARTY (1955), MOONLIGHT (2016), and ROCKY (1976).</div></div>
-          <div class="bento-cell"><div class="bento-label">WHY IT EXISTS</div><div class="bento-val">Connects disparate fields (footwear, sci-fi, classical piano, ice cream) via film history.</div></div>
-          <div class="bento-cell"><div class="bento-label">HOW TO VALIDATE</div><div class="bento-val">Confirm leading Best Picture titles: Gladiator Sandals, Marty McFly, Moonlight Sonata, Rocky Road.</div></div>
-          <div class="bento-cell"><div class="bento-label">KEY TAKEAWAY</div><div class="bento-val">MARTY MCFLY anchors the movie trap, but 'Marty' (1955) completes Purple.</div></div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_09_purple_lexicon",
-        "act_pill": "ACT 5: 🟪 TIER 4 WORD GUIDE",
-        "footer_tag": "Gladiator Sandals • Marty McFly • Moonlight Sonata • Rocky Road",
-        "narration": (
-            "Here are the words starting with Oscar Best Picture winners, along with their meanings and examples: "
-            "Gladiator Sandals, pronounced [ˈɡlæd.i.eɪ.tər ˈsæn.dəlz], starting with Gladiator, Best Picture in 2000. In a sentence: She paired her bohemian summer dress with comfortable leather gladiator sandals. "
-            "Marty McFly, pronounced [ˈmɑːr.ti məkˈflaɪ], starting with Marty, Best Picture in 1955. In a sentence: Marty McFly grabbed his skateboard and hooked onto a passing pickup truck to reach school. "
-            "Moonlight Sonata, pronounced [ˈmuːn.laɪt səˈnɑː.tə], starting with Moonlight, Best Picture in 2016. In a sentence: The concert hall fell silent as the pianist began the gentle chords of Beethoven's Moonlight Sonata. "
-            "And Rocky Road, pronounced [ˈrɒk.i roʊd], starting with Rocky, Best Picture in 1976. In a sentence: On a warm summer evening, he enjoyed a generous waffle cone of rocky road ice cream."
-        ),
-        "content": """
-        <div class="scene-title" style="font-size: 34px;">Tier 4 Word Meanings & Origins</div>
-        <div class="lexicon-card-grid">
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">GLADIATOR SANDALS</span><span class="lexicon-ipa">[ˈɡlæd.i.eɪ.tər ˈsæn.dəlz]</span></div>
-            <div class="lexicon-def">Strappy flat footwear with crisscrossing leather bands. Starts with GLADIATOR (Best Picture, 2000).</div>
-            <div class="lexicon-etym">Latin gladiator (swordsman) + Greek sandalion (light leather sole).</div>
-            <div class="lexicon-sentence">"She paired her bohemian summer dress with leather gladiator sandals."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">MARTY MCFLY</span><span class="lexicon-ipa">[ˈmɑːr.ti məkˈflaɪ]</span></div>
-            <div class="lexicon-def">The teenage protagonist of Back to the Future. Starts with MARTY (Best Picture, 1955).</div>
-            <div class="lexicon-etym">Diminutive of Martin + Gaelic Mac an fhleisdeir (arrow maker's son).</div>
-            <div class="lexicon-sentence">"Marty McFly grabbed his skateboard to hitch a ride to school."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">MOONLIGHT SONATA</span><span class="lexicon-ipa">[ˈmuːn.laɪt səˈnɑː.tə]</span></div>
-            <div class="lexicon-def">Beethoven's beloved Piano Sonata No. 14 in C-sharp minor. Starts with MOONLIGHT (Best Picture, 2016).</div>
-            <div class="lexicon-etym">Old English mōna + lēoht + Italian sonata (piece played on an instrument).</div>
-            <div class="lexicon-sentence">"The hall fell silent as the pianist began Beethoven's Moonlight Sonata."</div>
-          </div>
-          <div class="lexicon-card">
-            <div class="lexicon-top"><span class="lexicon-word">ROCKY ROAD</span><span class="lexicon-ipa">[ˈrɒk.i roʊd]</span></div>
-            <div class="lexicon-def">An iconic ice cream flavor with chocolate, marshmallows, and nuts. Starts with ROCKY (Best Picture, 1976).</div>
-            <div class="lexicon-etym">Old English rocc (crag, stone) + Old English rād (journey, highway).</div>
-            <div class="lexicon-sentence">"On a warm summer evening, he enjoyed a waffle cone of rocky road ice cream."</div>
-          </div>
-        </div>
-        """
-    },
-    {
-        "id": "scene_10_solved_and_scratchboard",
-        "act_pill": "ACT 6: BOARD SUMMARY & REVIEW",
-        "footer_tag": "Zero-Risk Scratchboard • connectionsassistant.com",
-        "narration": (
-            "And with that, Puzzle twelve fifty is completely resolved. "
-            "Yellow: Gadzooks! Green: Starting With Variations. Blue: Ending In Ways To Cook Things. And Purple: Starting With Best Picture Oscar Winners. "
-            "To test your candidate groupings every morning without burning your four guesses, visit connectionsassistant.com. "
-            "Subscribe for daily video guides, and enjoy your morning puzzle."
-        ),
-        "content": """
-        <div class="scene-title">Final Board Resolution & Summary</div>
-        <div class="scene-subtitle">Puzzle #1250 Clean 4-Tier Solved State</div>
-        <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
-          <div class="tier-banner banner-yellow" style="margin: 0; padding: 10px 16px; font-size: 16px;">
-            <span>🟨 "GADZOOKS!": GOOD HEAVENS, GREAT SCOTT, HOLY SMOKES, JIMINY CRICKET</span>
-          </div>
-          <div class="tier-banner banner-green" style="margin: 0; padding: 10px 16px; font-size: 16px;">
-            <span>🟩 STARTING WITH VARIATIONS: CHANGE PURSE, FLUX CAPACITOR, SHIFT DRESS, SWING SET</span>
-          </div>
-          <div class="tier-banner banner-blue" style="margin: 0; padding: 10px 16px; font-size: 16px;">
-            <span>🟦 ENDING IN WAYS TO COOK THINGS: ARCTIC CHAR, COMEDY ROAST, DOC BROWN, YOU'RE TOAST</span>
-          </div>
-          <div class="tier-banner banner-purple" style="margin: 0; padding: 10px 16px; font-size: 16px;">
-            <span>🟪 STARTING WITH BEST PICTURE OSCAR WINNERS: GLADIATOR SANDALS, MARTY MCFLY, MOONLIGHT SONATA, ROCKY ROAD</span>
-          </div>
-        </div>
-        <div style="background: #FFFFFF; border: 3.5px solid #1A1A1A; border-radius: 14px; box-shadow: 0 5px 0 #1A1A1A; padding: 18px 24px; text-align: center;">
-          <h3 style="font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 6px;">Test Candidate Groups on the Free Scratchboard</h3>
-          <p style="font-size: 16px; color: #4B5563; font-weight: 600;">connectionsassistant.com &bull; Zero external API dependencies &bull; 100% Free</p>
-        </div>
-        """
-    }
-]
+
+        narration = (
+            f"Now we examine Tier {tier_num}. Category title: {title}. "
+            f"The Who and What: {who_what} "
+            f"Where: Level {tier_num}. "
+            f"When to solve: {when_desc} "
+            f"Why it exists: {why_desc} "
+            f"How to validate: confirm each word fits the category: {words_joined}."
+        )
+        return content, narration
+
+    # Tier 1 (Yellow)
+    s2_content, s2_narration = render_wwwwwh_scene(
+        1,
+        "🟨 TIER 1 • EASIEST (Direct Synonyms & Clear Links)",
+        "banner-yellow",
+        c_yellow,
+        who_what=f"Words sharing direct, literal synonyms or an unambiguous theme: {c_yellow.get('title', '')}.",
+        where_desc="Level 1 Yellow Banner; provides the foundational conceptual anchor of today's grid.",
+        when_desc="Solve early to lock in your initial confident group without burning any guesses.",
+        why_desc="Anchors the puzzle with direct vocabulary before compound wordplay and lateral mechanics.",
+        how_desc=f"Verify that all four words directly satisfy the category theme: {', '.join(c_yellow.get('words', []))}.",
+        takeaway="Clear these direct synonyms first to eliminate distraction from trickier lateral tiers.",
+    )
+    s3_content, s3_narration = render_lexicon_scene("Tier 1", "yellow", c_yellow.get("words", []))
+
+    # Tier 2 (Green)
+    s4_content, s4_narration = render_wwwwwh_scene(
+        2,
+        "🟩 TIER 2 • MODERATE (Contextual Link)",
+        "banner-green",
+        c_green,
+        who_what=f"Items, components, or phrases connected by a common real-world context: {c_green.get('title', '')}.",
+        where_desc="Level 2 Green Banner; bridges direct vocabulary with shared thematic settings.",
+        when_desc="Solve as your second group once you identify the common situational or practical theme.",
+        why_desc="Tests your ability to group terms by functional environment rather than strict dictionary synonymy.",
+        how_desc=f"Confirm all four terms belong to the same situational context: {', '.join(c_green.get('words', []))}.",
+        takeaway="Focus on the common setting or domain to separate these words from overlapping candidate tiles.",
+    )
+    s5_content, s5_narration = render_lexicon_scene("Tier 2", "green", c_green.get("words", []))
+
+    # Tier 3 (Blue)
+    s6_content, s6_narration = render_wwwwwh_scene(
+        3,
+        "🟦 TIER 3 • CHALLENGING (Trivia & Patterns)",
+        "banner-blue",
+        c_blue,
+        who_what=f"Terms united by specialized trivia, shared compound words, or structural patterns: {c_blue.get('title', '')}.",
+        where_desc="Level 3 Blue Banner; requires specialized domain knowledge or compound pattern recognition.",
+        when_desc="Tackle as your penultimate group by testing for shared prefixes, suffixes, or cultural trivia.",
+        why_desc="Introduces subtle structural relationships designed to divide remaining candidates.",
+        how_desc=f"Verify that each word satisfies the exact compound or trivia formula: {', '.join(c_blue.get('words', []))}.",
+        takeaway="Do not fall for surface decoys; ensure the exact structural rule applies across all four tiles.",
+    )
+    s7_content, s7_narration = render_lexicon_scene("Tier 3", "blue", c_blue.get("words", []))
+
+    # Tier 4 (Purple)
+    s8_content, s8_narration = render_wwwwwh_scene(
+        4,
+        "🟪 TIER 4 • TRICKIEST (Lateral Wordplay)",
+        "banner-purple",
+        c_purple,
+        who_what=f"Clever lateral wordplay, spelling shifts, soundalikes, or hidden words: {c_purple.get('title', '')}.",
+        where_desc="Level 4 Purple Banner; the signature cultural trivia and lateral puzzle mechanic of Connections.",
+        when_desc="Solved either as an early flash of lateral insight or cleanly as the final four remaining tiles.",
+        why_desc="Forces solvers to look at phonetics, letter substitutions, and idioms rather than direct definitions.",
+        how_desc=f"Validate the lateral mechanic: {c_purple.get('title', '')}, completed by {', '.join(c_purple.get('words', []))}.",
+        takeaway="Purple is the primary streak-breaker; isolating it cleanly protects your winning record.",
+    )
+    s9_content, s9_narration = render_lexicon_scene("Tier 4", "purple", c_purple.get("words", []))
+
+    # -------------------------------------------------------------
+    # SCENE 10: Solved Board Recap & Scratchboard Strategy
+    # -------------------------------------------------------------
+    scene_10_content = f"""
+    <div class="scene-title">Final Board Resolution & Summary</div>
+    <div class="scene-subtitle">Puzzle #{pid} Clean 4-Tier Solved State</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+      <div class="tier-banner banner-yellow" style="margin: 0; padding: 10px 16px; font-size: 16px;">
+        <span>🟨 "{c_yellow.get('title', '')}": {', '.join(c_yellow.get('words', []))}</span>
+      </div>
+      <div class="tier-banner banner-green" style="margin: 0; padding: 10px 16px; font-size: 16px;">
+        <span>🟩 "{c_green.get('title', '')}": {', '.join(c_green.get('words', []))}</span>
+      </div>
+      <div class="tier-banner banner-blue" style="margin: 0; padding: 10px 16px; font-size: 16px;">
+        <span>🟦 "{c_blue.get('title', '')}": {', '.join(c_blue.get('words', []))}</span>
+      </div>
+      <div class="tier-banner banner-purple" style="margin: 0; padding: 10px 16px; font-size: 16px;">
+        <span>🟪 "{c_purple.get('title', '')}": {', '.join(c_purple.get('words', []))}</span>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; border: 3.5px solid #1A1A1A; border-radius: 14px; box-shadow: 0 5px 0 #1A1A1A; padding: 18px 24px; text-align: center;">
+      <h3 style="font-family: 'Fraunces', serif; font-size: 24px; margin-bottom: 6px;">Test Candidate Groups on the Free Scratchboard</h3>
+      <p style="font-size: 16px; color: #4B5563; font-weight: 600;">connectionsassistant.com &bull; Zero external API dependencies &bull; 100% Free</p>
+    </div>
+    """
+
+    scene_10_narration = (
+        f"And with that, Puzzle {pid} for {full_date_str} is completely resolved. "
+        f"Yellow: {c_yellow.get('title', '')}. Green: {c_green.get('title', '')}. Blue: {c_blue.get('title', '')}. And Purple: {c_purple.get('title', '')}. "
+        "To test your candidate groupings every morning without burning your four guesses, visit connectionsassistant.com. "
+        "Subscribe for daily video guides, and enjoy your morning puzzle."
+    )
+
+    scenes = [
+        {
+            "id": "scene_01_intro_board",
+            "act_pill": f"ACT 1: THE BOARD & {trap_info['title'].upper()}",
+            "footer_tag": f"Puzzle #{pid} Analysis",
+            "narration": scene_01_narration,
+            "content": scene_01_content,
+        },
+        {
+            "id": "scene_02_yellow_wwwwwh",
+            "act_pill": "ACT 2: 🟨 TIER 1 • EASIEST (Direct Synonyms)",
+            "footer_tag": f'Category: "{c_yellow.get("title", "")}"',
+            "narration": s2_narration,
+            "content": s2_content,
+        },
+        {
+            "id": "scene_03_yellow_lexicon",
+            "act_pill": "ACT 2: 🟨 TIER 1 WORD GUIDE",
+            "footer_tag": " • ".join(c_yellow.get("words", [])),
+            "narration": s3_narration,
+            "content": s3_content,
+        },
+        {
+            "id": "scene_04_green_wwwwwh",
+            "act_pill": "ACT 3: 🟩 TIER 2 • MODERATE (Contextual Link)",
+            "footer_tag": f'Category: "{c_green.get("title", "")}"',
+            "narration": s4_narration,
+            "content": s4_content,
+        },
+        {
+            "id": "scene_05_green_lexicon",
+            "act_pill": "ACT 3: 🟩 TIER 2 WORD GUIDE",
+            "footer_tag": " • ".join(c_green.get("words", [])),
+            "narration": s5_narration,
+            "content": s5_content,
+        },
+        {
+            "id": "scene_06_blue_wwwwwh",
+            "act_pill": "ACT 4: 🟦 TIER 3 • CHALLENGING (Trivia & Patterns)",
+            "footer_tag": f'Category: "{c_blue.get("title", "")}"',
+            "narration": s6_narration,
+            "content": s6_content,
+        },
+        {
+            "id": "scene_07_blue_lexicon",
+            "act_pill": "ACT 4: 🟦 TIER 3 WORD GUIDE",
+            "footer_tag": " • ".join(c_blue.get("words", [])),
+            "narration": s7_narration,
+            "content": s7_content,
+        },
+        {
+            "id": "scene_08_purple_wwwwwh",
+            "act_pill": "ACT 5: 🟪 TIER 4 • TRICKIEST (Lateral Wordplay)",
+            "footer_tag": f'Category: "{c_purple.get("title", "")}"',
+            "narration": s8_narration,
+            "content": s8_content,
+        },
+        {
+            "id": "scene_09_purple_lexicon",
+            "act_pill": "ACT 5: 🟪 TIER 4 WORD GUIDE",
+            "footer_tag": " • ".join(c_purple.get("words", [])),
+            "narration": s9_narration,
+            "content": s9_content,
+        },
+        {
+            "id": "scene_10_solved_and_scratchboard",
+            "act_pill": "ACT 6: BOARD SUMMARY & REVIEW",
+            "footer_tag": "Zero-Risk Scratchboard • connectionsassistant.com",
+            "narration": scene_10_narration,
+            "content": scene_10_content,
+        },
+    ]
+
+    return scenes
+
+
+def verify_audio_puzzle_parity(puzzle_data: dict, scenes: list[dict]):
+    """Strict compile-time parity enforcement: guarantees video audio and slides match today's puzzle."""
+    pid = str(puzzle_data.get("id", puzzle_data.get("puzzle_number", "")))
+    pdate = str(puzzle_data.get("date", ""))
+    all_words = [w.upper() for c in puzzle_data.get("categories", []) for w in c.get("words", [])]
+
+    # 1. Assert Scene 1 has correct puzzle ID
+    scene_1 = scenes[0]
+    if pid not in scene_1["narration"]:
+        raise ValueError(f"[PARITY FAIL] Target Puzzle ID #{pid} is missing from Scene 1 narration!")
+
+    # 2. Assert all 16 words are present in narration and slides
+    full_narration = " ".join(s["narration"].upper() for s in scenes)
+    full_content = " ".join(s["content"].upper() for s in scenes)
+
+    missing_narration = [w for w in all_words if w not in full_narration]
+    missing_content = [w for w in all_words if w not in full_content]
+
+    if missing_narration:
+        raise ValueError(f"[PARITY FAIL] Puzzle words missing from narration: {missing_narration}")
+    if missing_content:
+        raise ValueError(f"[PARITY FAIL] Puzzle words missing from slide content: {missing_content}")
+
+    # 3. Assert NO legacy words from Nov 12 (Puzzle #1250) appear unless they are in today's puzzle
+    stale_words = ["DOC BROWN", "MARTY MCFLY", "FLUX CAPACITOR", "GREAT SCOTT"]
+    for sw in stale_words:
+        if sw not in all_words and (sw in full_narration or sw in full_content):
+            raise ValueError(f"[PARITY FAIL] Stale asset '{sw}' from Puzzle #1250 detected in today's scenes!")
+
+    print(f"[✓] Compile-time Parity Guard PASSED for Puzzle #{pid} ({pdate}): all 16 words verified, 0 stale artifacts.")
+
 
 async def synthesize_speech(text: str, raw_path: Path, eq_path: Path):
     """Synthesize speech using Edge-TTS with pitch/rate and apply FFmpeg low-shelf EQ."""
     communicate = edge_tts.Communicate(text, VOICE_NAME, rate=VOICE_RATE, pitch=VOICE_PITCH)
     await communicate.save(str(raw_path))
 
-    # Apply FFmpeg low-shelf EQ (bass=g=3.5:f=110)
     cmd = [
         "ffmpeg", "-y",
         "-i", str(raw_path),
@@ -813,17 +737,24 @@ def concatenate_segments(segment_paths: list[Path], final_path: Path):
     subprocess.run(cmd, check=True)
 
 
-def write_video_metadata(puzzle_file: Path = BASE_DIR / "daily_puzzle.json"):
+def write_video_metadata(
+    puzzle_data: dict | Path | str,
+    scene_durations: list[float] | None = None,
+    output_meta: Path | None = None,
+    final_video: Path | None = None,
+):
     """Write standardized description and tags metadata for the long-form masterclass."""
-    data = {}
-    if puzzle_file.exists():
-        with open(puzzle_file, "r", encoding="utf-8") as f:
-            data = json.load(f)
+    if isinstance(puzzle_data, (str, Path)):
+        puzzle_data = json.loads(Path(puzzle_data).read_text(encoding="utf-8"))
 
-    pdate = data.get("date", "2026-11-14")
-    pid = data.get("id", data.get("puzzle_number", "1252"))
+    pdate = puzzle_data.get("date", "2026-11-15")
+    pid = str(puzzle_data.get("id", puzzle_data.get("puzzle_number", "1253")))
+    meta_path = output_meta or METADATA_FILE
+    video_path = final_video or FINAL_VIDEO
+    thumb_path = meta_path.parent / f"{meta_path.stem.replace('metadata', 'thumbnail')}.png"
+    if not thumb_path.exists():
+        thumb_path = OUTPUT_DIR / "today_deep_dive_thumbnail.png"
 
-    from datetime import datetime
     try:
         dt = datetime.strptime(pdate, "%Y-%m-%d")
         full_date_str = f"{dt.strftime('%A')} {dt.strftime('%b')} {dt.day}, {dt.year}"
@@ -832,44 +763,72 @@ def write_video_metadata(puzzle_file: Path = BASE_DIR / "daily_puzzle.json"):
         full_date_str = pdate
         date_short = pdate
 
-    cats = data.get("categories", [])
+    cats = puzzle_data.get("categories", [])
     y = cats[0] if len(cats) > 0 else {}
     g = cats[1] if len(cats) > 1 else {}
     b = cats[2] if len(cats) > 2 else {}
     p = cats[3] if len(cats) > 3 else {}
 
-    y_title = y.get("title", "USE THE INTERNET")
-    g_title = g.get("title", "MEDIA ATTENTION")
-    b_title = b.get("title", "THINGS THAT ARE TOWED")
-    p_title = p.get("title", "BRAIN ___")
+    y_title = y.get("title", "TIER 1")
+    g_title = g.get("title", "TIER 2")
+    b_title = b.get("title", "TIER 3")
+    p_title = p.get("title", "TIER 4")
 
     y_words = ", ".join(y.get("words", []))
     g_words = ", ".join(g.get("words", []))
     b_words = ", ".join(b.get("words", []))
     p_words = ", ".join(p.get("words", []))
 
+    # Calculate timestamps if durations are provided
+    timestamps_lines = []
+    if scene_durations and len(scene_durations) == 10:
+        cum = 0.0
+        labels = [
+            "Introduction & Decoy Trap Alert",
+            f"Act 2: 🟨 TIER 1 • EASIEST ({y_title})",
+            f"Tier 1 Words: {y_words}",
+            f"Act 3: 🟩 TIER 2 • MODERATE ({g_title})",
+            f"Tier 2 Words: {g_words}",
+            f"Act 4: 🟦 TIER 3 • CHALLENGING ({b_title})",
+            f"Tier 3 Words: {b_words}",
+            f"Act 5: 🟪 TIER 4 • TRICKIEST ({p_title})",
+            f"Tier 4 Words: {p_words}",
+            "Act 6: Solved Board Recap & Scratchboard Strategy",
+        ]
+        for dur, label in zip(scene_durations, labels):
+            m = int(cum // 60)
+            s = int(cum % 60)
+            timestamps_lines.append(f"{m}:{s:02d} - {label}")
+            cum += dur
+    else:
+        timestamps_lines = [
+            "0:00 - Introduction & Decoy Trap Alert",
+            f"0:35 - Act 2: 🟨 TIER 1 • EASIEST ({y_title})",
+            f"1:10 - Tier 1 Words: {y_words}",
+            f"2:13 - Act 3: 🟩 TIER 2 • MODERATE ({g_title})",
+            f"2:50 - Tier 2 Words: {g_words}",
+            f"3:45 - Act 4: 🟦 TIER 3 • CHALLENGING ({b_title})",
+            f"4:22 - Tier 3 Words: {b_words}",
+            f"5:16 - Act 5: 🟪 TIER 4 • TRICKIEST ({p_title})",
+            f"5:53 - Tier 4 Words: {p_words}",
+            "6:39 - Act 6: Solved Board Recap & Scratchboard Strategy",
+        ]
+
     title = f"Todays NYT Connections Explained ({date_short}) | Full Solution & Word Meanings (#{pid})"
     desc = f"""Step-by-step walkthrough and 16-word guide for today's NYT Connections ({full_date_str} • Puzzle #{pid}).
 
 ☕ TODAY'S 4-TIER BREAKDOWN:
 🟨 TIER 1 • EASIEST (Direct Synonyms): {y_title}
-   • Words that share the same direct meaning or action.
    • Words: {y_words}
 
 🟩 TIER 2 • MODERATE (Contextual Link): {g_title}
-   • Connected by a common public, broadcasting, or news theme.
    • Words: {g_words}
 
 🟦 TIER 3 • CHALLENGING (Trivia & Patterns): {b_title}
-   • Vehicles, vessels, or sports equipment pulled behind another vehicle.
    • Words: {b_words}
 
 🟪 TIER 4 • TRICKIEST (Lateral Wordplay): {p_title}
-   • Compound phrases and idioms completing the lateral wordplay pattern!
    • Words: {p_words}
-
-⚠️ TODAY'S SNEAKY DECOY TRAPS:
-Watch out for BATTLE tempting an immediate military / warfare combat grouping with CHESS, GO, and STRATEGO! Every single one belongs to a completely different tier: BATTLE is baby gear with its first letter changed (Purple), while CHESS, GO, and STRATEGO are strategy board games (Blue). Also beware of COMPLEX and ADVANCED tempting an intricate / difficult trap!
 
 🧩 PRACTICE TODAY'S 16 WORDS RISK-FREE (ZERO SPOILERS):
 Copy, paste, or 1-click fill today's 16 words onto our free practice scratchboard without burning your 4 NYT guesses:
@@ -879,27 +838,24 @@ https://connectionsassistant.com/
 https://connectionsassistant.com/breakdowns.html
 
 TIMESTAMPS:
-0:00 - Introduction & Decoy Trap Alert
-0:35 - Act 2: 🟨 TIER 1 • EASIEST ({y_title})
-1:10 - Tier 1 Words: {y_words}
-2:13 - Act 3: 🟩 TIER 2 • MODERATE ({g_title})
-2:50 - Tier 2 Words: {g_words}
-3:45 - Act 4: 🟦 TIER 3 • CHALLENGING ({b_title})
-4:22 - Tier 3 Words: {b_words}
-5:16 - Act 5: 🟪 TIER 4 • TRICKIEST ({p_title})
-5:53 - Tier 4 Words: {p_words}
-6:39 - Act 6: Solved Board Recap & Scratchboard Strategy
+{chr(10).join(timestamps_lines)}
 
-#NYTConnections #ConnectionsHints #WordPuzzle #BrainTeaser #Etymology #Vocabulary #KeepSharp #SeniorGames
+#NYTConnections #ConnectionsHints #WordPuzzle #BrainTeaser #Etymology #Vocabulary #KeepSharp #MorningPuzzle
 """
-    tags = "NYT Connections, Connections hints today, Connections solution today, Connections Assistant, NYT Connections guide, word puzzle, Rangsk, Connections Rangsk, vocabulary, word origins, keep sharp, senior brain games"
+    tags = (
+        "NYT Connections, Connections hints today, Connections solution today, "
+        "NYT Connections guide, NYT Connections answers, Rangsk, Connections Rangsk, "
+        "Chris Remington, Chris Remington Connections, Connections Companion, "
+        "Mashable Connections, WordFinder, Tom's Guide Connections, Forbes Connections, "
+        "Wordle Solver, Connections Assistant, word puzzle, vocabulary, word origins, keep sharp, morning brain games"
+    )
     comment = "🧩 Practice today's 16 words risk-free (Zero Spoilers) on our Copy/Paste Scratchboard: https://connectionsassistant.com/ | Full word origins & breakdowns: https://connectionsassistant.com/breakdowns.html"
 
     content = f"""======================================================================
 DROP 3: DAILY LONG-FORM MASTERCLASS & WORD GUIDE METADATA
 ======================================================================
-VIDEO FILE:     {FINAL_VIDEO}
-THUMBNAIL FILE: {OUTPUT_DIR / "today_deep_dive_thumbnail.png"}
+VIDEO FILE:     {video_path}
+THUMBNAIL FILE: {thumb_path}
 
 ------------------- VIDEO TITLE -------------------
 {title}
@@ -913,28 +869,63 @@ THUMBNAIL FILE: {OUTPUT_DIR / "today_deep_dive_thumbnail.png"}
 ---------------------- TAGS ----------------------
 {tags}
 """
-    METADATA_FILE.write_text(content, encoding="utf-8")
-    print(f"[✓] Metadata staged to {METADATA_FILE.name}")
+    meta_path.write_text(content, encoding="utf-8")
+    print(f"[✓] Metadata staged to {meta_path.name}")
 
 
-async def main():
+async def generate_deep_dive_masterclass(
+    puzzle_file: Path | None = None,
+    output_video: Path | None = None,
+    output_meta: Path | None = None,
+) -> Path:
+    """Master generation pipeline for the long-form masterclass with full parity enforcement."""
+    p_path = puzzle_file or DEFAULT_PUZZLE_FILE
+    out_video = output_video or FINAL_VIDEO
+    out_meta = output_meta or METADATA_FILE
+    out_video.parent.mkdir(parents=True, exist_ok=True)
+    out_meta.parent.mkdir(parents=True, exist_ok=True)
+
+    if not p_path.exists():
+        raise FileNotFoundError(f"Puzzle file not found: {p_path}")
+
+    puzzle_data = json.loads(p_path.read_text(encoding="utf-8"))
+    pdate = puzzle_data.get("date", "Today")
+    pid = puzzle_data.get("id", puzzle_data.get("puzzle_number", "1253"))
+
     print("======================================================================")
-    print("  CONNECTIONS ASSISTANT: DAILY LONG-FORM DEEP DIVE VIDEO GENERATOR    ")
-    print("  Thursday, Nov 12, 2026 (Puzzle #1250)                               ")
-    print("  British Sub-Baritone Audio Calibration (en-GB-RyanNeural -8Hz -2%)  ")
+    print("  CONNECTIONS ASSISTANT: DYNAMIC MASTERCLASS GENERATOR (DROP 3)       ")
+    print(f"  Target: {pdate} (Puzzle #{pid})                                     ")
+    print("  Audio: British Sub-Baritone Calibration (en-GB-RyanNeural -8Hz -2%) ")
+    print(f"  Output Video: {out_video.name}                                      ")
     print("======================================================================")
+
+    # 1. Purge stale temp cache completely
+    purge_temp_cache(TEMP_DIR)
+
+    # 2. Ingest Lexicon
+    from lexical_sync import get_lexicon_data
+    all_words = [w for c in puzzle_data.get("categories", []) for w in c.get("words", [])]
+    lexicon = get_lexicon_data(BASE_DIR, puzzle_words=all_words)
+
+    # 3. Dynamically build scenes
+    scenes = build_scenes_for_puzzle(puzzle_data, lexicon)
+
+    # 4. Strict Parity Guardrail Check
+    verify_audio_puzzle_parity(puzzle_data, scenes)
+
+    # 5. Playwright Visual Render & Audio Synthesis Loop
+    scene_durations = []
+    segment_files = []
 
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         page = await browser.new_page(viewport={"width": 1920, "height": 1080})
 
-        segment_files = []
-
-        for idx, scene in enumerate(SCENES, 1):
+        for idx, scene in enumerate(scenes, 1):
             sid = scene["id"]
-            print(f"\n[+] Processing Scene {idx}/{len(SCENES)}: {sid}...")
+            print(f"\n[+] Processing Scene {idx}/{len(scenes)}: {sid}...")
 
-            # 1. Generate HTML & Render Slide
+            # Render Slide HTML
             html = (
                 SLIDE_TEMPLATE
                 .replace("{act_pill}", scene["act_pill"])
@@ -945,14 +936,15 @@ async def main():
             await render_slide(page, html, slide_img)
             print(f"    [✓] Slide rendered: {slide_img.name}")
 
-            # 2. Synthesize Speech & Apply EQ
+            # Synthesize Audio
             raw_audio = TEMP_DIR / f"{sid}_raw.mp3"
             eq_audio = TEMP_DIR / f"{sid}_eq.mp3"
             await synthesize_speech(scene["narration"], raw_audio, eq_audio)
-            duration = get_audio_duration(eq_audio) + 0.5  # slight tail padding
+            duration = get_audio_duration(eq_audio) + 0.5
+            scene_durations.append(duration)
             print(f"    [✓] Audio synthesized with sub-baritone EQ ({duration:.2f}s)")
 
-            # 3. Compile Segment MP4
+            # Compile Segment MP4
             segment_mp4 = TEMP_DIR / f"{sid}.mp4"
             compile_segment(slide_img, eq_audio, segment_mp4, duration)
             segment_files.append(segment_mp4)
@@ -960,14 +952,28 @@ async def main():
 
         await browser.close()
 
-    # 4. Concatenate Final MP4
-    print(f"\n[+] Concatenating {len(segment_files)} segments into final video...")
-    concatenate_segments(segment_files, FINAL_VIDEO)
-    print(f"[✓] Final Masterclass Video compiled successfully -> {FINAL_VIDEO}")
+    # 6. Concatenate Final MP4
+    print(f"\n[+] Concatenating {len(segment_files)} segments into final video -> {out_video.name}...")
+    concatenate_segments(segment_files, out_video)
+    print(f"[✓] Final Masterclass Video compiled successfully -> {out_video}")
 
-    # 5. Write Video Metadata
-    write_video_metadata()
+    # 7. Write Video Metadata
+    write_video_metadata(puzzle_data, scene_durations, output_meta=out_meta, final_video=out_video)
     print("[✓] Pipeline execution finished cleanly.")
+    return out_video
+
+
+async def main():
+    parser = argparse.ArgumentParser(description="Generate Long-Form Masterclass Video")
+    parser.add_argument("--puzzle-file", type=str, default=str(DEFAULT_PUZZLE_FILE), help="Path to puzzle JSON")
+    parser.add_argument("--output-video", type=str, default=None, help="Output MP4 file path")
+    parser.add_argument("--output-meta", type=str, default=None, help="Output metadata file path")
+    args = parser.parse_args()
+
+    target_file = Path(args.puzzle_file)
+    target_video = Path(args.output_video) if args.output_video else None
+    target_meta = Path(args.output_meta) if args.output_meta else None
+    await generate_deep_dive_masterclass(target_file, target_video, target_meta)
 
 
 if __name__ == "__main__":

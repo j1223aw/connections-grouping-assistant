@@ -1,0 +1,70 @@
+{
+  "id": 1269,
+  "api_id": 1393,
+  "puzzle_number": 1269,
+  "date": "2026-12-01",
+  "starting_board": [
+    "BEAN",
+    "XL",
+    "TV",
+    "WASHER",
+    "DVR",
+    "CHI",
+    "NME",
+    "SEQUIN",
+    "TINSEL",
+    "NV",
+    "MO",
+    "TABLET",
+    "CD",
+    "QT",
+    "PC",
+    "LP"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "HOME ELECTRONICS",
+      "words": [
+        "DVR",
+        "PC",
+        "TABLET",
+        "TV"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "ROUND FLAT THINGS WITH A HOLE IN THE MIDDLE",
+      "words": [
+        "CD",
+        "LP",
+        "SEQUIN",
+        "WASHER"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "LETTERS THAT SOUND LIKE A WORD",
+      "words": [
+        "NME",
+        "NV",
+        "QT",
+        "XL"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "WORDS BEFORE \"TOWN\" IN U.S. GEOGRAPHIC NICKNAMES",
+      "words": [
+        "BEAN",
+        "CHI",
+        "MO",
+        "TINSEL"
+      ]
+    }
+  ]
+}

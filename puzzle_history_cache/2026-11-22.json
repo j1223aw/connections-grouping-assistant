@@ -1,0 +1,70 @@
+{
+  "id": 1260,
+  "api_id": 1370,
+  "puzzle_number": 1260,
+  "date": "2026-11-22",
+  "starting_board": [
+    "EYE",
+    "WHY",
+    "TEA",
+    "HEE",
+    "GEE",
+    "SEA",
+    "SAY",
+    "WEE",
+    "EWE",
+    "SLEW",
+    "WELL",
+    "GUM",
+    "BATH",
+    "HOST",
+    "WRAP",
+    "MASS"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "MULTITUDE",
+      "words": [
+        "HOST",
+        "MASS",
+        "SEA",
+        "SLEW"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "INTERJECTIONS BEFORE A REACTION",
+      "words": [
+        "GEE",
+        "SAY",
+        "WELL",
+        "WHY"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "BUBBLE ___",
+      "words": [
+        "BATH",
+        "GUM",
+        "TEA",
+        "WRAP"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "HOMOPHONES OF PRONOUNS",
+      "words": [
+        "EWE",
+        "EYE",
+        "HEE",
+        "WEE"
+      ]
+    }
+  ]
+}

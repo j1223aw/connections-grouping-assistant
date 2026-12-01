@@ -1,0 +1,441 @@
+{
+  "days": {
+    "2026-10-30": {
+      "unique_visitors": 5,
+      "pageviews": 23,
+      "top_pages": {
+        "/": 23
+      }
+    },
+    "2026-10-31": {
+      "unique_visitors": 29,
+      "pageviews": 54,
+      "top_pages": {
+        "/": 44,
+        "/strategy.html": 4,
+        "/breakdowns.html": 3,
+        "/nyt-connections-guide.html": 2,
+        "/contact.html": 1
+      }
+    },
+    "2026-11-01": {
+      "unique_visitors": 29,
+      "pageviews": 69,
+      "top_pages": {
+        "/": 59,
+        "/privacy.html": 2,
+        "/nyt-connections-guide.html": 2,
+        "/breakdowns.html": 2,
+        "/terms.html": 1,
+        "/faq.html": 1,
+        "/strategy.html": 1,
+        "/contact.html": 1
+      }
+    },
+    "2026-11-02": {
+      "unique_visitors": 33,
+      "pageviews": 60,
+      "top_pages": {
+        "/": 38,
+        "/nyt-connections-guide.html": 5,
+        "/contact.html": 4,
+        "/terms.html": 4,
+        "/faq.html": 3,
+        "/privacy.html": 2,
+        "/breakdowns.html": 2,
+        "/strategy.html": 2
+      }
+    },
+    "2026-11-03": {
+      "unique_visitors": 32,
+      "pageviews": 82,
+      "top_pages": {
+        "/": 49,
+        "/privacy.html": 6,
+        "/contact.html": 6,
+        "/terms.html": 5,
+        "/nyt-connections-guide.html": 4,
+        "/breakdowns.html": 4,
+        "/strategy.html": 4,
+        "/faq.html": 4
+      }
+    },
+    "2026-11-04": {
+      "unique_visitors": 33,
+      "pageviews": 45,
+      "top_pages": {
+        "/": 32,
+        "/faq.html": 3,
+        "/contact.html": 2,
+        "/terms.html": 2,
+        "/privacy.html": 2,
+        "/nyt-connections-guide.html": 2,
+        "/breakdowns.html": 1,
+        "/strategy.html": 1
+      }
+    },
+    "2026-11-05": {
+      "unique_visitors": 29,
+      "pageviews": 32,
+      "top_pages": {
+        "/": 26,
+        "/nyt-connections-guide.html": 2,
+        "/faq.html": 2,
+        "/strategy.html": 1,
+        "/contact.html": 1
+      }
+    },
+    "2026-11-06": {
+      "unique_visitors": 22,
+      "pageviews": 24,
+      "top_pages": {
+        "/": 24
+      }
+    },
+    "2026-11-07": {
+      "unique_visitors": 49,
+      "pageviews": 69,
+      "top_pages": {
+        "/": 50,
+        "/contact.html": 5,
+        "/nyt-connections-guide.html": 5,
+        "/breakdowns.html": 3,
+        "/terms.html": 2,
+        "/faq.html": 2,
+        "/strategy.html": 1,
+        "/privacy.html": 1
+      }
+    },
+    "2026-11-08": {
+      "unique_visitors": 35,
+      "pageviews": 85,
+      "top_pages": {
+        "/": 54,
+        "/breakdowns.html": 24,
+        "/faq.html": 2,
+        "/strategy.html": 2,
+        "/nyt-connections-guide.html": 2,
+        "/privacy.html": 1
+      }
+    },
+    "2026-11-09": {
+      "unique_visitors": 29,
+      "pageviews": 41,
+      "top_pages": {
+        "/": 29,
+        "/breakdowns.html": 3,
+        "/strategy.html": 2,
+        "/terms.html": 2,
+        "/faq.html": 2,
+        "/contact.html": 1,
+        "/privacy.html": 1,
+        "/nyt-connections-guide.html": 1
+      }
+    },
+    "2026-11-10": {
+      "unique_visitors": 35,
+      "pageviews": 67,
+      "top_pages": {
+        "/": 36,
+        "/breakdowns.html": 13,
+        "/strategy.html": 4,
+        "/privacy.html": 3,
+        "/contact.html": 3,
+        "/faq.html": 3,
+        "/nyt-connections-guide.html": 3,
+        "/terms.html": 2
+      }
+    },
+    "2026-11-11": {
+      "unique_visitors": 24,
+      "pageviews": 63,
+      "top_pages": {
+        "/": 38,
+        "/breakdowns.html": 13,
+        "/breakdowns/2026-11-10.html": 4,
+        "/nyt-connections-guide.html": 3,
+        "/strategy.html": 2,
+        "/contact.html": 2,
+        "/faq.html": 1
+      }
+    },
+    "2026-11-12": {
+      "unique_visitors": 31,
+      "pageviews": 99,
+      "top_pages": {
+        "/": 32,
+        "/breakdowns.html": 10,
+        "/breakdowns/2026-11-11.html": 6,
+        "/breakdowns/2026-11-10.html": 4,
+        "/contact.html": 4,
+        "/breakdowns/2026-10-25.html": 3,
+        "/faq.html": 3,
+        "/nyt-connections-guide.html": 3,
+        "/strategy.html": 3,
+        "/breakdowns/2026-10-13.html": 2
+      }
+    },
+    "2026-11-13": {
+      "unique_visitors": 34,
+      "pageviews": 113,
+      "top_pages": {
+        "/": 42,
+        "/breakdowns.html": 11,
+        "/nyt-connections-guide.html": 5,
+        "/faq.html": 5,
+        "/strategy.html": 4,
+        "/contact.html": 4,
+        "/terms.html": 3,
+        "/privacy.html": 3,
+        "/breakdowns/2026-11-12.html": 3,
+        "/breakdowns/2026-11-13.html": 2
+      }
+    },
+    "2026-11-14": {
+      "unique_visitors": 96,
+      "pageviews": 139,
+      "top_pages": {
+        "/": 32,
+        "/breakdowns.html": 7,
+        "/about.html": 7,
+        "/nyt-connections-guide.html": 5,
+        "/strategy.html": 4,
+        "/breakdowns/2026-11-13.html": 4,
+        "/contact.html": 4,
+        "/breakdowns/2026-11-06.html": 3,
+        "/faq.html": 3,
+        "/breakdowns/2026-11-08.html": 3
+      }
+    },
+    "2026-11-15": {
+      "unique_visitors": 56,
+      "pageviews": 277,
+      "top_pages": {
+        "/": 71,
+        "/breakdowns.html": 17,
+        "/nyt-connections-guide.html": 10,
+        "/strategy.html": 9,
+        "/about.html": 9,
+        "/faq.html": 9,
+        "/contact.html": 7,
+        "/privacy.html": 6,
+        "/terms.html": 6,
+        "/breakdowns/2026-11-14.html": 4
+      }
+    },
+    "2026-11-16": {
+      "unique_visitors": 41,
+      "pageviews": 75,
+      "top_pages": {
+        "/": 44,
+        "/breakdowns.html": 7,
+        "/about.html": 5,
+        "/contact.html": 4,
+        "/privacy.html": 3,
+        "/terms.html": 3,
+        "/nyt-connections-guide.html": 3,
+        "/faq.html": 3,
+        "/strategy.html": 3
+      }
+    },
+    "2026-11-17": {
+      "unique_visitors": 69,
+      "pageviews": 92,
+      "top_pages": {
+        "/": 35,
+        "/about.html": 5,
+        "/breakdowns.html": 5,
+        "/breakdowns/2026-11-16.html": 3,
+        "/faq.html": 3,
+        "/strategy.html": 3,
+        "/breakdowns/2026-10-20.html": 2,
+        "/privacy.html": 1,
+        "/breakdowns/2026-11-02.html": 1,
+        "/breakdowns/2026-11-08.html": 1
+      }
+    },
+    "2026-11-18": {
+      "unique_visitors": 38,
+      "pageviews": 88,
+      "top_pages": {
+        "/": 49,
+        "/breakdowns.html": 8,
+        "/nyt-connections-guide.html": 5,
+        "/strategy.html": 5,
+        "/scratchboard.html": 5,
+        "/about.html": 4,
+        "/faq.html": 4,
+        "/privacy.html": 3,
+        "/terms.html": 3,
+        "/contact.html": 2
+      }
+    },
+    "2026-11-19": {
+      "unique_visitors": 40,
+      "pageviews": 62,
+      "top_pages": {
+        "/": 46,
+        "/nyt-connections-guide.html": 5,
+        "/strategy.html": 3,
+        "/contact.html": 2,
+        "/scratchboard.html": 2,
+        "/breakdowns.html": 2,
+        "/faq.html": 1,
+        "/about.html": 1
+      }
+    },
+    "2026-11-20": {
+      "unique_visitors": 34,
+      "pageviews": 53,
+      "top_pages": {
+        "/": 38,
+        "/about.html": 7,
+        "/contact.html": 2,
+        "/terms.html": 1,
+        "/privacy.html": 1,
+        "/faq.html": 1,
+        "/strategy.html": 1,
+        "/nyt-connections-guide.html": 1,
+        "/breakdowns.html": 1
+      }
+    },
+    "2026-11-21": {
+      "unique_visitors": 94,
+      "pageviews": 272,
+      "top_pages": {
+        "/": 108,
+        "/strategy.html": 13,
+        "/about.html": 9,
+        "/breakdowns.html": 8,
+        "/scratchboard.html": 6,
+        "/nyt-connections-guide.html": 5,
+        "/faq.html": 5,
+        "/contact.html": 4,
+        "/breakdowns/2026-10-21.html": 3,
+        "/breakdowns/2026-10-13.html": 3
+      }
+    },
+    "2026-11-22": {
+      "unique_visitors": 94,
+      "pageviews": 263,
+      "top_pages": {
+        "/": 124,
+        "/breakdowns.html": 9,
+        "/nyt-connections-guide.html": 7,
+        "/scratchboard.html": 7,
+        "/about.html": 7,
+        "/contact.html": 6,
+        "/faq.html": 6,
+        "/privacy.html": 6,
+        "/strategy.html": 6,
+        "/terms.html": 5
+      }
+    },
+    "2026-11-23": {
+      "unique_visitors": 81,
+      "pageviews": 350,
+      "top_pages": {
+        "/": 112,
+        "/breakdowns.html": 20,
+        "/scratchboard.html": 19,
+        "/nyt-connections-guide.html": 13,
+        "/faq.html": 12,
+        "/strategy.html": 12,
+        "/about.html": 11,
+        "/terms.html": 8,
+        "/contact.html": 8,
+        "/privacy.html": 7
+      }
+    },
+    "2026-11-24": {
+      "unique_visitors": 60,
+      "pageviews": 97,
+      "top_pages": {
+        "/": 83,
+        "/about.html": 3,
+        "/contact.html": 2,
+        "/terms.html": 2,
+        "/scratchboard.html": 2,
+        "/nyt-connections-guide.html": 1,
+        "/faq.html": 1,
+        "/strategy.html": 1,
+        "/breakdowns.html": 1,
+        "/privacy.html": 1
+      }
+    },
+    "2026-11-25": {
+      "unique_visitors": 56,
+      "pageviews": 77,
+      "top_pages": {
+        "/": 58,
+        "/nyt-connections-guide.html": 2,
+        "/breakdowns/2026-10-16.html": 1,
+        "/breakdowns/2026-11-03.html": 1,
+        "/breakdowns/2026-11-22.html": 1,
+        "/breakdowns/2026-10-18.html": 1,
+        "/breakdowns/2026-10-20.html": 1,
+        "/breakdowns/2026-10-22.html": 1,
+        "/breakdowns/2026-11-25.html": 1,
+        "/breakdowns/2026-10-23.html": 1
+      }
+    },
+    "2026-11-26": {
+      "unique_visitors": 50,
+      "pageviews": 61,
+      "top_pages": {
+        "/": 48,
+        "/nyt-connections-guide.html": 5,
+        "/scratchboard.html": 3,
+        "/contact.html": 2,
+        "/strategy.html": 1,
+        "/faq.html": 1,
+        "/breakdowns.html": 1
+      }
+    },
+    "2026-11-27": {
+      "unique_visitors": 70,
+      "pageviews": 150,
+      "top_pages": {
+        "/": 67,
+        "/breakdowns.html": 8,
+        "/about.html": 7,
+        "/contact.html": 5,
+        "/scratchboard.html": 3,
+        "/faq.html": 3,
+        "/nyt-connections-guide.html": 3,
+        "/privacy.html": 3,
+        "/strategy.html": 3,
+        "/terms.html": 2
+      }
+    },
+    "2026-11-28": {
+      "unique_visitors": 89,
+      "pageviews": 123,
+      "top_pages": {
+        "/": 76,
+        "/scratchboard.html": 4,
+        "/breakdowns.html": 4,
+        "/nyt-connections-guide.html": 3,
+        "/contact.html": 2,
+        "/about.html": 1,
+        "/terms.html": 1,
+        "/privacy.html": 1,
+        "/breakdowns/2026-11-11.html": 1,
+        "/breakdowns/2026-11-13.html": 1
+      }
+    },
+    "2026-11-29": {
+      "unique_visitors": 40,
+      "pageviews": 50,
+      "top_pages": {
+        "/": 41,
+        "/breakdowns.html": 2,
+        "/privacy.html": 2,
+        "/scratchboard.html": 2,
+        "/about.html": 2,
+        "/strategy.html": 1
+      }
+    }
+  },
+  "updated_at": "2026-11-29 08:22:41 PM EST"
+}

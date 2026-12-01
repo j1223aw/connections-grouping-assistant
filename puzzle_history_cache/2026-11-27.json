@@ -1,0 +1,70 @@
+{
+  "id": 1265,
+  "api_id": 1383,
+  "puzzle_number": 1265,
+  "date": "2026-11-27",
+  "starting_board": [
+    "ALICE WALKER",
+    "QUEEN",
+    "MISTLETOE",
+    "KISS",
+    "PRINCE",
+    "MONARCH",
+    "BRUSH",
+    "CAMISOLE",
+    "SKIM",
+    "ROYALTY",
+    "VIXEN",
+    "PINWHEEL",
+    "PEAHEN",
+    "GRAZE",
+    "LEOPARDESS",
+    "FLOWERY LANGUAGE"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "TOUCH LIGHTLY",
+      "words": [
+        "BRUSH",
+        "GRAZE",
+        "KISS",
+        "SKIM"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "FEMALE ANIMALS",
+      "words": [
+        "LEOPARDESS",
+        "PEAHEN",
+        "QUEEN",
+        "VIXEN"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "ENDING IN PARTS OF THE FOOT",
+      "words": [
+        "CAMISOLE",
+        "MISTLETOE",
+        "MONARCH",
+        "PINWHEEL"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "ASSOCIATED WITH THE COLOR PURPLE",
+      "words": [
+        "ALICE WALKER",
+        "FLOWERY LANGUAGE",
+        "PRINCE",
+        "ROYALTY"
+      ]
+    }
+  ]
+}

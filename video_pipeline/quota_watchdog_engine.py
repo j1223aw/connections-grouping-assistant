@@ -8,8 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import List, Dict, Any
 
-from google import genai
-from google.genai import types
+import urllib.request
 from pydantic import BaseModel, Field
 
 import edge_tts
@@ -88,23 +87,44 @@ class ConnectionsBlueprint(BaseModel):
     scene3_narration: str = Field(description="Max 20 words reveal & CTA")
 
 def generate_blueprint(topic: str) -> ConnectionsBlueprint:
-    print(f"\n[+] Generating structured blueprint via Gemini 2.5 Flash: {topic}...")
-    client = genai.Client()
-    prompt = f"""Break down this NYT Connections trap: {topic}
+    print(f"\n[+] Generating structured blueprint via Local Ollama (gemma4-fast): {topic}...")
+    prompt = f"""You are an expert puzzle designer and scriptwriter. Break down this NYT Connections trap: {topic}
 1. Grounding: All 16 words must be valid English words.
 2. The Overlap Trap: 4 decoys must share an association with 1 solution word.
-3. Retention Pacing: Narration total under 60 words for sub-30 second runtime."""
-    
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=ConnectionsBlueprint,
-            temperature=0.2,
-        ),
+3. Retention Pacing: Narration total under 60 words for sub-30 second runtime.
+
+Return ONLY a valid JSON object matching this schema:
+{{
+  "hook": "string (Max 5 words. Bold curiosity hook)",
+  "theme": "string (Category theme name)",
+  "tier_name": "Yellow" | "Green" | "Blue" | "Purple",
+  "tier_color": "yellow" | "green" | "blue" | "purple",
+  "words_16": ["16", "uppercase", "puzzle", "words"...],
+  "decoy_words": ["4", "decoy", "words"...],
+  "solution_words": ["4", "solution", "words"...],
+  "scene1_narration": "string (Max 18 words)",
+  "scene2_narration": "string (Max 22 words)",
+  "scene3_narration": "string (Max 20 words)"
+}}"""
+
+    req_data = json.dumps({
+        "model": "gemma4-fast",
+        "prompt": prompt,
+        "format": "json",
+        "stream": False,
+        "options": {"temperature": 0.2}
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "http://localhost:11434/api/generate",
+        data=req_data,
+        headers={"Content-Type": "application/json"}
     )
-    return response.parsed
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        result = json.loads(resp.read().decode("utf-8"))
+        raw_json = result.get("response", "{}")
+
+    return ConnectionsBlueprint.model_validate_json(raw_json)
 
 def get_audio_duration(audio_path: str) -> float:
     cmd = [

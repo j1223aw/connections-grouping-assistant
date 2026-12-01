@@ -1,0 +1,70 @@
+{
+  "id": 1253,
+  "api_id": 1365,
+  "puzzle_number": 1253,
+  "date": "2026-11-15",
+  "starting_board": [
+    "JET",
+    "TRAVEL",
+    "SLEEK",
+    "RECORD",
+    "REGISTRY",
+    "ARCHIVE",
+    "INCLINED",
+    "DRESS CODE",
+    "RAPSCALLION",
+    "ALL-TIME",
+    "RSVP",
+    "CARTESIAN",
+    "HISTORIC",
+    "ASTRAL",
+    "OCTONION",
+    "UNPRECEDENTED"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "UNMATCHED",
+      "words": [
+        "ALL-TIME",
+        "HISTORIC",
+        "RECORD",
+        "UNPRECEDENTED"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "WEDDING WEBSITE SECTIONS",
+      "words": [
+        "DRESS CODE",
+        "REGISTRY",
+        "RSVP",
+        "TRAVEL"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "___ PLANE",
+      "words": [
+        "ASTRAL",
+        "CARTESIAN",
+        "INCLINED",
+        "JET"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "ENDING IN VEGETABLES IN THE ALLIUM FAMILY",
+      "words": [
+        "ARCHIVE",
+        "OCTONION",
+        "RAPSCALLION",
+        "SLEEK"
+      ]
+    }
+  ]
+}

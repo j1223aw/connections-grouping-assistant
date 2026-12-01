@@ -1,0 +1,70 @@
+{
+  "id": 1255,
+  "api_id": 1362,
+  "puzzle_number": 1255,
+  "date": "2026-11-17",
+  "starting_board": [
+    "KINGPIN",
+    "BLACKBIRD",
+    "FLOCK",
+    "AIRPLANE",
+    "COME TOGETHER",
+    "THEM",
+    "PIE",
+    "VALLEY",
+    "PENNY LANE",
+    "RYE",
+    "HELP",
+    "GATHER",
+    "SHAZAM",
+    "MASKED BALL",
+    "ASSEMBLE",
+    "SIXPENCE"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "CONVENE",
+      "words": [
+        "ASSEMBLE",
+        "COME TOGETHER",
+        "FLOCK",
+        "GATHER"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "THINGS IN \"SING A SONG OF SIXPENCE\"",
+      "words": [
+        "BLACKBIRD",
+        "PIE",
+        "RYE",
+        "SIXPENCE"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "FILMS WITH \"!\" IN THE TITLE",
+      "words": [
+        "AIRPLANE",
+        "HELP",
+        "SHAZAM",
+        "THEM"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "ENDING IN BOWLING TERMS",
+      "words": [
+        "KINGPIN",
+        "MASKED BALL",
+        "PENNY LANE",
+        "VALLEY"
+      ]
+    }
+  ]
+}

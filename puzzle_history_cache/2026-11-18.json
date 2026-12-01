@@ -1,0 +1,70 @@
+{
+  "id": 1256,
+  "api_id": 1375,
+  "puzzle_number": 1256,
+  "date": "2026-11-18",
+  "starting_board": [
+    "NICE",
+    "HONEY",
+    "DEEP",
+    "YELLOW",
+    "SMALL",
+    "JUICY",
+    "DIJON",
+    "COMB",
+    "FRENCH",
+    "TOURS",
+    "BUZZ",
+    "VOCAL",
+    "SOUR",
+    "VENOM",
+    "OVOID",
+    "CANNES"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "DESCRIPTORS FOR A LEMON",
+      "words": [
+        "JUICY",
+        "OVOID",
+        "SOUR",
+        "YELLOW"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "THINGS BEES PRODUCE",
+      "words": [
+        "BUZZ",
+        "COMB",
+        "HONEY",
+        "VENOM"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "CITIES IN FRANCE",
+      "words": [
+        "CANNES",
+        "DIJON",
+        "NICE",
+        "TOURS"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "___ FRY",
+      "words": [
+        "DEEP",
+        "FRENCH",
+        "SMALL",
+        "VOCAL"
+      ]
+    }
+  ]
+}

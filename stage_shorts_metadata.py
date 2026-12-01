@@ -50,7 +50,11 @@ def generate_metadata_content(puzzle_data: dict) -> str:
         "Stuck on today's grid? View the full interactive board breakdown & test associations without spoilers at: "
         "https://connectionsassistant.com/breakdowns.html"
     )
-    tags = "NYT Connections, Connections hints, NYT Connections today, Connections Assistant"
+    tags = (
+        "NYT Connections, Connections hints today, NYT Connections today, Connections hints, "
+        "Rangsk, Connections Rangsk, Chris Remington, Connections Companion, Mashable Connections, "
+        "WordFinder, Tom's Guide Connections, Forbes Connections, Connections Assistant, Wordle Solver"
+    )
 
     content = f"""------------------- VIDEO TITLE -------------------
 {video_title}

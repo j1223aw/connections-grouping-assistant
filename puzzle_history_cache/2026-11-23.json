@@ -1,0 +1,70 @@
+{
+  "id": 1261,
+  "api_id": 1376,
+  "puzzle_number": 1261,
+  "date": "2026-11-23",
+  "starting_board": [
+    "CHICKPEA",
+    "DISTANCE",
+    "LAMBDA",
+    "DOOM",
+    "IOTA",
+    "PUPIL",
+    "BLACK",
+    "ETA",
+    "NU",
+    "SHRED",
+    "THRASH",
+    "TRAFFIC",
+    "PARTICLE",
+    "CUBISM",
+    "ROUTE",
+    "MODICUM"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "TINY AMOUNT",
+      "words": [
+        "IOTA",
+        "MODICUM",
+        "PARTICLE",
+        "SHRED"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "INFO ON A NAVIGATION APP",
+      "words": [
+        "DISTANCE",
+        "ETA",
+        "ROUTE",
+        "TRAFFIC"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "METAL SUBGENRES",
+      "words": [
+        "BLACK",
+        "DOOM",
+        "NU",
+        "THRASH"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "STARTING WITH BABY ANIMALS",
+      "words": [
+        "CHICKPEA",
+        "CUBISM",
+        "LAMBDA",
+        "PUPIL"
+      ]
+    }
+  ]
+}

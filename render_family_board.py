@@ -14,7 +14,10 @@ from ctypes import wintypes
 from datetime import datetime
 import json
 from pathlib import Path
+import subprocess
 import sys
+import time
+import urllib.request
 from playwright.sync_api import sync_playwright
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -240,11 +243,152 @@ def build_board_html(data: dict) -> str:
 """
 
 
-def generate_family_message() -> str:
+CURATED_FAMILY_GREETINGS: dict[str, str] = {
+    "2026-11-26": "Happy Thanksgiving, Family! 🦃☕🍂",
+}
+
+CURATED_AFFIRMATIONS: dict[str, str] = {
+    "2026-12-01": (
+        "Welcome to December—staying sharp comes from listening closely beneath everyday shorthand "
+        "and spotting the quiet patterns hiding in plain sight, so may your mind feel bright, curious, and right at home today."
+    ),
+    "2026-11-30": (
+        "Staying sharp starts with looking past surface disguises and trusting your curiosity—"
+        "may you dive wholeheartedly into this fresh week with clear eyes, quick wit, and steady momentum."
+    ),
+    "2026-11-29": (
+        "Just as a few daily reps keep the body strong, giving your mind a playful morning workout "
+        "keeps your focus crystal-clear—may you stay sharp, energized, and tuned in to what matters most today."
+    ),
+    "2026-11-28": (
+        "May you laugh off life’s little hiccups today and make room for the sweet, unexpected "
+        "jackpots that nourish your spirit and bring joy to the people around you."
+    ),
+    "2026-11-27": (
+        "May you move through today with a light, graceful touch and steady footing—"
+        "carrying a quiet, regal confidence into every moment that unfolds."
+    ),
+    "2026-11-26": (
+        "Like a celebratory toast waiting to pop and the warm rosy hues of a crisp autumn morning, "
+        "may your Thanksgiving overflow with gratitude, laughter, and the simple joys shared around the table with the people you love."
+    ),
+}
+
+
+def get_holiday_greeting(pdate: str) -> str:
+    """Return a warm holiday-specific greeting if applicable, otherwise default morning greeting."""
+    if pdate in CURATED_FAMILY_GREETINGS:
+        return CURATED_FAMILY_GREETINGS[pdate]
+    try:
+        dt = datetime.strptime(pdate, "%Y-%m-%d")
+        if dt.month == 1 and dt.day == 1:
+            return "Happy New Year, Family! 🥂☕✨"
+        if dt.month == 7 and dt.day == 4:
+            return "Happy 4th of July, Family! 🎆☕"
+        if dt.month == 11 and dt.weekday() == 3 and 22 <= dt.day <= 28:
+            return "Happy Thanksgiving, Family! 🦃☕🍂"
+        if dt.month == 12 and dt.day == 25:
+            return "Merry Christmas, Family! 🎄☕✨"
+    except Exception:
+        pass
+    return "Good Morning, Family! ☕"
+
+
+def generate_puzzle_affirmation(data: dict) -> str:
+    """
+    Generate a warm, zero-spoiler inspirational affirmation inspired by a unique attribute
+    of the current day's puzzle. Checks CURATED_AFFIRMATIONS first, then routes through
+    local Ollama (gemma4-fast, $0 cloud spend) with a deterministic local fallback.
+    """
+    pdate = str(data.get("date", ""))
+    if pdate in CURATED_AFFIRMATIONS:
+        return CURATED_AFFIRMATIONS[pdate]
+
+    words = [str(w).strip() for w in data.get("starting_board", [])[:16]]
+    cats = [str(c.get("title", "")).strip() for c in data.get("categories", [])]
+
+    prompt = (
+        "You are writing a warm, uplifting 1-sentence inspirational morning affirmation for a family group chat "
+        "accompanying today's NYT Connections word puzzle.\n"
+        f"Puzzle words: {', '.join(words)}\n"
+        f"Hidden themes (DO NOT reveal or name these!): {', '.join(cats)}\n\n"
+        "Rules:\n"
+        "1. Draw subtle inspiration from ONE positive, unique vibe or imagery in today's puzzle.\n"
+        "2. ZERO SPOILERS: Never mention category titles, never group words together, and never give away puzzle clues.\n"
+        "3. Keep it to 1-2 heartfelt sentences, warm and encouraging.\n"
+        'Return ONLY valid JSON: {"affirmation": "..."}'
+    )
+
+    def _call_local_ollama() -> str:
+        req_data = json.dumps({
+            "model": "gemma4-fast",
+            "prompt": prompt,
+            "format": "json",
+            "stream": False,
+            "options": {"temperature": 0.6},
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            "http://localhost:11434/api/generate",
+            data=req_data,
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+            parsed = json.loads(payload.get("response", "{}"))
+            return str(parsed.get("affirmation", "")).strip()
+
+    try:
+        aff = _call_local_ollama()
+        if aff:
+            return aff
+    except Exception:
+        # Fail-closed local budget guard: try starting ollama serve locally, never call cloud APIs
+        try:
+            subprocess.Popen(
+                ["ollama", "serve"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            time.sleep(2.5)
+            aff = _call_local_ollama()
+            if aff:
+                return aff
+        except Exception:
+            pass
+
+    # Deterministic local fallback using a unique word from today's board
+    anchor = words[0].title() if words else "Connection"
     return (
-        "Good Morning, Family! ☕\n\n"
-        "Here’s Today’s NYT Connections puzzle for your morning coffee. The goal is to sort the 16 words into 4 secret groups of 4.\n\n"
-        "Heads up: there is a VERY sneaky trap today that tries to pull 4 words together that don’t actually belong. Don’t fall for it!\n\n"
+        f"Every fresh puzzle is a reminder that even when pieces seem scattered at first glance, "
+        f"patience and curiosity always reveal the hidden harmony—may your day feel just as bright and rewarding!"
+    )
+
+
+def generate_family_message(data: dict | None = None) -> str:
+    data = data or {}
+    pdate = str(data.get("date", ""))
+    greeting = get_holiday_greeting(pdate)
+    affirmation = generate_puzzle_affirmation(data)
+
+    is_thanksgiving = False
+    try:
+        dt = datetime.strptime(pdate, "%Y-%m-%d")
+        is_thanksgiving = (dt.month == 11 and dt.weekday() == 3 and 22 <= dt.day <= 28)
+    except Exception:
+        pass
+
+    intro = (
+        "Before the turkey hits the table, here’s Today’s NYT Connections puzzle to enjoy with your morning coffee! "
+        "The goal is to sort the 16 words into 4 secret groups of 4."
+        if is_thanksgiving
+        else "Here’s Today’s NYT Connections puzzle for your morning coffee. The goal is to sort the 16 words into 4 secret groups of 4."
+    )
+
+    return (
+        f"{greeting}\n\n"
+        f"✨ Today’s Inspiration: {affirmation}\n\n"
+        f"{intro}\n\n"
+        "Heads up: there is a VERY sneaky trap today that tries to pull words together that don’t actually belong. Don’t fall for it!\n\n"
         "Play it here: https://www.nytimes.com/games/connections\n\n"
         "Let’s see who can solve it with zero mistakes! 🎯\n\n"
         "(If you get stuck and don’t want to burn your 4 guesses, you can test candidate combos on the free scratchboard here: https://connectionsassistant.com)"
@@ -262,13 +406,16 @@ def render_family_package(puzzle_path: Path = PUZZLE_FILE, copy_to_clip: bool = 
         page.set_content(html_content)
         page.screenshot(path=str(OUTPUT_IMG))
         page.screenshot(path=str(OUTPUT_IMG_HD))
+        public_img = ROOT_DIR / "public" / "todays_family_board.png"
+        if public_img.parent.exists():
+            page.screenshot(path=str(public_img))
         if ARTIFACT_DIR.exists():
             page.screenshot(path=str(ARTIFACT_IMG))
         browser.close()
 
     print(f"[✓] Rendered family board image -> {OUTPUT_IMG.name}")
 
-    msg = generate_family_message()
+    msg = generate_family_message(data)
     POST_FILE.write_text(msg, encoding="utf-8")
     print(f"[✓] Staged family challenge post -> {POST_FILE.name}")
 

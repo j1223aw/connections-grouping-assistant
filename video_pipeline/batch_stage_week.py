@@ -86,7 +86,7 @@ async def stage_entire_week():
 
             print(f"    [+] Generating {i+1}/3: {topic} ({slot_label})")
 
-            # 1. Blueprint via Gemini 2.5 Flash
+            # 1. Blueprint via Local Ollama (gemma4-fast)
             blueprint = generate_blueprint(topic)
 
             # 2. Synthesize Audio

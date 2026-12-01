@@ -1,69 +1,69 @@
 {
-  "id": 1252,
-  "api_id": 1348,
-  "puzzle_number": 1252,
-  "date": "2026-11-14",
+  "id": 1269,
+  "api_id": 1393,
+  "puzzle_number": 1269,
+  "date": "2026-12-01",
   "starting_board": [
-    "COMPLEX",
-    "CHESS",
-    "BATTLE",
-    "ADVANCED",
-    "MARRIAGE",
-    "PROGRESSIVE",
-    "CENTER",
-    "MOTTLE",
-    "GO",
-    "FACILITY",
-    "MODERN",
-    "OTHELLO",
-    "TRIB",
-    "STRATEGO",
-    "CAMPUS",
-    "FOREMOST"
+    "BEAN",
+    "XL",
+    "TV",
+    "WASHER",
+    "DVR",
+    "CHI",
+    "NME",
+    "SEQUIN",
+    "TINSEL",
+    "NV",
+    "MO",
+    "TABLET",
+    "CD",
+    "QT",
+    "PC",
+    "LP"
   ],
   "categories": [
     {
       "tier": "Yellow",
       "level": 0,
-      "title": "CUTTING-EDGE",
+      "title": "HOME ELECTRONICS",
       "words": [
-        "ADVANCED",
-        "FOREMOST",
-        "MODERN",
-        "PROGRESSIVE"
+        "DVR",
+        "PC",
+        "TABLET",
+        "TV"
       ]
     },
     {
       "tier": "Green",
       "level": 1,
-      "title": "LOCATIONS FOR AN INSTITUTION",
+      "title": "ROUND FLAT THINGS WITH A HOLE IN THE MIDDLE",
       "words": [
-        "CAMPUS",
-        "CENTER",
-        "COMPLEX",
-        "FACILITY"
+        "CD",
+        "LP",
+        "SEQUIN",
+        "WASHER"
       ]
     },
     {
       "tier": "Blue",
       "level": 2,
-      "title": "STRATEGY BOARD GAMES",
+      "title": "LETTERS THAT SOUND LIKE A WORD",
       "words": [
-        "CHESS",
-        "GO",
-        "OTHELLO",
-        "STRATEGO"
+        "NME",
+        "NV",
+        "QT",
+        "XL"
       ]
     },
     {
       "tier": "Purple",
       "level": 3,
-      "title": "BABY GEAR WITH FIRST LETTER CHANGED",
+      "title": "WORDS BEFORE \"TOWN\" IN U.S. GEOGRAPHIC NICKNAMES",
       "words": [
-        "BATTLE",
-        "MARRIAGE",
-        "MOTTLE",
-        "TRIB"
+        "BEAN",
+        "CHI",
+        "MO",
+        "TINSEL"
       ]
     }
   ]

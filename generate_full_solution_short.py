@@ -117,6 +117,48 @@ def generate_curated_solution_script(puzzle_data: dict) -> Dict[str, str]:
             "blue": "Moving to Blue: ARCTIC CHAR, COMEDY ROAST, DOC BROWN, and YOU'RE TOAST all end in culinary cooking methods—char, roast, brown, and toast.",
             "purple": "Finally, Purple reveals Hollywood trivia: GLADIATOR SANDALS, MARTY MCFLY, MOONLIGHT SONATA, and ROCKY ROAD all begin with Oscar Best Picture winners. Test tomorrow's board without spoilers at connectionsassistant.com!",
         }
+    elif pid in ["1259", "1371"] or pdate == "2026-11-21":
+        return {
+            "yellow": "Starting with Yellow, these four are all classic KINDS OF COOKIES: BLACK AND WHITE, BUTTER, GIRL SCOUT, and SUGAR.",
+            "green": "Next is Green, these are all THINGS RATED IN A CUSTOMER SURVEY: COURTESY, HELPFULNESS, SATISFACTION, and WAIT TIME.",
+            "blue": "Moving to Blue, these are all MAJOR ARCANA TAROT CARDS: DEVIL, EMPRESS, FOOL, and HIEROPHANT.",
+            "purple": "Finally, Purple completes the phrase HOLD YOUR: HOLD YOUR BREATH, HOLD YOUR HORSES, HOLD YOUR OWN, and HOLD YOUR TONGUE. Test tomorrow's board without spoilers at connectionsassistant.com!",
+        }
+    elif pid in ["1258", "1364"] or pdate == "2026-11-20":
+        return {
+            "yellow": "Starting with Yellow, these four words describe a PERSON WHO EXCELS AT SOMETHING: ACE, BEAST, MAVEN, and WIZARD.",
+            "green": "Next is Green, these are all actions meaning to NOTICE: CATCH, CLOCK, REGISTER, and SPOT.",
+            "blue": "Moving to Blue, these are all DESCRIPTORS FOR SMALL ANIMALS: MINIATURE, POCKET, TEACUP, and TOY.",
+            "purple": "Finally, Purple reveals words ENDING IN LINGERIE: CANDELABRA ending in bra, COWSLIP in slip, DIPHTHONG in thong, and STUTTGARTER in garter. Test tomorrow's board without spoilers at connectionsassistant.com!",
+        }
+    elif pid in ["1257", "1373"] or pdate == "2026-11-19":
+        return {
+            "yellow": "Starting with Yellow, these are all actions that MAKE A HOLE IN THE GROUND: BORE, BURROW, DIG, and TUNNEL.",
+            "green": "Next is Green, these are all MATERIALS OBTAINED FROM TREES: CORK, RESIN, SAP, and WOOD.",
+            "blue": "Moving to Blue, these are all PARTS OF AN ELECTRICAL APPLIANCE: CORD, HOUSING, PLUG, and SWITCH.",
+            "purple": "Finally, Purple reveals words that START AND END WITH THE SAME THREE LETTERS: EINSTEIN with EIN, GALANGAL with GAL, HOTSHOT with HOT, and UNDERGROUND with UND. Test tomorrow's board without spoilers at connectionsassistant.com!",
+        }
+    elif pid in ["1256", "1375"] or pdate == "2026-11-18":
+        return {
+            "yellow": "Starting with Yellow, these are all DESCRIPTORS FOR A LEMON: JUICY, OVOID, SOUR, and YELLOW.",
+            "green": "Next is Green, these are all THINGS BEES PRODUCE: BUZZ, COMB, HONEY, and VENOM.",
+            "blue": "Moving to Blue, these are all CITIES IN FRANCE: CANNES, DIJON, NICE, and TOURS.",
+            "purple": "Finally, Purple completes the phrase preceding FRY: DEEP fry, FRENCH fry, SMALL fry, and VOCAL fry. Test tomorrow's board without spoilers at connectionsassistant.com!",
+        }
+    elif pid in ["1255", "1362"] or pdate == "2026-11-17":
+        return {
+            "yellow": "Starting with Yellow, these four words all mean to CONVENE: ASSEMBLE, COME TOGETHER, FLOCK, and GATHER.",
+            "green": "Next is Green, drawing from SING A SONG OF SIXPENCE: BLACKBIRD, PIE, RYE, and SIXPENCE.",
+            "blue": "Moving to Blue, these are famous FILMS WITH AN EXCLAMATION POINT: AIRPLANE, HELP, SHAZAM, and THEM.",
+            "purple": "Finally, Purple reveals words ENDING IN BOWLING TERMS: KINGPIN ending in pin, MASKED BALL in ball, PENNY LANE in lane, and VALLEY in alley. Test tomorrow's board without spoilers at connectionsassistant.com!",
+        }
+    elif pid in ["1254", "1363"] or pdate == "2026-11-16":
+        return {
+            "yellow": "Starting with Yellow, these all follow SUMMER: SUMMER BLOCKBUSTER, SUMMER CAMP, SUMMER SAUSAGE, and SUMMER SCHOOL.",
+            "green": "Next is Green, these all follow SPRING: SPRING CHICKEN, SPRING CLEANING, SPRING ONION, and SPRING WATER.",
+            "blue": "Moving to Blue, these all follow WINTER: WINTER GARDEN, WINTER GLOVES, WINTER MELON, and WINTER WONDERLAND.",
+            "purple": "Finally, Purple completes the four seasons following FALL: FALL ASLEEP, FALL FOLIAGE, FALL GUY, and FALL IN LOVE. Test tomorrow's board without spoilers at connectionsassistant.com!",
+        }
     elif pid == "1350" or pdate == "2026-11-07":
         return {
             "yellow": f"Starting with Yellow: {y_words} all share direct synonyms for {y.get('title', 'the category').lower()}.",
@@ -493,7 +535,10 @@ def stage_metadata(puzzle_data: dict, output_file: Path) -> str:
     )
     tags = (
         "NYT Connections, Connections solution today, Connections full walkthrough, "
-        "NYT Connections answers, Connections hints, Connections Assistant, Wordle Solver"
+        "NYT Connections answers, Connections hints, Rangsk, Connections Rangsk, "
+        "Chris Remington, Connections Companion, Mashable Connections, WordFinder, "
+        "Tom's Guide Connections, Forbes Connections, Wordle Solver, Connections Assistant, "
+        "Connections practice board, brain games"
     )
 
     content = f"""------------------- VIDEO TITLE -------------------

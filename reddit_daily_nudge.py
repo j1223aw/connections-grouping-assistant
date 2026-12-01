@@ -28,6 +28,291 @@ ATTRIBUTION_DISCLOSURE = (
 )
 
 KNOWN_TRAPS = {
+    "1269": (
+        "Watch out for the 6-tile 'Home Media' overlap (TV, DVR, PC, TABLET, CD, LP) AND the 5th-tile phonetic overlap where "
+        "CD ('seedy') mimics Letters That Sound Like a Word alongside NME, NV, QT, and XL! CD and LP actually pair with SEQUIN and WASHER "
+        "by physical shape (Green), while CHI and MO join BEAN and TINSEL in Purple!"
+    ),
+    "1393": (
+        "Watch out for the 6-tile 'Home Media' overlap (TV, DVR, PC, TABLET, CD, LP) AND the 5th-tile phonetic overlap where "
+        "CD ('seedy') mimics Letters That Sound Like a Word alongside NME, NV, QT, and XL! CD and LP actually pair with SEQUIN and WASHER "
+        "by physical shape (Green), while CHI and MO join BEAN and TINSEL in Purple!"
+    ),
+    "2026-12-01": (
+        "Watch out for the 6-tile 'Home Media' overlap (TV, DVR, PC, TABLET, CD, LP) AND the 5th-tile phonetic overlap where "
+        "CD ('seedy') mimics Letters That Sound Like a Word alongside NME, NV, QT, and XL! CD and LP actually pair with SEQUIN and WASHER "
+        "by physical shape (Green), while CHI and MO join BEAN and TINSEL in Purple!"
+    ),
+    "1268": (
+        "Watch out for the 3-tier 'Birds & Wildlife' trap across SWAN, HAWK, ROBIN, and RACCOON "
+        "(plus the RACCOON + DUMPSTER 'trash panda' bait)! HAWK means Sell (Yellow), "
+        "ROBIN and RACCOON belong to They Have Eye Masks (Blue), and SWAN + DUMPSTER belong in Purple (___ Dive)!"
+    ),
+    "1381": (
+        "Watch out for the 3-tier 'Birds & Wildlife' trap across SWAN, HAWK, ROBIN, and RACCOON "
+        "(plus the RACCOON + DUMPSTER 'trash panda' bait)! HAWK means Sell (Yellow), "
+        "ROBIN and RACCOON belong to They Have Eye Masks (Blue), and SWAN + DUMPSTER belong in Purple (___ Dive)!"
+    ),
+    "2026-11-30": (
+        "Watch out for the 3-tier 'Birds & Wildlife' trap across SWAN, HAWK, ROBIN, and RACCOON "
+        "(plus the RACCOON + DUMPSTER 'trash panda' bait)! HAWK means Sell (Yellow), "
+        "ROBIN and RACCOON belong to They Have Eye Masks (Blue), and SWAN + DUMPSTER belong in Purple (___ Dive)!"
+    ),
+    "1267": (
+        "Watch out for the Row-1 'Mythical Beasts & Animals' trap across MANTICORE, GRIFFIN, ZOOLOGIST, and BEAR CRAWL "
+        "(plus HILL/MOUNTAIN CLIMBER and BURPEE/BELCHER)! GRIFFIN, HILL, and BELCHER belong to Cartoon Family Surnames (Blue), "
+        "BEAR CRAWL, BURPEE, and MOUNTAIN CLIMBER are Bodyweight Exercises (Yellow), and MANTICORE + ZOOLOGIST belong in Purple!"
+    ),
+    "1380": (
+        "Watch out for the Row-1 'Mythical Beasts & Animals' trap across MANTICORE, GRIFFIN, ZOOLOGIST, and BEAR CRAWL "
+        "(plus HILL/MOUNTAIN CLIMBER and BURPEE/BELCHER)! GRIFFIN, HILL, and BELCHER belong to Cartoon Family Surnames (Blue), "
+        "BEAR CRAWL, BURPEE, and MOUNTAIN CLIMBER are Bodyweight Exercises (Yellow), and MANTICORE + ZOOLOGIST belong in Purple!"
+    ),
+    "2026-11-29": (
+        "Watch out for the Row-1 'Mythical Beasts & Animals' trap across MANTICORE, GRIFFIN, ZOOLOGIST, and BEAR CRAWL "
+        "(plus HILL/MOUNTAIN CLIMBER and BURPEE/BELCHER)! GRIFFIN, HILL, and BELCHER belong to Cartoon Family Surnames (Blue), "
+        "BEAR CRAWL, BURPEE, and MOUNTAIN CLIMBER are Bodyweight Exercises (Yellow), and MANTICORE + ZOOLOGIST belong in Purple!"
+    ),
+    "1266": (
+        "Watch out for TWO simultaneous 4-word traps today: 'Ice Cream Sundae' (FUDGE, CHERRY, NUTS, BAR) and "
+        "'Sewing & Mending' (HEM, DARN, SKIRT, PATCH)! FUDGE, NUTS, and DARN belong to Mild Oaths (Yellow), "
+        "HEM and SKIRT mean Edge (Green), CHERRY and BAR are Slot Machine Symbols (Blue), and PATCH belongs in Purple!"
+    ),
+    "1379": (
+        "Watch out for TWO simultaneous 4-word traps today: 'Ice Cream Sundae' (FUDGE, CHERRY, NUTS, BAR) and "
+        "'Sewing & Mending' (HEM, DARN, SKIRT, PATCH)! FUDGE, NUTS, and DARN belong to Mild Oaths (Yellow), "
+        "HEM and SKIRT mean Edge (Green), CHERRY and BAR are Slot Machine Symbols (Blue), and PATCH belongs in Purple!"
+    ),
+    "2026-11-28": (
+        "Watch out for TWO simultaneous 4-word traps today: 'Ice Cream Sundae' (FUDGE, CHERRY, NUTS, BAR) and "
+        "'Sewing & Mending' (HEM, DARN, SKIRT, PATCH)! FUDGE, NUTS, and DARN belong to Mild Oaths (Yellow), "
+        "HEM and SKIRT mean Edge (Green), CHERRY and BAR are Slot Machine Symbols (Blue), and PATCH belongs in Purple!"
+    ),
+    "1265": (
+        "Watch out for the massive 4-word 'Royalty' decoy trap across QUEEN, PRINCE, MONARCH, and ROYALTY, "
+        "plus the holiday overlap across MISTLETOE, KISS, and VIXEN! QUEEN belongs to Female Animals (Green), "
+        "MONARCH ends in a part of the foot (Blue), and only PRINCE and ROYALTY stay together in Purple!"
+    ),
+    "1383": (
+        "Watch out for the massive 4-word 'Royalty' decoy trap across QUEEN, PRINCE, MONARCH, and ROYALTY, "
+        "plus the holiday overlap across MISTLETOE, KISS, and VIXEN! QUEEN belongs to Female Animals (Green), "
+        "MONARCH ends in a part of the foot (Blue), and only PRINCE and ROYALTY stay together in Purple!"
+    ),
+    "2026-11-27": (
+        "Watch out for the massive 4-word 'Royalty' decoy trap across QUEEN, PRINCE, MONARCH, and ROYALTY, "
+        "plus the holiday overlap across MISTLETOE, KISS, and VIXEN! QUEEN belongs to Female Animals (Green), "
+        "MONARCH ends in a part of the foot (Blue), and only PRINCE and ROYALTY stay together in Purple!"
+    ),
+    "1264": (
+        "Watch out for the sneaky 5th-word 'Pop' decoy (BUBBLEGUM) and the 'Car Stunts' trap (WHEELIE & DONUTS)! "
+        "BUBBLEGUM and BLUSH actually belong to Shades of Pink (Yellow), COMPACT is a Kind of Car (Green) rather than makeup, "
+        "DONUTS belongs to Things Homer Simpson Likes (Blue), and WHEELIE completes Things That Are Popped (Purple)!"
+    ),
+    "1382": (
+        "Watch out for the sneaky 5th-word 'Pop' decoy (BUBBLEGUM) and the 'Car Stunts' trap (WHEELIE & DONUTS)! "
+        "BUBBLEGUM and BLUSH actually belong to Shades of Pink (Yellow), COMPACT is a Kind of Car (Green) rather than makeup, "
+        "DONUTS belongs to Things Homer Simpson Likes (Blue), and WHEELIE completes Things That Are Popped (Purple)!"
+    ),
+    "2026-11-26": (
+        "Watch out for the sneaky 5th-word 'Pop' decoy (BUBBLEGUM) and the 'Car Stunts' trap (WHEELIE & DONUTS)! "
+        "BUBBLEGUM and BLUSH actually belong to Shades of Pink (Yellow), COMPACT is a Kind of Car (Green) rather than makeup, "
+        "DONUTS belongs to Things Homer Simpson Likes (Blue), and WHEELIE completes Things That Are Popped (Purple)!"
+    ),
+    "1263": (
+        "Watch out for the tempting 'Skateboarding' and 'Math/Geometry' traps: "
+        "HALF-PIPE, RAMP, and OLLIE immediately scream skatepark, while MEDIAN, PARABOLA, and DIMENSIONS look like geometry class! "
+        "However, HALF-PIPE and PARABOLA are U-Shaped Things (Green), RAMP and MEDIAN are Parts of a Freeway (Yellow), "
+        "DIMENSIONS belongs to Rug Specifications (Blue), and OLLIE is a truncated dog breed (c-OLLIE) in Purple!"
+    ),
+    "1372": (
+        "Watch out for the tempting 'Skateboarding' and 'Math/Geometry' traps: "
+        "HALF-PIPE, RAMP, and OLLIE immediately scream skatepark, while MEDIAN, PARABOLA, and DIMENSIONS look like geometry class! "
+        "However, HALF-PIPE and PARABOLA are U-Shaped Things (Green), RAMP and MEDIAN are Parts of a Freeway (Yellow), "
+        "DIMENSIONS belongs to Rug Specifications (Blue), and OLLIE is a truncated dog breed (c-OLLIE) in Purple!"
+    ),
+    "2026-11-25": (
+        "Watch out for the tempting 'Skateboarding' and 'Math/Geometry' traps: "
+        "HALF-PIPE, RAMP, and OLLIE immediately scream skatepark, while MEDIAN, PARABOLA, and DIMENSIONS look like geometry class! "
+        "However, HALF-PIPE and PARABOLA are U-Shaped Things (Green), RAMP and MEDIAN are Parts of a Freeway (Yellow), "
+        "DIMENSIONS belongs to Rug Specifications (Blue), and OLLIE is a truncated dog breed (c-OLLIE) in Purple!"
+    ),
+    "1262": (
+        "Watch out for the tempting 'Musical Instruments & Expanding Air Pumps' trap: "
+        "ACCORDION, FIREPLACE BELLOWS, PAPER FAN, and TROMBONE tempt an immediate grouping of instruments and air mechanisms! "
+        "However, TROMBONE actually belongs to Things with Slides (Blue), while ACCORDION, FIREPLACE BELLOWS, and PAPER FAN "
+        "are Things with Pleated Folds (Green) alongside CUPCAKE LINER. "
+        "Also beware of biology and combat decoys across MICROSCOPE, AMINO ACID, TANK, and CRATER!"
+    ),
+    "1374": (
+        "Watch out for the tempting 'Musical Instruments & Expanding Air Pumps' trap: "
+        "ACCORDION, FIREPLACE BELLOWS, PAPER FAN, and TROMBONE tempt an immediate grouping of instruments and air mechanisms! "
+        "However, TROMBONE actually belongs to Things with Slides (Blue), while ACCORDION, FIREPLACE BELLOWS, and PAPER FAN "
+        "are Things with Pleated Folds (Green) alongside CUPCAKE LINER. "
+        "Also beware of biology and combat decoys across MICROSCOPE, AMINO ACID, TANK, and CRATER!"
+    ),
+    "2026-11-24": (
+        "Watch out for the tempting 'Musical Instruments & Expanding Air Pumps' trap: "
+        "ACCORDION, FIREPLACE BELLOWS, PAPER FAN, and TROMBONE tempt an immediate grouping of instruments and air mechanisms! "
+        "However, TROMBONE actually belongs to Things with Slides (Blue), while ACCORDION, FIREPLACE BELLOWS, and PAPER FAN "
+        "are Things with Pleated Folds (Green) alongside CUPCAKE LINER. "
+        "Also beware of biology and combat decoys across MICROSCOPE, AMINO ACID, TANK, and CRATER!"
+    ),
+    "1261": (
+        "Watch out for the tempting 'Greek Alphabet Letters' decoy trap: "
+        "ETA, IOTA, LAMBDA, and NU immediately tempt an obvious Greek letters grouping! "
+        "However, each tile belongs to a completely different tier: "
+        "ETA is Info on a Navigation App (Green), IOTA is Tiny Amount (Yellow), "
+        "NU is Metal Subgenres (Blue / Nu-metal), and LAMBDA is Starting with Baby Animals (Purple / Lamb). "
+        "Do not burn a guess grouping Greek letters together!"
+    ),
+    "1376": (
+        "Watch out for the tempting 'Greek Alphabet Letters' decoy trap: "
+        "ETA, IOTA, LAMBDA, and NU immediately tempt an obvious Greek letters grouping! "
+        "However, each tile belongs to a completely different tier: "
+        "ETA is Info on a Navigation App (Green), IOTA is Tiny Amount (Yellow), "
+        "NU is Metal Subgenres (Blue / Nu-metal), and LAMBDA is Starting with Baby Animals (Purple / Lamb). "
+        "Do not burn a guess grouping Greek letters together!"
+    ),
+    "2026-11-23": (
+        "Watch out for the tempting 'Greek Alphabet Letters' decoy trap: "
+        "ETA, IOTA, LAMBDA, and NU immediately tempt an obvious Greek letters grouping! "
+        "However, each tile belongs to a completely different tier: "
+        "ETA is Info on a Navigation App (Green), IOTA is Tiny Amount (Yellow), "
+        "NU is Metal Subgenres (Blue / Nu-metal), and LAMBDA is Starting with Baby Animals (Purple / Lamb). "
+        "Do not burn a guess grouping Greek letters together!"
+    ),
+    "1259": (
+        "Watch out for the tempting 'Scout Law & Virtues' trap: "
+        "GIRL SCOUT, COURTESY, and HELPFULNESS immediately tempt a Scout Law / civic virtues theme! "
+        "However, GIRL SCOUT actually belongs to Kinds of Cookies (Yellow), while COURTESY and HELPFULNESS "
+        "are Things Rated in a Customer Survey (Green). "
+        "Also beware of false dessert ingredient overlaps with BUTTER, SUGAR, and FOOL!"
+    ),
+    "1371": (
+        "Watch out for the tempting 'Scout Law & Virtues' trap: "
+        "GIRL SCOUT, COURTESY, and HELPFULNESS immediately tempt a Scout Law / civic virtues theme! "
+        "However, GIRL SCOUT actually belongs to Kinds of Cookies (Yellow), while COURTESY and HELPFULNESS "
+        "are Things Rated in a Customer Survey (Green). "
+        "Also beware of false dessert ingredient overlaps with BUTTER, SUGAR, and FOOL!"
+    ),
+    "2026-11-21": (
+        "Watch out for the tempting 'Scout Law & Virtues' trap: "
+        "GIRL SCOUT, COURTESY, and HELPFULNESS immediately tempt a Scout Law / civic virtues theme! "
+        "However, GIRL SCOUT actually belongs to Kinds of Cookies (Yellow), while COURTESY and HELPFULNESS "
+        "are Things Rated in a Customer Survey (Green). "
+        "Also beware of false dessert ingredient overlaps with BUTTER, SUGAR, and FOOL!"
+    ),
+    "1258": (
+        "Watch out for the tempting 4-tier 'Beauty and the Beast / Fairy Tale' trap: "
+        "BEAST, CANDELABRA, CLOCK, and TEACUP immediately tempt a Disney fairy tale character grouping! "
+        "However, each tile belongs to a completely different tier: "
+        "BEAST is Person Who Excels at Something (Yellow), CLOCK is Notice (Green), "
+        "TEACUP is Descriptors for Small Animals (Blue), and CANDELABRA ends in Lingerie (Purple). "
+        "Also beware of false dog-breed and miniature decoys crossing multiple categories!"
+    ),
+    "1364": (
+        "Watch out for the tempting 4-tier 'Beauty and the Beast / Fairy Tale' trap: "
+        "BEAST, CANDELABRA, CLOCK, and TEACUP immediately tempt a Disney fairy tale character grouping! "
+        "However, each tile belongs to a completely different tier: "
+        "BEAST is Person Who Excels at Something (Yellow), CLOCK is Notice (Green), "
+        "TEACUP is Descriptors for Small Animals (Blue), and CANDELABRA ends in Lingerie (Purple). "
+        "Also beware of false dog-breed and miniature decoys crossing multiple categories!"
+    ),
+    "2026-11-20": (
+        "Watch out for the tempting 4-tier 'Beauty and the Beast / Fairy Tale' trap: "
+        "BEAST, CANDELABRA, CLOCK, and TEACUP immediately tempt a Disney fairy tale character grouping! "
+        "However, each tile belongs to a completely different tier: "
+        "BEAST is Person Who Excels at Something (Yellow), CLOCK is Notice (Green), "
+        "TEACUP is Descriptors for Small Animals (Blue), and CANDELABRA ends in Lingerie (Purple). "
+        "Also beware of false dog-breed and miniature decoys crossing multiple categories!"
+    ),
+    "1257": (
+        "Watch out for the tempting 5-word 'Subterranean Excavation / Passages' trap: "
+        "UNDERGROUND, TUNNEL, BURROW, BORE, and DIG tempt an immediate subterranean cluster! "
+        "However, only four are verbs meaning to make a hole (Yellow: BORE, BURROW, DIG, TUNNEL). "
+        "UNDERGROUND actually belongs to Purple for a clever letter-symmetry rule (starts and ends with 'UND'). "
+        "Also beware of false drink-suffix decoys: EINSTEIN (stein), HOTSHOT (shot), and UNDERGROUND (round)!"
+    ),
+    "1373": (
+        "Watch out for the tempting 5-word 'Subterranean Excavation / Passages' trap: "
+        "UNDERGROUND, TUNNEL, BURROW, BORE, and DIG tempt an immediate subterranean cluster! "
+        "However, only four are verbs meaning to make a hole (Yellow: BORE, BURROW, DIG, TUNNEL). "
+        "UNDERGROUND actually belongs to Purple for a clever letter-symmetry rule (starts and ends with 'UND'). "
+        "Also beware of false drink-suffix decoys: EINSTEIN (stein), HOTSHOT (shot), and UNDERGROUND (round)!"
+    ),
+    "2026-11-19": (
+        "Watch out for the tempting 5-word 'Subterranean Excavation / Passages' trap: "
+        "UNDERGROUND, TUNNEL, BURROW, BORE, and DIG tempt an immediate subterranean cluster! "
+        "However, only four are verbs meaning to make a hole (Yellow: BORE, BURROW, DIG, TUNNEL). "
+        "UNDERGROUND actually belongs to Purple for a clever letter-symmetry rule (starts and ends with 'UND'). "
+        "Also beware of false drink-suffix decoys: EINSTEIN (stein), HOTSHOT (shot), and UNDERGROUND (round)!"
+    ),
+    "1256": (
+        "Watch out for the seductive 4-tier 'Mustard Varieties' rainbow trap: "
+        "DIJON, HONEY, FRENCH, and YELLOW immediately tempt an everyday condiment selection! "
+        "However, each belongs to a completely different category: "
+        "YELLOW is Descriptors for a Lemon (Yellow), HONEY is Things Bees Produce (Green), "
+        "DIJON is Cities in France (Blue), and FRENCH precedes Fry (Purple). "
+        "Do not burn a guess grouping types of mustard together."
+    ),
+    "1375": (
+        "Watch out for the seductive 4-tier 'Mustard Varieties' rainbow trap: "
+        "DIJON, HONEY, FRENCH, and YELLOW immediately tempt an everyday condiment selection! "
+        "However, each belongs to a completely different category: "
+        "YELLOW is Descriptors for a Lemon (Yellow), HONEY is Things Bees Produce (Green), "
+        "DIJON is Cities in France (Blue), and FRENCH precedes Fry (Purple). "
+        "Do not burn a guess grouping types of mustard together."
+    ),
+    "2026-11-18": (
+        "Watch out for the seductive 4-tier 'Mustard Varieties' rainbow trap: "
+        "DIJON, HONEY, FRENCH, and YELLOW immediately tempt an everyday condiment selection! "
+        "However, each belongs to a completely different category: "
+        "YELLOW is Descriptors for a Lemon (Yellow), HONEY is Things Bees Produce (Green), "
+        "DIJON is Cities in France (Blue), and FRENCH precedes Fry (Purple). "
+        "Do not burn a guess grouping types of mustard together."
+    ),
+    "1255": (
+        "Watch out for the seductive 4-tier 'Beatles Songs' rainbow trap: "
+        "COME TOGETHER, BLACKBIRD, HELP, and PENNY LANE immediately tempt an iconic music playlist! "
+        "However, each belongs to a completely different category: "
+        "COME TOGETHER is Convene (Yellow), BLACKBIRD is Sixpence (Green), "
+        "HELP is Films with exclamation marks (Blue), and PENNY LANE ends in a bowling term (Purple). "
+        "Do not burn a guess grouping Beatles songs together."
+    ),
+    "1362": (
+        "Watch out for the seductive 4-tier 'Beatles Songs' rainbow trap: "
+        "COME TOGETHER, BLACKBIRD, HELP, and PENNY LANE immediately tempt an iconic music playlist! "
+        "However, each belongs to a completely different category: "
+        "COME TOGETHER is Convene (Yellow), BLACKBIRD is Sixpence (Green), "
+        "HELP is Films with exclamation marks (Blue), and PENNY LANE ends in a bowling term (Purple). "
+        "Do not burn a guess grouping Beatles songs together."
+    ),
+    "2026-11-17": (
+        "Watch out for the seductive 4-tier 'Beatles Songs' rainbow trap: "
+        "COME TOGETHER, BLACKBIRD, HELP, and PENNY LANE immediately tempt an iconic music playlist! "
+        "However, each belongs to a completely different category: "
+        "COME TOGETHER is Convene (Yellow), BLACKBIRD is Sixpence (Green), "
+        "HELP is Films with exclamation marks (Blue), and PENNY LANE ends in a bowling term (Purple). "
+        "Do not burn a guess grouping Beatles songs together."
+    ),
+    "1254": (
+        "Watch out for the tempting 'Food & Grocery' decoy trap: "
+        "CHICKEN, SAUSAGE, ONION, and MELON immediately suggest a culinary grocery list. "
+        "However, each belongs to a different season: SAUSAGE follows Summer, CHICKEN and ONION follow Spring, "
+        "and MELON follows Winter. Do not burn a guess grouping foods together."
+    ),
+    "1363": (
+        "Watch out for the tempting 'Food & Grocery' decoy trap: "
+        "CHICKEN, SAUSAGE, ONION, and MELON immediately suggest a culinary grocery list. "
+        "However, each belongs to a different season: SAUSAGE follows Summer, CHICKEN and ONION follow Spring, "
+        "and MELON follows Winter. Do not burn a guess grouping foods together."
+    ),
+    "2026-11-16": (
+        "Watch out for the tempting 'Food & Grocery' decoy trap: "
+        "CHICKEN, SAUSAGE, ONION, and MELON immediately suggest a culinary grocery list. "
+        "However, each belongs to a different season: SAUSAGE follows Summer, CHICKEN and ONION follow Spring, "
+        "and MELON follows Winter. Do not burn a guess grouping foods together."
+    ),
     "1350": (
         "Watch out for cardinal directions: NORTH and SOUTH appear alongside EASTER, "
         "creating an alluring compass direction trap (North, South, East). "
@@ -119,6 +404,276 @@ KNOWN_TRAPS = {
 }
 
 CURATED_HINTS = {
+    "1269": {
+        0: "Everyday screens and computing devices plugged in around a household.",
+        1: "Thin circular objects—large and tiny—that each have an opening right through the center.",
+        2: "Read each tile's individual letters out loud one by one to hear a familiar English word.",
+        3: "Short words and clipped syllables that precede 'TOWN' in famous U.S. city and district nicknames.",
+    },
+    "1393": {
+        0: "Everyday screens and computing devices plugged in around a household.",
+        1: "Thin circular objects—large and tiny—that each have an opening right through the center.",
+        2: "Read each tile's individual letters out loud one by one to hear a familiar English word.",
+        3: "Short words and clipped syllables that precede 'TOWN' in famous U.S. city and district nicknames.",
+    },
+    "2026-12-01": {
+        0: "Everyday screens and computing devices plugged in around a household.",
+        1: "Thin circular objects—large and tiny—that each have an opening right through the center.",
+        2: "Read each tile's individual letters out loud one by one to hear a familiar English word.",
+        3: "Short words and clipped syllables that precede 'TOWN' in famous U.S. city and district nicknames.",
+    },
+    "1268": {
+        0: "Commercial action verbs meaning to offer merchandise or clear inventory for sale.",
+        1: "Familiar named sections folded inside a major metropolitan daily newspaper.",
+        2: "Fictional heroes, outlaws, and nocturnal critters famous for a dark band across their eyes.",
+        3: "Fill-in-the-blank words that all precede a four-letter verb meaning to plunge headfirst.",
+    },
+    "1381": {
+        0: "Commercial action verbs meaning to offer merchandise or clear inventory for sale.",
+        1: "Familiar named sections folded inside a major metropolitan daily newspaper.",
+        2: "Fictional heroes, outlaws, and nocturnal critters famous for a dark band across their eyes.",
+        3: "Fill-in-the-blank words that all precede a four-letter verb meaning to plunge headfirst.",
+    },
+    "2026-11-30": {
+        0: "Commercial action verbs meaning to offer merchandise or clear inventory for sale.",
+        1: "Familiar named sections folded inside a major metropolitan daily newspaper.",
+        2: "Fictional heroes, outlaws, and nocturnal critters famous for a dark band across their eyes.",
+        3: "Fill-in-the-blank words that all precede a four-letter verb meaning to plunge headfirst.",
+    },
+    "1267": {
+        0: "Equipment-free calisthenics and floor-workout moves powered strictly by your own body.",
+        1: "Old coins and paltry sums used in expressions meaning a tiny, negligible amount.",
+        2: "Famous last names shared by four beloved prime-time animated TV households.",
+        3: "Hidden suffix wordplay: the final 4 to 7 letters of each word spell a synonym for 'the central takeaway.'",
+    },
+    "1380": {
+        0: "Equipment-free calisthenics and floor-workout moves powered strictly by your own body.",
+        1: "Old coins and paltry sums used in expressions meaning a tiny, negligible amount.",
+        2: "Famous last names shared by four beloved prime-time animated TV households.",
+        3: "Hidden suffix wordplay: the final 4 to 7 letters of each word spell a synonym for 'the central takeaway.'",
+    },
+    "2026-11-29": {
+        0: "Equipment-free calisthenics and floor-workout moves powered strictly by your own body.",
+        1: "Old coins and paltry sums used in expressions meaning a tiny, negligible amount.",
+        2: "Famous last names shared by four beloved prime-time animated TV households.",
+        3: "Hidden suffix wordplay: the final 4 to 7 letters of each word spell a synonym for 'the central takeaway.'",
+    },
+    "1266": {
+        0: "Polite, family-friendly minced oaths exclaimed when something minor goes wrong.",
+        1: "Words denoting the outer perimeter, margin, or boundary line of an object or area.",
+        2: "Classic retro icons that spin side-by-side on the reels of a casino machine.",
+        3: "Fill-in-the-blank compounds that all follow a four-letter word meaning spirit or deep feeling.",
+    },
+    "1379": {
+        0: "Polite, family-friendly minced oaths exclaimed when something minor goes wrong.",
+        1: "Words denoting the outer perimeter, margin, or boundary line of an object or area.",
+        2: "Classic retro icons that spin side-by-side on the reels of a casino machine.",
+        3: "Fill-in-the-blank compounds that all follow a four-letter word meaning spirit or deep feeling.",
+    },
+    "2026-11-28": {
+        0: "Polite, family-friendly minced oaths exclaimed when something minor goes wrong.",
+        1: "Words denoting the outer perimeter, margin, or boundary line of an object or area.",
+        2: "Classic retro icons that spin side-by-side on the reels of a casino machine.",
+        3: "Fill-in-the-blank compounds that all follow a four-letter word meaning spirit or deep feeling.",
+    },
+    "1265": {
+        0: "Gentle verbs meaning to barely make contact or glide softly across a surface.",
+        1: "Specific biological terms for adult female members of various animal species.",
+        2: "Hidden suffix wordplay: inspect the final 3 to 4 letters of each word for parts of your foot.",
+        3: "A meta Connections theme: people, idioms, and traditions famously linked to the color purple.",
+    },
+    "1383": {
+        0: "Gentle verbs meaning to barely make contact or glide softly across a surface.",
+        1: "Specific biological terms for adult female members of various animal species.",
+        2: "Hidden suffix wordplay: inspect the final 3 to 4 letters of each word for parts of your foot.",
+        3: "A meta Connections theme: people, idioms, and traditions famously linked to the color purple.",
+    },
+    "2026-11-27": {
+        0: "Gentle verbs meaning to barely make contact or glide softly across a surface.",
+        1: "Specific biological terms for adult female members of various animal species.",
+        2: "Hidden suffix wordplay: inspect the final 3 to 4 letters of each word for parts of your foot.",
+        3: "A meta Connections theme: people, idioms, and traditions famously linked to the color purple.",
+    },
+    "1264": {
+        0: "Soft, rosy, and vibrant hues spanning the pink color spectrum.",
+        1: "Automobile styles, roof designs, drivetrains, and transmission types.",
+        2: "Signature favorite beverages, snacks, and hobbies of Springfield's most famous cartoon dad.",
+        3: "Four celebratory, edible, romantic, and acrobatic things that all share the verb 'pop.'",
+    },
+    "1382": {
+        0: "Soft, rosy, and vibrant hues spanning the pink color spectrum.",
+        1: "Automobile styles, roof designs, drivetrains, and transmission types.",
+        2: "Signature favorite beverages, snacks, and hobbies of Springfield's most famous cartoon dad.",
+        3: "Four celebratory, edible, romantic, and acrobatic things that all share the verb 'pop.'",
+    },
+    "2026-11-26": {
+        0: "Soft, rosy, and vibrant hues spanning the pink color spectrum.",
+        1: "Automobile styles, roof designs, drivetrains, and transmission types.",
+        2: "Signature favorite beverages, snacks, and hobbies of Springfield's most famous cartoon dad.",
+        3: "Four celebratory, edible, romantic, and acrobatic things that all share the verb 'pop.'",
+    },
+    "1263": {
+        0: "Structural lanes, dividers, and paved strips that make up a multi-lane interstate highway.",
+        1: "Everyday objects, geometric curves, and ramps that all form a distinctive rounded 'U' shape.",
+        2: "Key product specs, measurements, and construction terms printed on a floor rug tag.",
+        3: "Clever letter-drop wordplay: add a single consonant to the front of each word to reveal a famous dog breed.",
+    },
+    "1372": {
+        0: "Structural lanes, dividers, and paved strips that make up a multi-lane interstate highway.",
+        1: "Everyday objects, geometric curves, and ramps that all form a distinctive rounded 'U' shape.",
+        2: "Key product specs, measurements, and construction terms printed on a floor rug tag.",
+        3: "Clever letter-drop wordplay: add a single consonant to the front of each word to reveal a famous dog breed.",
+    },
+    "2026-11-25": {
+        0: "Structural lanes, dividers, and paved strips that make up a multi-lane interstate highway.",
+        1: "Everyday objects, geometric curves, and ramps that all form a distinctive rounded 'U' shape.",
+        2: "Key product specs, measurements, and construction terms printed on a floor rug tag.",
+        3: "Clever letter-drop wordplay: add a single consonant to the front of each word to reveal a famous dog breed.",
+    },
+    "1262": {
+        0: "Colloquial verbs describing steep, sudden downward spirals in value, performance, or popularity.",
+        1: "Everyday objects and apparatuses defined by their distinctive concertina-style pleated folds.",
+        2: "Physical objects, musical brass, and presentation decks that all prominently incorporate a 'slide.'",
+        3: "Vastly different entities across biology, commerce, hardware, and geography that famously form chains.",
+    },
+    "1374": {
+        0: "Colloquial verbs describing steep, sudden downward spirals in value, performance, or popularity.",
+        1: "Everyday objects and apparatuses defined by their distinctive concertina-style pleated folds.",
+        2: "Physical objects, musical brass, and presentation decks that all prominently incorporate a 'slide.'",
+        3: "Vastly different entities across biology, commerce, hardware, and geography that famously form chains.",
+    },
+    "2026-11-24": {
+        0: "Colloquial verbs describing steep, sudden downward spirals in value, performance, or popularity.",
+        1: "Everyday objects and apparatuses defined by their distinctive concertina-style pleated folds.",
+        2: "Physical objects, musical brass, and presentation decks that all prominently incorporate a 'slide.'",
+        3: "Vastly different entities across biology, commerce, hardware, and geography that famously form chains.",
+    },
+    "1261": {
+        0: "Four words describing a microscopic particle, crumb, or minute quantity.",
+        1: "Real-time trip metrics, arrival projections, and data indicators seen on navigation screens.",
+        2: "Loud, aggressive heavy rock styles and extreme guitar-driven music subgenres.",
+        3: "Clever wordplay: the first three to four letters of each word spell out the name of a baby animal.",
+    },
+    "1376": {
+        0: "Four words describing a microscopic particle, crumb, or minute quantity.",
+        1: "Real-time trip metrics, arrival projections, and data indicators seen on navigation screens.",
+        2: "Loud, aggressive heavy rock styles and extreme guitar-driven music subgenres.",
+        3: "Clever wordplay: the first three to four letters of each word spell out the name of a baby animal.",
+    },
+    "2026-11-23": {
+        0: "Four words describing a microscopic particle, crumb, or minute quantity.",
+        1: "Real-time trip metrics, arrival projections, and data indicators seen on navigation screens.",
+        2: "Loud, aggressive heavy rock styles and extreme guitar-driven music subgenres.",
+        3: "Clever wordplay: the first three to four letters of each word spell out the name of a baby animal.",
+    },
+    "1259": {
+        0: "Four sweet baked treats, pantry staples, and beloved confections often paired with milk or tea.",
+        1: "Metrics, interpersonal qualities, and service dimensions evaluated on customer feedback surveys.",
+        2: "Mystical archetypes and symbolic cards drawn from the Major Arcana of a divination tarot deck.",
+        3: "Idiomatic wordplay: words that each naturally follow the phrase 'HOLD YOUR ___' to express restraint.",
+    },
+    "1371": {
+        0: "Four sweet baked treats, pantry staples, and beloved confections often paired with milk or tea.",
+        1: "Metrics, interpersonal qualities, and service dimensions evaluated on customer feedback surveys.",
+        2: "Mystical archetypes and symbolic cards drawn from the Major Arcana of a divination tarot deck.",
+        3: "Idiomatic wordplay: words that each naturally follow the phrase 'HOLD YOUR ___' to express restraint.",
+    },
+    "2026-11-21": {
+        0: "Four sweet baked treats, pantry staples, and beloved confections often paired with milk or tea.",
+        1: "Metrics, interpersonal qualities, and service dimensions evaluated on customer feedback surveys.",
+        2: "Mystical archetypes and symbolic cards drawn from the Major Arcana of a divination tarot deck.",
+        3: "Idiomatic wordplay: words that each naturally follow the phrase 'HOLD YOUR ___' to express restraint.",
+    },
+    "1258": {
+        0: "Slang terms and informal descriptors for a person who possesses extraordinary skill or dominance at something.",
+        1: "Active verbs meaning to observe, perceive, or detect something with your senses.",
+        2: "Diminutive adjectives used to describe exceptionally small animal breeds or miniature varieties.",
+        3: "Hidden wordplay: words whose final syllables spell out types of intimate women's underwear (Lingerie).",
+    },
+    "1364": {
+        0: "Slang terms and informal descriptors for a person who possesses extraordinary skill or dominance at something.",
+        1: "Active verbs meaning to observe, perceive, or detect something with your senses.",
+        2: "Diminutive adjectives used to describe exceptionally small animal breeds or miniature varieties.",
+        3: "Hidden wordplay: words whose final syllables spell out types of intimate women's underwear (Lingerie).",
+    },
+    "2026-11-20": {
+        0: "Slang terms and informal descriptors for a person who possesses extraordinary skill or dominance at something.",
+        1: "Active verbs meaning to observe, perceive, or detect something with your senses.",
+        2: "Diminutive adjectives used to describe exceptionally small animal breeds or miniature varieties.",
+        3: "Hidden wordplay: words whose final syllables spell out types of intimate women's underwear (Lingerie).",
+    },
+    "1257": {
+        0: "Look for four action verbs that describe excavating or creating a hollow passage into the earth.",
+        1: "Think about biological substances, fluids, or protective tissues derived directly from living trees.",
+        2: "Identify four physical hardware parts, connectors, or controls found on everyday electrical household appliances.",
+        3: "Examine the spelling of each word carefully; each one starts and ends with the exact same three letters.",
+    },
+    "1373": {
+        0: "Look for four action verbs that describe excavating or creating a hollow passage into the earth.",
+        1: "Think about biological substances, fluids, or protective tissues derived directly from living trees.",
+        2: "Identify four physical hardware parts, connectors, or controls found on everyday electrical household appliances.",
+        3: "Examine the spelling of each word carefully; each one starts and ends with the exact same three letters.",
+    },
+    "2026-11-19": {
+        0: "Look for four action verbs that describe excavating or creating a hollow passage into the earth.",
+        1: "Think about biological substances, fluids, or protective tissues derived directly from living trees.",
+        2: "Identify four physical hardware parts, connectors, or controls found on everyday electrical household appliances.",
+        3: "Examine the spelling of each word carefully; each one starts and ends with the exact same three letters.",
+    },
+    "1256": {
+        0: "Physical, sensory, and geometric characteristics of a tart citrus fruit (particularly a lemon).",
+        1: "Substances, structures, and audible sounds produced by winged pollinating insects.",
+        2: "Prominent cities, municipalities, and cultural centers located across the country of France.",
+        3: "Lateral wordplay: All four words immediately precede 'FRY' to form common food terms, idioms, or linguistic registers (___ FRY).",
+    },
+    "1375": {
+        0: "Physical, sensory, and geometric characteristics of a tart citrus fruit (particularly a lemon).",
+        1: "Substances, structures, and audible sounds produced by winged pollinating insects.",
+        2: "Prominent cities, municipalities, and cultural centers located across the country of France.",
+        3: "Lateral wordplay: All four words immediately precede 'FRY' to form common food terms, idioms, or linguistic registers (___ FRY).",
+    },
+    "2026-11-18": {
+        0: "Physical, sensory, and geometric characteristics of a tart citrus fruit (particularly a lemon).",
+        1: "Substances, structures, and audible sounds produced by winged pollinating insects.",
+        2: "Prominent cities, municipalities, and cultural centers located across the country of France.",
+        3: "Lateral wordplay: All four words immediately precede 'FRY' to form common food terms, idioms, or linguistic registers (___ FRY).",
+    },
+    "1255": {
+        0: "To meet up, assemble, or congregate as a collective group.",
+        1: "Elements, characters, and ingredients found in an ancient 18th-century English nursery rhyme.",
+        2: "Famous comedy, disaster, and horror movie titles that each conclude with an emphatic exclamation mark (!).",
+        3: "Lateral wordplay: Compound words, phrases, and geographical locations that all end with standard ten-pin bowling terms.",
+    },
+    "1362": {
+        0: "To meet up, assemble, or congregate as a collective group.",
+        1: "Elements, characters, and ingredients found in an ancient 18th-century English nursery rhyme.",
+        2: "Famous comedy, disaster, and horror movie titles that each conclude with an emphatic exclamation mark (!).",
+        3: "Lateral wordplay: Compound words, phrases, and geographical locations that all end with standard ten-pin bowling terms.",
+    },
+    "2026-11-17": {
+        0: "To meet up, assemble, or congregate as a collective group.",
+        1: "Elements, characters, and ingredients found in an ancient 18th-century English nursery rhyme.",
+        2: "Famous comedy, disaster, and horror movie titles that each conclude with an emphatic exclamation mark (!).",
+        3: "Lateral wordplay: Compound words, phrases, and geographical locations that all end with standard ten-pin bowling terms.",
+    },
+    "1254": {
+        0: "Think of classic activities, foods, or sessions that take place during the warmest season of the year (Summer ___).",
+        1: "Things associated with renewal, fresh growth, and early-year household rituals (Spring ___).",
+        2: "Cold-weather gear, magical landscapes, or hearty produce suited for the chilliest season (Winter ___).",
+        3: "Lateral wordplay: All four words follow the colorful autumn season (Fall ___).",
+    },
+    "1363": {
+        0: "Think of classic activities, foods, or sessions that take place during the warmest season of the year (Summer ___).",
+        1: "Things associated with renewal, fresh growth, and early-year household rituals (Spring ___).",
+        2: "Cold-weather gear, magical landscapes, or hearty produce suited for the chilliest season (Winter ___).",
+        3: "Lateral wordplay: All four words follow the colorful autumn season (Fall ___).",
+    },
+    "2026-11-16": {
+        0: "Think of classic activities, foods, or sessions that take place during the warmest season of the year (Summer ___).",
+        1: "Things associated with renewal, fresh growth, and early-year household rituals (Spring ___).",
+        2: "Cold-weather gear, magical landscapes, or hearty produce suited for the chilliest season (Winter ___).",
+        3: "Lateral wordplay: All four words follow the colorful autumn season (Fall ___).",
+    },
     "1250": {
         0: "Old-fashioned, colorful exclamations expressing shock, astonishment, or surprise.",
         1: "The first word of each pair is a direct synonym for fluctuation, alteration, or change.",
@@ -247,14 +802,12 @@ def generate_nudge_comment(puzzle_path: str = "daily_puzzle.json") -> str:
     )
 
     comment = (
-        f"**Progressive Nudges & Clues for Today ({puzzle_date}) — No Direct Spoilers:**\n\n"
-        f"* 🟨 **TIER 1 • EASIEST (Direct Synonyms):** >!{hints[0].strip()}!<\n"
-        f"* 🟩 **TIER 2 • MODERATE (Contextual Link):** >!{hints[1].strip()}!<\n"
-        f"* 🟦 **TIER 3 • CHALLENGING (Trivia & Patterns):** >!{hints[2].strip()}!<\n"
-        f"* 🟪 **TIER 4 • TRICKIEST (Lateral Wordplay):** >!{hints[3].strip()}!<\n"
-        f"* ⚠️ **Red Herring Alert:** >!{trap_text.strip()}!<\n\n"
-        f"---\n"
-        f"{ATTRIBUTION_DISCLOSURE}"
+        f"**Progressive Nudges & Clues for Today ({puzzle_date}) - No Direct Spoilers:**\n\n"
+        f"* **Yellow (Tier 1 - Easiest):** >!{hints[0].strip()}!<\n"
+        f"* **Green (Tier 2 - Moderate):** >!{hints[1].strip()}!<\n"
+        f"* **Blue (Tier 3 - Challenging):** >!{hints[2].strip()}!<\n"
+        f"* **Purple (Tier 4 - Trickiest):** >!{hints[3].strip()}!<\n"
+        f"* **Red Herring Alert:** >!{trap_text.strip()}!<"
     )
 
     output_path = Path("today_reddit_comment.txt")

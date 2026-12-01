@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 
 BANNER_PAGES = [
-    Path("public/index.html"),
+    Path("public/scratchboard.html"),
     Path("public/strategy.html"),
     Path("public/faq.html"),
     Path("public/nyt-connections-guide.html"),
@@ -42,6 +42,681 @@ BANNER_PAGES = [
 
 # Known curated puzzle metadata for verified breakdowns
 CURATED_PUZZLE_METADATA: Dict[str, Dict[str, str]] = {
+    "2026-12-01": {
+        "trap_name": 'deceptive "HOME MEDIA & INITIALISMS" decoy trap',
+        "purple_title": 'WORDS BEFORE "TOWN" IN U.S. GEOGRAPHIC NICKNAMES',
+        "decoy_subtitle": 'the interlocking <strong>"HOME MEDIA &amp; LETTER-SOUND"</strong> decoy trap',
+        "red_herring_advisory": (
+            "Eleven two- and three-letter abbreviations crowd today's grid! First, <em>CD</em> and <em>LP</em> tempt a living-room media group alongside "
+            "<em>TV</em> and <em>DVR</em>—and <em>CD</em> even sounds like 'seedy' beside <em>NME, NV, QT, and XL</em>! Meanwhile, <em>NV, MO, and CHI</em> "
+            "tease U.S. postal/city codes and <em>SEQUIN + TINSEL</em> sparkle like holiday trim. In reality, <em>CD</em> and <em>LP</em> join <em>SEQUIN</em> and <em>WASHER</em> "
+            "as Round Flat Things with a Hole in the Middle (Green), leaving <em>DVR, PC, TABLET, and TV</em> for Home Electronics (Yellow) and freeing <em>CHI, MO, and TINSEL</em> for Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four prefixes that precede 'TOWN' in classic American geographic nicknames: "
+            "<em>BEANTOWN</em> (Boston), <em>CHI-TOWN</em> (Chicago), <em>MOTOWN</em> (Detroit), and <em>TINSELTOWN</em> (Hollywood)."
+        ),
+    },
+    "1269": {
+        "trap_name": 'deceptive "HOME MEDIA & INITIALISMS" decoy trap',
+        "purple_title": 'WORDS BEFORE "TOWN" IN U.S. GEOGRAPHIC NICKNAMES',
+        "decoy_subtitle": 'the interlocking <strong>"HOME MEDIA &amp; LETTER-SOUND"</strong> decoy trap',
+        "red_herring_advisory": (
+            "Eleven two- and three-letter abbreviations crowd today's grid! First, <em>CD</em> and <em>LP</em> tempt a living-room media group alongside "
+            "<em>TV</em> and <em>DVR</em>—and <em>CD</em> even sounds like 'seedy' beside <em>NME, NV, QT, and XL</em>! Meanwhile, <em>NV, MO, and CHI</em> "
+            "tease U.S. postal/city codes and <em>SEQUIN + TINSEL</em> sparkle like holiday trim. In reality, <em>CD</em> and <em>LP</em> join <em>SEQUIN</em> and <em>WASHER</em> "
+            "as Round Flat Things with a Hole in the Middle (Green), leaving <em>DVR, PC, TABLET, and TV</em> for Home Electronics (Yellow) and freeing <em>CHI, MO, and TINSEL</em> for Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four prefixes that precede 'TOWN' in classic American geographic nicknames: "
+            "<em>BEANTOWN</em> (Boston), <em>CHI-TOWN</em> (Chicago), <em>MOTOWN</em> (Detroit), and <em>TINSELTOWN</em> (Hollywood)."
+        ),
+    },
+    "2026-11-30": {
+        "trap_name": 'deceptive "BIRDS & TRASH PANDA" decoy trap',
+        "purple_title": "___ DIVE",
+        "decoy_subtitle": 'the tempting <strong>"BIRDS &amp; BACKYARD WILDLIFE"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>SWAN, HAWK, ROBIN, and RACCOON</em> sit across the top two rows to bait an immediate birds and woodland wildlife guess, "
+            "while <em>RACCOON + DUMPSTER</em> tease a 'trash panda' link! In reality, every single bird belongs to a different tier: "
+            "<em>HAWK</em> means Sell (Yellow), <em>ROBIN</em> wears a domino mask in They Have Eye Masks (Blue) alongside <em>RACCOON</em>, "
+            "and <em>SWAN</em> joins <em>DUMPSTER</em> in ___ Dive (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four words that precede 'DIVE' to form familiar compounds and actions: "
+            "<em>DUMPSTER DIVE</em>, <em>SCUBA DIVE</em>, <em>STAGE DIVE</em>, and <em>SWAN DIVE</em>."
+        ),
+    },
+    "1268": {
+        "trap_name": 'deceptive "BIRDS & TRASH PANDA" decoy trap',
+        "purple_title": "___ DIVE",
+        "decoy_subtitle": 'the tempting <strong>"BIRDS &amp; BACKYARD WILDLIFE"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>SWAN, HAWK, ROBIN, and RACCOON</em> sit across the top two rows to bait an immediate birds and woodland wildlife guess, "
+            "while <em>RACCOON + DUMPSTER</em> tease a 'trash panda' link! In reality, every single bird belongs to a different tier: "
+            "<em>HAWK</em> means Sell (Yellow), <em>ROBIN</em> wears a domino mask in They Have Eye Masks (Blue) alongside <em>RACCOON</em>, "
+            "and <em>SWAN</em> joins <em>DUMPSTER</em> in ___ Dive (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four words that precede 'DIVE' to form familiar compounds and actions: "
+            "<em>DUMPSTER DIVE</em>, <em>SCUBA DIVE</em>, <em>STAGE DIVE</em>, and <em>SWAN DIVE</em>."
+        ),
+    },
+    "2026-11-29": {
+        "trap_name": 'deceptive "MYTHICAL BEASTS & HIKING" decoy trap',
+        "purple_title": "ENDING IN WORDS FOR THE MAIN IDEA",
+        "decoy_subtitle": 'the tempting <strong>"MYTHICAL BEASTS &amp; ANIMALS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "Right across the top row, <em>MANTICORE, GRIFFIN, and ZOOLOGIST</em> (plus <em>BEAR CRAWL</em>) scream mythical creatures and wildlife, "
+            "while <em>HILL and MOUNTAIN CLIMBER</em> bait an elevation overlap and <em>BURPEE + BELCHER</em> tease a burp gag! "
+            "Instead, <em>GRIFFIN, HILL, and BELCHER</em> are Cartoon Family Surnames (Blue), "
+            "<em>BEAR CRAWL, BURPEE, and MOUNTAIN CLIMBER</em> are Bodyweight Exercises (Yellow), and both <em>MANTICORE</em> and <em>ZOOLOGIST</em> belong in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category hides four synonyms for 'the main idea' across the closing letters of otherwise unrelated words: "
+            "<em>DEMEANING</em> (ends in 'meaning'), <em>DISAPPOINT</em> (ends in 'point'), "
+            "<em>MANTICORE</em> (ends in 'core'), and <em>ZOOLOGIST</em> (ends in 'gist')."
+        ),
+    },
+    "1267": {
+        "trap_name": 'deceptive "MYTHICAL BEASTS & HIKING" decoy trap',
+        "purple_title": "ENDING IN WORDS FOR THE MAIN IDEA",
+        "decoy_subtitle": 'the tempting <strong>"MYTHICAL BEASTS &amp; ANIMALS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "Right across the top row, <em>MANTICORE, GRIFFIN, and ZOOLOGIST</em> (plus <em>BEAR CRAWL</em>) scream mythical creatures and wildlife, "
+            "while <em>HILL and MOUNTAIN CLIMBER</em> bait an elevation overlap and <em>BURPEE + BELCHER</em> tease a burp gag! "
+            "Instead, <em>GRIFFIN, HILL, and BELCHER</em> are Cartoon Family Surnames (Blue), "
+            "<em>BEAR CRAWL, BURPEE, and MOUNTAIN CLIMBER</em> are Bodyweight Exercises (Yellow), and both <em>MANTICORE</em> and <em>ZOOLOGIST</em> belong in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category hides four synonyms for 'the main idea' across the closing letters of otherwise unrelated words: "
+            "<em>DEMEANING</em> (ends in 'meaning'), <em>DISAPPOINT</em> (ends in 'point'), "
+            "<em>MANTICORE</em> (ends in 'core'), and <em>ZOOLOGIST</em> (ends in 'gist')."
+        ),
+    },
+    "2026-11-28": {
+        "trap_name": 'double "SUNDAE & SEWING" decoy trap',
+        "purple_title": "SOUL ___",
+        "decoy_subtitle": 'the double <strong>"ICE CREAM SUNDAE &amp; SEWING"</strong> decoy trap',
+        "red_herring_advisory": (
+            "Today sets a wicked double 4-word trap! First, <em>FUDGE, CHERRY, NUTS, and BAR</em> scream ice cream sundae toppings—"
+            "yet <em>FUDGE and NUTS</em> are Mild Oaths (Yellow) while <em>CHERRY and BAR</em> are Slot Machine Symbols (Blue). "
+            "Second, <em>HEM, DARN, SKIRT, and PATCH</em> look like an airtight sewing group—yet <em>DARN</em> is Yellow, "
+            "<em>HEM and SKIRT</em> mean Edge (Green), and <em>PATCH</em> belongs in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four words that follow 'SOUL' to form iconic cultural compounds and idioms: "
+            "<em>SOUL FOOD</em>, <em>SOUL MATE</em>, <em>SOUL MUSIC</em>, and <em>SOUL PATCH</em> (the jazz-era tuft of hair beneath the lower lip)."
+        ),
+    },
+    "1266": {
+        "trap_name": 'double "SUNDAE & SEWING" decoy trap',
+        "purple_title": "SOUL ___",
+        "decoy_subtitle": 'the double <strong>"ICE CREAM SUNDAE &amp; SEWING"</strong> decoy trap',
+        "red_herring_advisory": (
+            "Today sets a wicked double 4-word trap! First, <em>FUDGE, CHERRY, NUTS, and BAR</em> scream ice cream sundae toppings—"
+            "yet <em>FUDGE and NUTS</em> are Mild Oaths (Yellow) while <em>CHERRY and BAR</em> are Slot Machine Symbols (Blue). "
+            "Second, <em>HEM, DARN, SKIRT, and PATCH</em> look like an airtight sewing group—yet <em>DARN</em> is Yellow, "
+            "<em>HEM and SKIRT</em> mean Edge (Green), and <em>PATCH</em> belongs in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four words that follow 'SOUL' to form iconic cultural compounds and idioms: "
+            "<em>SOUL FOOD</em>, <em>SOUL MATE</em>, <em>SOUL MUSIC</em>, and <em>SOUL PATCH</em> (the jazz-era tuft of hair beneath the lower lip)."
+        ),
+    },
+    "2026-11-27": {
+        "trap_name": 'deceptive "ROYALTY & HOLIDAY" decoy trap',
+        "purple_title": "ASSOCIATED WITH THE COLOR PURPLE",
+        "decoy_subtitle": 'the tempting <strong>"ROYALTY &amp; RULERS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>QUEEN, PRINCE, MONARCH, and ROYALTY</em> sit clustered on the board to bait an instant royal titles guess, "
+            "while <em>MISTLETOE, KISS, and VIXEN</em> tempt a holiday theme! In reality, <em>QUEEN</em> belongs to Female Animals (Green — female cat / bee), "
+            "<em>MONARCH</em> belongs to Ending in Parts of the Foot (Blue — ends in 'arch'), and only <em>PRINCE and ROYALTY</em> "
+            "belong to Associated with the Color Purple (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "Today delivers a double treat: Blue hides parts of the foot at the end of <em>CAMISOLE</em> (sole), <em>MISTLETOE</em> (toe), "
+            "<em>MONARCH</em> (arch), and <em>PINWHEEL</em> (heel), while Purple goes full meta around the color purple itself: "
+            "<em>ALICE WALKER</em> (The Color Purple), <em>FLOWERY LANGUAGE</em> ('purple prose'), <em>PRINCE</em> (Purple Rain), and <em>ROYALTY</em> (royal/Tyrian purple)."
+        ),
+    },
+    "1265": {
+        "trap_name": 'deceptive "ROYALTY & HOLIDAY" decoy trap',
+        "purple_title": "ASSOCIATED WITH THE COLOR PURPLE",
+        "decoy_subtitle": 'the tempting <strong>"ROYALTY &amp; RULERS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>QUEEN, PRINCE, MONARCH, and ROYALTY</em> sit clustered on the board to bait an instant royal titles guess, "
+            "while <em>MISTLETOE, KISS, and VIXEN</em> tempt a holiday theme! In reality, <em>QUEEN</em> belongs to Female Animals (Green — female cat / bee), "
+            "<em>MONARCH</em> belongs to Ending in Parts of the Foot (Blue — ends in 'arch'), and only <em>PRINCE and ROYALTY</em> "
+            "belong to Associated with the Color Purple (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "Today delivers a double treat: Blue hides parts of the foot at the end of <em>CAMISOLE</em> (sole), <em>MISTLETOE</em> (toe), "
+            "<em>MONARCH</em> (arch), and <em>PINWHEEL</em> (heel), while Purple goes full meta around the color purple itself: "
+            "<em>ALICE WALKER</em> (The Color Purple), <em>FLOWERY LANGUAGE</em> ('purple prose'), <em>PRINCE</em> (Purple Rain), and <em>ROYALTY</em> (royal/Tyrian purple)."
+        ),
+    },
+    "2026-11-26": {
+        "trap_name": 'deceptive "POP & CAR STUNTS" decoy trap',
+        "purple_title": "THINGS THAT ARE POPPED",
+        "decoy_subtitle": 'the tempting <strong>"BUBBLEGUM &amp; CAR STUNTS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>BUBBLEGUM</em> is a classic 5th-word red herring for <em>Things That Are Popped</em> (Purple), "
+            "while <em>WHEELIE and DONUTS</em> tempt a vehicle stunts category alongside <em>CONVERTIBLE</em> and <em>MANUAL</em>, "
+            "and <em>BLUSH + COMPACT</em> bait a cosmetics trap! In reality, <em>BUBBLEGUM and BLUSH</em> are Shades of Pink (Yellow), "
+            "<em>COMPACT</em> is a Kind of Car (Green), <em>DONUTS</em> belongs to Things Homer Simpson Likes (Blue), "
+            "and <em>WHEELIE</em> completes Things That Are Popped (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four completely unrelated idioms and actions that all take the verb 'pop': "
+            "<em>BOTTLE OF CHAMPAGNE</em> (pop a bottle), <em>POPCORN</em> (pop popcorn), "
+            "<em>THE QUESTION</em> (pop the question), and <em>WHEELIE</em> (pop a wheelie)."
+        ),
+    },
+    "1264": {
+        "trap_name": 'deceptive "POP & CAR STUNTS" decoy trap',
+        "purple_title": "THINGS THAT ARE POPPED",
+        "decoy_subtitle": 'the tempting <strong>"BUBBLEGUM &amp; CAR STUNTS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>BUBBLEGUM</em> is a classic 5th-word red herring for <em>Things That Are Popped</em> (Purple), "
+            "while <em>WHEELIE and DONUTS</em> tempt a vehicle stunts category alongside <em>CONVERTIBLE</em> and <em>MANUAL</em>, "
+            "and <em>BLUSH + COMPACT</em> bait a cosmetics trap! In reality, <em>BUBBLEGUM and BLUSH</em> are Shades of Pink (Yellow), "
+            "<em>COMPACT</em> is a Kind of Car (Green), <em>DONUTS</em> belongs to Things Homer Simpson Likes (Blue), "
+            "and <em>WHEELIE</em> completes Things That Are Popped (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four completely unrelated idioms and actions that all take the verb 'pop': "
+            "<em>BOTTLE OF CHAMPAGNE</em> (pop a bottle), <em>POPCORN</em> (pop popcorn), "
+            "<em>THE QUESTION</em> (pop the question), and <em>WHEELIE</em> (pop a wheelie)."
+        ),
+    },
+    "2026-11-25": {
+        "trap_name": 'deceptive "SKATEBOARDING & MATH" decoy trap',
+        "purple_title": "DOGS BREEDS MINUS FIRST LETTER",
+        "decoy_subtitle": 'the tempting <strong>"SKATEPARK &amp; GEOMETRY"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>HALF-PIPE, RAMP, and OLLIE</em> immediately bait solvers into hunting for a fourth skateboarding term, "
+            "while <em>MEDIAN, PARABOLA, and DIMENSIONS</em> tempt a math and geometry grouping! "
+            "However, <em>HALF-PIPE</em> and <em>PARABOLA</em> belong to U-Shaped Things (Green), "
+            "<em>RAMP</em> and <em>MEDIAN</em> are Parts of a Freeway (Yellow), <em>DIMENSIONS</em> is a Rug Specification (Blue), "
+            "and <em>OLLIE</em> is actually a truncated dog breed (c-OLLIE) in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category takes four iconic dog breeds and lops off their very first letter: "
+            "<em>EAGLE</em> (Beagle minus B), <em>OBERMAN</em> (Doberman minus D), "
+            "<em>OLLIE</em> (Collie minus C), and <em>OODLE</em> (Poodle minus P)."
+        ),
+    },
+    "1263": {
+        "trap_name": 'deceptive "SKATEBOARDING & MATH" decoy trap',
+        "purple_title": "DOGS BREEDS MINUS FIRST LETTER",
+        "decoy_subtitle": 'the tempting <strong>"SKATEPARK &amp; GEOMETRY"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>HALF-PIPE, RAMP, and OLLIE</em> immediately bait solvers into hunting for a fourth skateboarding term, "
+            "while <em>MEDIAN, PARABOLA, and DIMENSIONS</em> tempt a math and geometry grouping! "
+            "However, <em>HALF-PIPE</em> and <em>PARABOLA</em> belong to U-Shaped Things (Green), "
+            "<em>RAMP</em> and <em>MEDIAN</em> are Parts of a Freeway (Yellow), <em>DIMENSIONS</em> is a Rug Specification (Blue), "
+            "and <em>OLLIE</em> is actually a truncated dog breed (c-OLLIE) in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category takes four iconic dog breeds and lops off their very first letter: "
+            "<em>EAGLE</em> (Beagle minus B), <em>OBERMAN</em> (Doberman minus D), "
+            "<em>OLLIE</em> (Collie minus C), and <em>OODLE</em> (Poodle minus P)."
+        ),
+    },
+    "2026-11-24": {
+        "trap_name": 'deceptive "EXPANDING AIR & INSTRUMENTS" decoy trap',
+        "purple_title": "THINGS THAT FORM CHAINS",
+        "decoy_subtitle": 'the tempting <strong>"EXPANDING AIR & INSTRUMENTS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>ACCORDION, FIREPLACE BELLOWS, PAPER FAN, and TROMBONE</em> tempt an intuitive musical instrument and expandable air pump grouping! "
+            "However, <em>TROMBONE</em> belongs to Things with Slides (Blue), while <em>ACCORDION, FIREPLACE BELLOWS, and PAPER FAN</em> "
+            "belong to Things with Pleated Folds (Green) alongside <em>CUPCAKE LINER</em>. Grouping instruments together burns an instant guess!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four wildly distinct entities across biology, commerce, hardware, and geography that are each famously defined by forming chains: "
+            "<em>AMINO ACID</em> (amino acid / polypeptide chain), <em>BIG BOX STORE</em> (retail chain store), "
+            "<em>LINK</em> (chain link), and <em>MOUNTAIN</em> (mountain chain / range)."
+        ),
+    },
+    "1262": {
+        "trap_name": 'deceptive "EXPANDING AIR & INSTRUMENTS" decoy trap',
+        "purple_title": "THINGS THAT FORM CHAINS",
+        "decoy_subtitle": 'the tempting <strong>"EXPANDING AIR & INSTRUMENTS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>ACCORDION, FIREPLACE BELLOWS, PAPER FAN, and TROMBONE</em> tempt an intuitive musical instrument and expandable air pump grouping! "
+            "However, <em>TROMBONE</em> belongs to Things with Slides (Blue), while <em>ACCORDION, FIREPLACE BELLOWS, and PAPER FAN</em> "
+            "belong to Things with Pleated Folds (Green) alongside <em>CUPCAKE LINER</em>. Grouping instruments together burns an instant guess!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four wildly distinct entities across biology, commerce, hardware, and geography that are each famously defined by forming chains: "
+            "<em>AMINO ACID</em> (amino acid / polypeptide chain), <em>BIG BOX STORE</em> (retail chain store), "
+            "<em>LINK</em> (chain link), and <em>MOUNTAIN</em> (mountain chain / range)."
+        ),
+    },
+    "2026-11-23": {
+        "trap_name": 'deceptive "GREEK LETTERS" decoy trap',
+        "purple_title": "STARTING WITH BABY ANIMALS",
+        "decoy_subtitle": 'the tempting <strong>"GREEK ALPHABET LETTERS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>ETA, IOTA, LAMBDA, and NU</em> form an irresistible decoy trap of four Greek alphabet letters! "
+            "However, <em>ETA</em> belongs to Navigation App Info (Green), <em>IOTA</em> belongs to Tiny Amount (Yellow), "
+            "<em>NU</em> belongs to Metal Subgenres (Blue / Nu-metal), and only <em>LAMBDA</em> belongs to "
+            "Starting with Baby Animals (Purple / Lamb). Grouping them together burns an instant guess!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category conceals young, juvenile animal names hidden across the first 3 to 4 letters of each word: "
+            "<em>CHICKPEA</em> (starts with 'Chick'), <em>CUBISM</em> (starts with 'Cub'), "
+            "<em>LAMBDA</em> (starts with 'Lamb'), and <em>PUPIL</em> (starts with 'Pup')."
+        ),
+    },
+    "1261": {
+        "trap_name": 'deceptive "GREEK LETTERS" decoy trap',
+        "purple_title": "STARTING WITH BABY ANIMALS",
+        "decoy_subtitle": 'the tempting <strong>"GREEK ALPHABET LETTERS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>ETA, IOTA, LAMBDA, and NU</em> form an irresistible decoy trap of four Greek alphabet letters! "
+            "However, <em>ETA</em> belongs to Navigation App Info (Green), <em>IOTA</em> belongs to Tiny Amount (Yellow), "
+            "<em>NU</em> belongs to Metal Subgenres (Blue / Nu-metal), and only <em>LAMBDA</em> belongs to "
+            "Starting with Baby Animals (Purple / Lamb). Grouping them together burns an instant guess!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category conceals young, juvenile animal names hidden across the first 3 to 4 letters of each word: "
+            "<em>CHICKPEA</em> (starts with 'Chick'), <em>CUBISM</em> (starts with 'Cub'), "
+            "<em>LAMBDA</em> (starts with 'Lamb'), and <em>PUPIL</em> (starts with 'Pup')."
+        ),
+    },
+    "2026-11-22": {
+        "trap_name": 'sneaky "ALPHABET HOMOPHONES" decoy trap',
+        "purple_title": "HOMOPHONES OF PRONOUNS",
+        "decoy_subtitle": 'the tempting <strong>"ALPHABET LETTER HOMOPHONES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>EYE, WHY, TEA, GEE, SEA, and EWE</em> immediately tempt an alphabet letter homophone grouping (I, Y, T, G, C, U)! "
+            "However, <em>TEA</em> belongs to Bubble ___ (Blue), <em>SEA</em> belongs to Multitude (Yellow), "
+            "<em>GEE</em> and <em>WHY</em> belong to Interjections (Green), and only <em>EYE</em> and <em>EWE</em> "
+            "pair with <em>HEE</em> and <em>WEE</em> as Pronoun Homophones (Purple). "
+            "Also beware of liquid and water overlaps with <em>SEA, BATH, TEA, and WELL</em>!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that sound identical out loud to English personal pronouns: "
+            "<em>EWE</em> (sounds like 'you'), <em>EYE</em> (sounds like 'I'), "
+            "<em>HEE</em> (sounds like 'he'), and <em>WEE</em> (sounds like 'we')."
+        ),
+    },
+    "1260": {
+        "trap_name": 'sneaky "ALPHABET HOMOPHONES" decoy trap',
+        "purple_title": "HOMOPHONES OF PRONOUNS",
+        "decoy_subtitle": 'the tempting <strong>"ALPHABET LETTER HOMOPHONES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>EYE, WHY, TEA, GEE, SEA, and EWE</em> immediately tempt an alphabet letter homophone grouping (I, Y, T, G, C, U)! "
+            "However, <em>TEA</em> belongs to Bubble ___ (Blue), <em>SEA</em> belongs to Multitude (Yellow), "
+            "<em>GEE</em> and <em>WHY</em> belong to Interjections (Green), and only <em>EYE</em> and <em>EWE</em> "
+            "pair with <em>HEE</em> and <em>WEE</em> as Pronoun Homophones (Purple). "
+            "Also beware of liquid and water overlaps with <em>SEA, BATH, TEA, and WELL</em>!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that sound identical out loud to English personal pronouns: "
+            "<em>EWE</em> (sounds like 'you'), <em>EYE</em> (sounds like 'I'), "
+            "<em>HEE</em> (sounds like 'he'), and <em>WEE</em> (sounds like 'we')."
+        ),
+    },
+    "1370": {
+        "trap_name": 'sneaky "ALPHABET HOMOPHONES" decoy trap',
+        "purple_title": "HOMOPHONES OF PRONOUNS",
+        "decoy_subtitle": 'the tempting <strong>"ALPHABET LETTER HOMOPHONES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>EYE, WHY, TEA, GEE, SEA, and EWE</em> immediately tempt an alphabet letter homophone grouping (I, Y, T, G, C, U)! "
+            "However, <em>TEA</em> belongs to Bubble ___ (Blue), <em>SEA</em> belongs to Multitude (Yellow), "
+            "<em>GEE</em> and <em>WHY</em> belong to Interjections (Green), and only <em>EYE</em> and <em>EWE</em> "
+            "pair with <em>HEE</em> and <em>WEE</em> as Pronoun Homophones (Purple). "
+            "Also beware of liquid and water overlaps with <em>SEA, BATH, TEA, and WELL</em>!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that sound identical out loud to English personal pronouns: "
+            "<em>EWE</em> (sounds like 'you'), <em>EYE</em> (sounds like 'I'), "
+            "<em>HEE</em> (sounds like 'he'), and <em>WEE</em> (sounds like 'we')."
+        ),
+    },
+    "2026-11-21": {
+        "trap_name": 'sneaky "SCOUT VIRTUES" decoy trap',
+        "purple_title": "HOLD YOUR ___",
+        "decoy_subtitle": 'the tempting <strong>"SCOUT LAW & VIRTUES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>GIRL SCOUT, COURTESY, and HELPFULNESS</em> immediately tempt an everyday Scout Law or civic virtues theme! "
+            "However, <em>GIRL SCOUT</em> belongs to Kinds of Cookies (Yellow), while <em>COURTESY</em> and <em>HELPFULNESS</em> "
+            "belong to Things Rated in a Customer Survey (Green). "
+            "Also beware of false dessert ingredient overlaps with <em>BUTTER, SUGAR, and FOOL</em>!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that naturally follow the common verbal idiom 'HOLD YOUR': "
+            "<em>HOLD YOUR BREATH</em>, <em>HOLD YOUR HORSES</em>, <em>HOLD YOUR OWN</em>, and <em>HOLD YOUR TONGUE</em>."
+        ),
+    },
+    "1259": {
+        "trap_name": 'sneaky "SCOUT VIRTUES" decoy trap',
+        "purple_title": "HOLD YOUR ___",
+        "decoy_subtitle": 'the tempting <strong>"SCOUT LAW & VIRTUES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>GIRL SCOUT, COURTESY, and HELPFULNESS</em> immediately tempt an everyday Scout Law or civic virtues theme! "
+            "However, <em>GIRL SCOUT</em> belongs to Kinds of Cookies (Yellow), while <em>COURTESY</em> and <em>HELPFULNESS</em> "
+            "belong to Things Rated in a Customer Survey (Green). "
+            "Also beware of false dessert ingredient overlaps with <em>BUTTER, SUGAR, and FOOL</em>!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that naturally follow the common verbal idiom 'HOLD YOUR': "
+            "<em>HOLD YOUR BREATH</em>, <em>HOLD YOUR HORSES</em>, <em>HOLD YOUR OWN</em>, and <em>HOLD YOUR TONGUE</em>."
+        ),
+    },
+    "1371": {
+        "trap_name": 'sneaky "SCOUT VIRTUES" decoy trap',
+        "purple_title": "HOLD YOUR ___",
+        "decoy_subtitle": 'the tempting <strong>"SCOUT LAW & VIRTUES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>GIRL SCOUT, COURTESY, and HELPFULNESS</em> immediately tempt an everyday Scout Law or civic virtues theme! "
+            "However, <em>GIRL SCOUT</em> belongs to Kinds of Cookies (Yellow), while <em>COURTESY</em> and <em>HELPFULNESS</em> "
+            "belong to Things Rated in a Customer Survey (Green). "
+            "Also beware of false dessert ingredient overlaps with <em>BUTTER, SUGAR, and FOOL</em>!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that naturally follow the common verbal idiom 'HOLD YOUR': "
+            "<em>HOLD YOUR BREATH</em>, <em>HOLD YOUR HORSES</em>, <em>HOLD YOUR OWN</em>, and <em>HOLD YOUR TONGUE</em>."
+        ),
+    },
+    "2026-11-20": {
+        "trap_name": '4-tier "BEAUTY & THE BEAST" decoy trap',
+        "purple_title": "ENDING IN LINGERIE",
+        "decoy_subtitle": 'the tempting 4-tier <strong>"BEAUTY AND THE BEAST"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>BEAST, CANDELABRA, CLOCK, and TEACUP</em> immediately tempt a Disney fairy tale character grouping! "
+            "However, each tile belongs to a completely different tier: "
+            "<em>BEAST</em> is a Person Who Excels at Something (Yellow), "
+            "<em>CLOCK</em> is Notice (Green), "
+            "<em>TEACUP</em> is Descriptors for Small Animals (Blue), "
+            "and <em>CANDELABRA</em> ends in Lingerie (Purple). "
+            "Also beware of false miniature and toy dog-breed overlaps across categories!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that end with items of women's undergarments or lingerie: "
+            "<em>CANDELABRA</em> (ends in 'bra'), <em>COWSLIP</em> (ends in 'slip'), "
+            "<em>DIPHTHONG</em> (ends in 'thong'), and <em>STUTTGARTER</em> (ends in 'garter')."
+        ),
+    },
+    "1258": {
+        "trap_name": '4-tier "BEAUTY & THE BEAST" decoy trap',
+        "purple_title": "ENDING IN LINGERIE",
+        "decoy_subtitle": 'the tempting 4-tier <strong>"BEAUTY AND THE BEAST"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>BEAST, CANDELABRA, CLOCK, and TEACUP</em> immediately tempt a Disney fairy tale character grouping! "
+            "However, each tile belongs to a completely different tier: "
+            "<em>BEAST</em> is a Person Who Excels at Something (Yellow), "
+            "<em>CLOCK</em> is Notice (Green), "
+            "<em>TEACUP</em> is Descriptors for Small Animals (Blue), "
+            "and <em>CANDELABRA</em> ends in Lingerie (Purple). "
+            "Also beware of false miniature and toy dog-breed overlaps across categories!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that end with items of women's undergarments or lingerie: "
+            "<em>CANDELABRA</em> (ends in 'bra'), <em>COWSLIP</em> (ends in 'slip'), "
+            "<em>DIPHTHONG</em> (ends in 'thong'), and <em>STUTTGARTER</em> (ends in 'garter')."
+        ),
+    },
+    "1364": {
+        "trap_name": '4-tier "BEAUTY & THE BEAST" decoy trap',
+        "purple_title": "ENDING IN LINGERIE",
+        "decoy_subtitle": 'the tempting 4-tier <strong>"BEAUTY AND THE BEAST"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>BEAST, CANDELABRA, CLOCK, and TEACUP</em> immediately tempt a Disney fairy tale character grouping! "
+            "However, each tile belongs to a completely different tier: "
+            "<em>BEAST</em> is a Person Who Excels at Something (Yellow), "
+            "<em>CLOCK</em> is Notice (Green), "
+            "<em>TEACUP</em> is Descriptors for Small Animals (Blue), "
+            "and <em>CANDELABRA</em> ends in Lingerie (Purple). "
+            "Also beware of false miniature and toy dog-breed overlaps across categories!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that end with items of women's undergarments or lingerie: "
+            "<em>CANDELABRA</em> (ends in 'bra'), <em>COWSLIP</em> (ends in 'slip'), "
+            "<em>DIPHTHONG</em> (ends in 'thong'), and <em>STUTTGARTER</em> (ends in 'garter')."
+        ),
+    },
+    "2026-11-19": {
+        "trap_name": '5-word "SUBTERRANEAN PASSAGES" decoy trap',
+        "purple_title": "START AND END WITH THE SAME THREE LETTERS",
+        "decoy_subtitle": 'the tempting 5-word <strong>"SUBTERRANEAN EXCAVATION"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>UNDERGROUND, TUNNEL, BURROW, BORE, and DIG</em> tempt an immediate subterranean cluster! "
+            "However, only four are verbs meaning to make a hole in the ground (Yellow: <em>BORE, BURROW, DIG, TUNNEL</em>). "
+            "<em>UNDERGROUND</em> actually belongs to Purple for a clever letter-symmetry rule (starts and ends with 'UND'). "
+            "Also beware of false drink-suffix decoys: <em>EINSTEIN</em> (stein), <em>HOTSHOT</em> (shot), and <em>UNDERGROUND</em> (round)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that start and end with the exact same three letters: "
+            "<em>EINSTEIN</em> (EIN...EIN), <em>GALANGAL</em> (GAL...GAL), <em>HOTSHOT</em> (HOT...HOT), and <em>UNDERGROUND</em> (UND...UND)."
+        ),
+    },
+    "1257": {
+        "trap_name": '5-word "SUBTERRANEAN PASSAGES" decoy trap',
+        "purple_title": "START AND END WITH THE SAME THREE LETTERS",
+        "decoy_subtitle": 'the tempting 5-word <strong>"SUBTERRANEAN EXCAVATION"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>UNDERGROUND, TUNNEL, BURROW, BORE, and DIG</em> tempt an immediate subterranean cluster! "
+            "However, only four are verbs meaning to make a hole in the ground (Yellow: <em>BORE, BURROW, DIG, TUNNEL</em>). "
+            "<em>UNDERGROUND</em> actually belongs to Purple for a clever letter-symmetry rule (starts and ends with 'UND'). "
+            "Also beware of false drink-suffix decoys: <em>EINSTEIN</em> (stein), <em>HOTSHOT</em> (shot), and <em>UNDERGROUND</em> (round)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that start and end with the exact same three letters: "
+            "<em>EINSTEIN</em> (EIN...EIN), <em>GALANGAL</em> (GAL...GAL), <em>HOTSHOT</em> (HOT...HOT), and <em>UNDERGROUND</em> (UND...UND)."
+        ),
+    },
+    "1373": {
+        "trap_name": '5-word "SUBTERRANEAN PASSAGES" decoy trap',
+        "purple_title": "START AND END WITH THE SAME THREE LETTERS",
+        "decoy_subtitle": 'the tempting 5-word <strong>"SUBTERRANEAN EXCAVATION"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>UNDERGROUND, TUNNEL, BURROW, BORE, and DIG</em> tempt an immediate subterranean cluster! "
+            "However, only four are verbs meaning to make a hole in the ground (Yellow: <em>BORE, BURROW, DIG, TUNNEL</em>). "
+            "<em>UNDERGROUND</em> actually belongs to Purple for a clever letter-symmetry rule (starts and ends with 'UND'). "
+            "Also beware of false drink-suffix decoys: <em>EINSTEIN</em> (stein), <em>HOTSHOT</em> (shot), and <em>UNDERGROUND</em> (round)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that start and end with the exact same three letters: "
+            "<em>EINSTEIN</em> (EIN...EIN), <em>GALANGAL</em> (GAL...GAL), <em>HOTSHOT</em> (HOT...HOT), and <em>UNDERGROUND</em> (UND...UND)."
+        ),
+    },
+    "2026-11-18": {
+        "trap_name": '4-tier "MUSTARD VARIETIES" decoy trap',
+        "purple_title": "___ FRY",
+        "decoy_subtitle": 'the seductive 4-tier <strong>"MUSTARD VARIETIES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>DIJON, HONEY, FRENCH, and YELLOW</em> tempt an immediate condiment selection! "
+            "However, every single one belongs to a completely different color tier: "
+            "<em>YELLOW</em> is a Lemon descriptor (Yellow), "
+            "<em>HONEY</em> is produced by bees (Green), "
+            "<em>DIJON</em> is a City in France (Blue), "
+            "and <em>FRENCH</em> precedes Fry (Purple). "
+            "Do not burn a guess grouping mustard varieties together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words and phrases that precede 'FRY': "
+            "<em>DEEP</em> (deep fry), <em>FRENCH</em> (French fry), <em>SMALL</em> (small fry), and <em>VOCAL</em> (vocal fry)."
+        ),
+    },
+    "1256": {
+        "trap_name": '4-tier "MUSTARD VARIETIES" decoy trap',
+        "purple_title": "___ FRY",
+        "decoy_subtitle": 'the seductive 4-tier <strong>"MUSTARD VARIETIES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>DIJON, HONEY, FRENCH, and YELLOW</em> tempt an immediate condiment selection! "
+            "However, every single one belongs to a completely different color tier: "
+            "<em>YELLOW</em> is a Lemon descriptor (Yellow), "
+            "<em>HONEY</em> is produced by bees (Green), "
+            "<em>DIJON</em> is a City in France (Blue), "
+            "and <em>FRENCH</em> precedes Fry (Purple). "
+            "Do not burn a guess grouping mustard varieties together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words and phrases that precede 'FRY': "
+            "<em>DEEP</em> (deep fry), <em>FRENCH</em> (French fry), <em>SMALL</em> (small fry), and <em>VOCAL</em> (vocal fry)."
+        ),
+    },
+    "1375": {
+        "trap_name": '4-tier "MUSTARD VARIETIES" decoy trap',
+        "purple_title": "___ FRY",
+        "decoy_subtitle": 'the seductive 4-tier <strong>"MUSTARD VARIETIES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>DIJON, HONEY, FRENCH, and YELLOW</em> tempt an immediate condiment selection! "
+            "However, every single one belongs to a completely different color tier: "
+            "<em>YELLOW</em> is a Lemon descriptor (Yellow), "
+            "<em>HONEY</em> is produced by bees (Green), "
+            "<em>DIJON</em> is a City in France (Blue), "
+            "and <em>FRENCH</em> precedes Fry (Purple). "
+            "Do not burn a guess grouping mustard varieties together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words and phrases that precede 'FRY': "
+            "<em>DEEP</em> (deep fry), <em>FRENCH</em> (French fry), <em>SMALL</em> (small fry), and <em>VOCAL</em> (vocal fry)."
+        ),
+    },
+    "2026-11-17": {
+        "trap_name": '4-tier "BEATLES SONGS" decoy trap',
+        "purple_title": "ENDING IN BOWLING TERMS",
+        "decoy_subtitle": 'the seductive 4-tier <strong>"BEATLES SONGS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>COME TOGETHER, BLACKBIRD, HELP, and PENNY LANE</em> tempt an immediate iconic Beatles playlist! "
+            "However, every single one belongs to a completely different color tier: "
+            "<em>COME TOGETHER</em> means Convene (Yellow), "
+            "<em>BLACKBIRD</em> is in the nursery rhyme Sixpence (Green), "
+            "<em>HELP</em> is a Film with an exclamation mark (Blue), "
+            "and <em>PENNY LANE</em> ends in a bowling term (Purple). "
+            "Do not burn a guess grouping Beatles songs together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words and phrases that end in ten-pin bowling terms: "
+            "<em>KINGPIN</em> (pin), <em>MASKED BALL</em> (ball), <em>PENNY LANE</em> (lane), and <em>VALLEY</em> (alley)."
+        ),
+    },
+    "1255": {
+        "trap_name": '4-tier "BEATLES SONGS" decoy trap',
+        "purple_title": "ENDING IN BOWLING TERMS",
+        "decoy_subtitle": 'the seductive 4-tier <strong>"BEATLES SONGS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>COME TOGETHER, BLACKBIRD, HELP, and PENNY LANE</em> tempt an immediate iconic Beatles playlist! "
+            "However, every single one belongs to a completely different color tier: "
+            "<em>COME TOGETHER</em> means Convene (Yellow), "
+            "<em>BLACKBIRD</em> is in the nursery rhyme Sixpence (Green), "
+            "<em>HELP</em> is a Film with an exclamation mark (Blue), "
+            "and <em>PENNY LANE</em> ends in a bowling term (Purple). "
+            "Do not burn a guess grouping Beatles songs together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words and phrases that end in ten-pin bowling terms: "
+            "<em>KINGPIN</em> (pin), <em>MASKED BALL</em> (ball), <em>PENNY LANE</em> (lane), and <em>VALLEY</em> (alley)."
+        ),
+    },
+    "1362": {
+        "trap_name": '4-tier "BEATLES SONGS" decoy trap',
+        "purple_title": "ENDING IN BOWLING TERMS",
+        "decoy_subtitle": 'the seductive 4-tier <strong>"BEATLES SONGS"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>COME TOGETHER, BLACKBIRD, HELP, and PENNY LANE</em> tempt an immediate iconic Beatles playlist! "
+            "However, every single one belongs to a completely different color tier: "
+            "<em>COME TOGETHER</em> means Convene (Yellow), "
+            "<em>BLACKBIRD</em> is in the nursery rhyme Sixpence (Green), "
+            "<em>HELP</em> is a Film with an exclamation mark (Blue), "
+            "and <em>PENNY LANE</em> ends in a bowling term (Purple). "
+            "Do not burn a guess grouping Beatles songs together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words and phrases that end in ten-pin bowling terms: "
+            "<em>KINGPIN</em> (pin), <em>MASKED BALL</em> (ball), <em>PENNY LANE</em> (lane), and <em>VALLEY</em> (alley)."
+        ),
+    },
+    "2026-11-16": {
+        "trap_name": 'sneaky "FOOD & GROCERY" decoy trap',
+        "purple_title": "FALL ___",
+        "decoy_subtitle": 'the sneaky <strong>"FOOD & GROCERY"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>CHICKEN, SAUSAGE, ONION, and MELON</em> tempt an immediate cooking and grocery list grouping! "
+            "However, they cross three different seasonal categories: "
+            "<em>SAUSAGE</em> follows Summer (Yellow), "
+            "<em>CHICKEN</em> and <em>ONION</em> follow Spring (Green), "
+            "and <em>MELON</em> follows Winter (Blue). "
+            "Do not burn a guess grouping foods together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects phrases that follow 'FALL': "
+            "<em>FALL ASLEEP</em>, <em>FALL FOLIAGE</em>, <em>FALL GUY</em>, and <em>FALL IN LOVE</em>."
+        ),
+    },
+    "1254": {
+        "trap_name": 'sneaky "FOOD & GROCERY" decoy trap',
+        "purple_title": "FALL ___",
+        "decoy_subtitle": 'the sneaky <strong>"FOOD & GROCERY"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>CHICKEN, SAUSAGE, ONION, and MELON</em> tempt an immediate cooking and grocery list grouping! "
+            "However, they cross three different seasonal categories: "
+            "<em>SAUSAGE</em> follows Summer (Yellow), "
+            "<em>CHICKEN</em> and <em>ONION</em> follow Spring (Green), "
+            "and <em>MELON</em> follows Winter (Blue). "
+            "Do not burn a guess grouping foods together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects phrases that follow 'FALL': "
+            "<em>FALL ASLEEP</em>, <em>FALL FOLIAGE</em>, <em>FALL GUY</em>, and <em>FALL IN LOVE</em>."
+        ),
+    },
+    "1363": {
+        "trap_name": 'sneaky "FOOD & GROCERY" decoy trap',
+        "purple_title": "FALL ___",
+        "decoy_subtitle": 'the sneaky <strong>"FOOD & GROCERY"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>CHICKEN, SAUSAGE, ONION, and MELON</em> tempt an immediate cooking and grocery list grouping! "
+            "However, they cross three different seasonal categories: "
+            "<em>SAUSAGE</em> follows Summer (Yellow), "
+            "<em>CHICKEN</em> and <em>ONION</em> follow Spring (Green), "
+            "and <em>MELON</em> follows Winter (Blue). "
+            "Do not burn a guess grouping foods together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects phrases that follow 'FALL': "
+            "<em>FALL ASLEEP</em>, <em>FALL FOLIAGE</em>, <em>FALL GUY</em>, and <em>FALL IN LOVE</em>."
+        ),
+    },
+    "2026-11-15": {
+        "trap_name": 'sneaky "RECORDS & ARCHIVES" decoy trap',
+        "purple_title": "ENDING IN VEGETABLES IN THE ALLIUM FAMILY",
+        "decoy_subtitle": 'the sneaky <strong>"RECORDS & ARCHIVES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>ARCHIVE, RECORD, HISTORIC, and REGISTRY</em> tempt an immediate documentation / official records grouping! "
+            "However, they cross three different color tiers: "
+            "<em>RECORD</em> and <em>HISTORIC</em> are things that are Unmatched (Yellow), "
+            "<em>REGISTRY</em> is a Wedding Website section (Green), "
+            "and <em>ARCHIVE</em> ends in an allium vegetable (chive) in the Purple tier. "
+            "Do not burn a guess grouping them together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that end with vegetables in the allium family: "
+            "<em>ARCHIVE</em> (chive), <em>OCTONION</em> (onion), <em>RAPSCALLION</em> (scallion), and <em>SLEEK</em> (leek)."
+        ),
+    },
+    "1253": {
+        "trap_name": 'sneaky "RECORDS & ARCHIVES" decoy trap',
+        "purple_title": "ENDING IN VEGETABLES IN THE ALLIUM FAMILY",
+        "decoy_subtitle": 'the sneaky <strong>"RECORDS & ARCHIVES"</strong> decoy trap',
+        "red_herring_advisory": (
+            "<em>ARCHIVE, RECORD, HISTORIC, and REGISTRY</em> tempt an immediate documentation / official records grouping! "
+            "However, they cross three different color tiers: "
+            "<em>RECORD</em> and <em>HISTORIC</em> are things that are Unmatched (Yellow), "
+            "<em>REGISTRY</em> is a Wedding Website section (Green), "
+            "and <em>ARCHIVE</em> ends in an allium vegetable (chive) in the Purple tier. "
+            "Do not burn a guess grouping them together!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple group connects words that end with vegetables in the allium family: "
+            "<em>ARCHIVE</em> (chive), <em>OCTONION</em> (onion), <em>RAPSCALLION</em> (scallion), and <em>SLEEK</em> (leek)."
+        ),
+    },
     "1360": {
         "trap_name": "3-tier WATER & OCEAN decoy or BRAIN ___ compounds",
         "purple_title": "BRAIN ___",
@@ -849,53 +1524,55 @@ def sync_index_daily_words(
     else:
         print(f"    [~] [DRY-RUN] Would sync {pub_json_file.name} for {date_str}")
 
-    # 2. Update public/index.html
-    index_file = root_dir / "public" / "index.html"
-    if not index_file.exists():
-        return index_file, False
+    # 2. Update public/scratchboard.html and public/index.html
+    scratch_file = root_dir / "public" / "scratchboard.html"
+    if scratch_file.exists():
+        orig_scratch = scratch_file.read_text(encoding="utf-8")
+        updated_scratch = orig_scratch
 
-    orig_html = index_file.read_text(encoding="utf-8")
-    updated_html = orig_html
+        header_text = f"{day_name}, {formatted_date} &bull; Puzzle #{puzzle_id}"
+        updated_scratch = re.sub(
+            r'<h2 class="today-title-text" id="todayTitleText">.*?</h2>',
+            f'<h2 class="today-title-text" id="todayTitleText">{header_text}</h2>',
+            updated_scratch
+        )
 
-    # Header text
-    header_text = f"{day_name}, {formatted_date} &bull; Puzzle #{puzzle_id}"
-    updated_html = re.sub(
-        r'<h2 class="today-title-text" id="todayTitleText">.*?</h2>',
-        f'<h2 class="today-title-text" id="todayTitleText">{header_text}</h2>',
-        updated_html
-    )
+        chips_html = "\n".join(f'                    <div class="today-word-chip">{w.upper()}</div>' for w in starting_board)
+        chips_container = f'<div class="today-chips-container" id="todayChipsContainer">\n{chips_html}\n                </div>'
+        updated_scratch = re.sub(
+            r'<div class="today-chips-container" id="todayChipsContainer">.*?</div>\s*(?=\s*<!-- Deck Actions -->)',
+            chips_container + '\n',
+            updated_scratch,
+            flags=re.DOTALL
+        )
 
-    # 16 word chips
-    chips_html = "\n".join(f'                    <div class="today-word-chip">{w.upper()}</div>' for w in starting_board)
-    chips_container = f'<div class="today-chips-container" id="todayChipsContainer">\n{chips_html}\n                </div>'
-    updated_html = re.sub(
-        r'<div class="today-chips-container" id="todayChipsContainer">.*?</div>\s*(?=\s*<!-- Deck Actions -->)',
-        chips_container + '\n',
-        updated_html,
-        flags=re.DOTALL
-    )
+        js_puzzle_str = json.dumps(puzzle_data, indent=4)
+        js_replacement = f'let currentTodayPuzzle = {js_puzzle_str};'
+        updated_scratch = re.sub(
+            r'let currentTodayPuzzle\s*=\s*\{.*?\};\s*(?=\s*// Render Word Chips Dynamically)',
+            js_replacement + '\n\n        ',
+            updated_scratch,
+            flags=re.DOTALL
+        )
 
-    # Embedded currentTodayPuzzle JS
-    js_puzzle_str = json.dumps(puzzle_data, indent=4)
-    js_replacement = f'let currentTodayPuzzle = {js_puzzle_str};'
-    updated_html = re.sub(
-        r'let currentTodayPuzzle\s*=\s*\{.*?\};\s*(?=\s*// Render Word Chips Dynamically)',
-        js_replacement + '\n\n        ',
-        updated_html,
-        flags=re.DOTALL
-    )
-
-    has_changed = (updated_html != orig_html)
-    if has_changed:
-        if not dry_run:
-            index_file.write_text(updated_html, encoding="utf-8")
-            print(f"    [✓] Synced today's 16 words in {index_file.name}")
+        if updated_scratch != orig_scratch:
+            if not dry_run:
+                scratch_file.write_text(updated_scratch, encoding="utf-8")
+                print(f"    [✓] Synced today's 16 words in {scratch_file.name}")
+            else:
+                print(f"    [~] [DRY-RUN] Would update today's words in {scratch_file.name}")
         else:
-            print(f"    [~] [DRY-RUN] Would update today's words in {index_file.name}")
-    else:
-        print(f"    [-] Today's words in {index_file.name} already up-to-date")
+            print(f"    [-] Today's words in {scratch_file.name} already up-to-date")
 
-    return index_file, has_changed
+    index_file = root_dir / "public" / "index.html"
+    try:
+        from generate_new_index import generate_index_html
+        if not dry_run:
+            generate_index_html(puzzle_file=root_dir / "daily_puzzle.json", output_file=index_file)
+            print(f"    [✓] Synced {index_file.name} with today's thematic nudges and clues")
+    except Exception as e:
+        print(f"    [!] Warning: Failed to regenerate index.html ({e})")
+    return index_file, False
 
 
 def archive_previous_breakdown(root_dir: Path, current_date: str, dry_run: bool = False) -> Optional[Path]:
@@ -943,7 +1620,6 @@ def archive_previous_breakdown(root_dir: Path, current_date: str, dry_run: bool 
     standalone_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227690723872378" crossorigin="anonymous"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ERDGNDJ01Q"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -953,6 +1629,7 @@ def archive_previous_breakdown(root_dir: Path, current_date: str, dry_run: bool 
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
     <meta name="description" content="Complete puzzle hints, board walkthrough, and 16-word guide for NYT Connections ({prev_date}).">
     <link rel="canonical" href="https://connectionsassistant.com/breakdowns/{prev_date}.html">
     <title>NYT Connections Hints & Breakdown — {prev_date} | Connections Assistant</title>
@@ -1112,6 +1789,17 @@ def sync_web_pipeline(
         puzzle_data=puzzle_data,
         dry_run=dry_run,
     )
+
+    print("\n[+] Step 2e: Enforcing Phase 3 SEO & Metadata compliance...")
+    audit_script = root_dir / "audit_phase3_readiness.py"
+    if audit_script.exists():
+        audit_res = subprocess.run([sys.executable, str(audit_script)], capture_output=True, text=True)
+        if audit_res.returncode != 0:
+            print(f"[!] ERROR: Phase 3 Compliance Audit FAILED:\n{audit_res.stdout}\n{audit_res.stderr}")
+            if deploy and not dry_run:
+                raise RuntimeError("Deployment halted: Phase 3 compliance checks did not pass 100%.")
+        else:
+            print("    [✓] Phase 3 compliance checks PASSED 100% (CHK-001 through CHK-007 verified).")
 
     deploy_success = False
     if deploy:

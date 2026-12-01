@@ -1,10 +1,9 @@
 import os
 import json
+import urllib.request
 from datetime import datetime
 from typing import List
 from pydantic import BaseModel, Field
-from google import genai
-from google.genai import types
 
 # 1. Enforce Structured Output Schema (Karpathy Verifiability Rule)
 class Scene(BaseModel):
@@ -42,28 +41,49 @@ Script Rules:
 4. Call to Action (0:34-0:40): Natural push to solve or test boards at https://connectionsassistant.com/.
 """
 
-# 3. Client Initialization
-# Assumes GEMINI_API_KEY is stored in your environment or Google Cloud credentials
-client = genai.Client()
+# 3. 100% Local Ollama Client (gemma4-fast at $0 Cost)
+OLLAMA_API_URL = "http://localhost:11434/api/generate"
+OLLAMA_MODEL = "gemma4-fast"
 
 def generate_short_concept(board_words: List[str], theme_note: str = "") -> ShortScript:
-    prompt = f"""
-    Analyze these 16 words from a Connections puzzle and generate a complete YouTube Short production script:
-    Words: {', '.join(board_words)}
-    Special Focus/Theme Note: {theme_note if theme_note else "Deconstruct the trickiest purple or blue category"}
-    """
+    prompt = f"""{SYSTEM_INSTRUCTION}
+Analyze these 16 words from a Connections puzzle and generate a complete YouTube Short production script:
+Words: {', '.join(board_words)}
+Special Focus/Theme Note: {theme_note if theme_note else "Deconstruct the trickiest purple or blue category"}
 
-    response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
-            response_mime_type="application/json",
-            response_schema=ShortScript,
-            temperature=0.2
-        )
+You MUST return a valid JSON object matching this schema:
+{{
+  "video_title": "string",
+  "hook_headline": "string",
+  "target_category": "string",
+  "category_tier": "string",
+  "tier_hex_color": "string",
+  "red_herrings_identified": ["word1", "word2"],
+  "scenes": [
+    {{"timestamp": "0:00 - 0:03", "visual_action": "string", "overlay_text": "string", "voiceover": "string"}}
+  ],
+  "pinned_comment": "string",
+  "youtube_tags": ["string"]
+}}"""
+
+    req_data = json.dumps({
+        "model": OLLAMA_MODEL,
+        "prompt": prompt,
+        "format": "json",
+        "stream": False,
+        "options": {"temperature": 0.2}
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        OLLAMA_API_URL,
+        data=req_data,
+        headers={"Content-Type": "application/json"}
     )
-    return ShortScript.model_validate_json(response.text)
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        result = json.loads(resp.read().decode("utf-8"))
+        raw_json = result.get("response", "{}")
+
+    return ShortScript.model_validate_json(raw_json)
 
 # 4. Batch Processing Queue
 SAMPLE_BATCH = [
@@ -83,7 +103,7 @@ def run_batch():
     output_dir = os.path.join(os.path.dirname(__file__), "output")
     os.makedirs(output_dir, exist_ok=True)
 
-    print(f"[*] Starting batch generation for {len(SAMPLE_BATCH)} Shorts...")
+    print(f"[*] Starting batch generation for {len(SAMPLE_BATCH)} Shorts via Local Ollama (gemma4-fast)...")
 
     for item in SAMPLE_BATCH:
         print(f"\n[+] Processing: {item['id']}")

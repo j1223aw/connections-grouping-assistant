@@ -1,0 +1,70 @@
+{
+  "id": 1254,
+  "api_id": 1363,
+  "puzzle_number": 1254,
+  "date": "2026-11-16",
+  "starting_board": [
+    "IN LOVE",
+    "WONDERLAND",
+    "WATER",
+    "MELON",
+    "ONION",
+    "BLOCKBUSTER",
+    "GARDEN",
+    "FOLIAGE",
+    "SAUSAGE",
+    "GLOVES",
+    "ASLEEP",
+    "CHICKEN",
+    "CLEANING",
+    "CAMP",
+    "GUY",
+    "SCHOOL"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "SUMMER ___",
+      "words": [
+        "BLOCKBUSTER",
+        "CAMP",
+        "SAUSAGE",
+        "SCHOOL"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "SPRING ___",
+      "words": [
+        "CHICKEN",
+        "CLEANING",
+        "ONION",
+        "WATER"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "WINTER ___",
+      "words": [
+        "GARDEN",
+        "GLOVES",
+        "MELON",
+        "WONDERLAND"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "FALL ___",
+      "words": [
+        "ASLEEP",
+        "FOLIAGE",
+        "GUY",
+        "IN LOVE"
+      ]
+    }
+  ]
+}

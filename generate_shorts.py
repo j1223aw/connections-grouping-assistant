@@ -24,14 +24,12 @@ from typing import List
 import edge_tts
 from playwright.async_api import async_playwright
 
-# Optional Gemini client for dynamic scriptwriting
-try:
-    from google import genai
-    from google.genai import types
-    from pydantic import BaseModel, Field
-    HAS_GEMINI = True
-except ImportError:
-    HAS_GEMINI = False
+# 100% Local Ollama client (gemma4-fast) for zero-cost scriptwriting
+import urllib.request
+import urllib.error
+
+OLLAMA_API_URL = "http://localhost:11434/api/generate"
+OLLAMA_MODEL = "gemma4-fast"
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -44,27 +42,6 @@ TEMPLATE_PATH = ROOT_DIR / "video_pipeline" / "templates" / "board_template.html
 VOICE_NAME = "en-US-GuyNeural"
 VOICE_RATE = "+0%"
 VOICE_PITCH = "-8Hz"
-
-
-if HAS_GEMINI:
-    class ShortBlueprintSchema(BaseModel):
-        hook: str = Field(description="Max 5 words. High curiosity hook headline for header.")
-        theme: str = Field(description="Target category name being deconstructed")
-        tier_name: str = Field(description="Yellow, Green, Blue, or Purple")
-        tier_color: str = Field(description="yellow, green, blue, or purple")
-        decoy_words: List[str] = Field(description="3 to 4 words creating the overlap trap")
-        solution_words: List[str] = Field(description="Exact 4 uppercase words solving the target category as they appear on the board tiles")
-        scene1_narration: str = Field(description="Hook scene narration. Max 18 words.")
-        scene2_narration: str = Field(description="Decoy trap narration naming the tempting board tiles. Max 22 words.")
-        scene3_narration: str = Field(
-            description=(
-                "Reveal and CTA narration (max 30 words). "
-                "CRITICAL: Must state the category name and explicitly name all 4 exact uppercase board tile words. "
-                "For wordplay/compound categories, explicitly explain the wordplay linking each tile word to its compound: "
-                "e.g., 'The category is ENDS OF STORM TYPES: CANE as in hurricane, CLONE as in cyclone, EASTER as in nor'easter, and SOON as in monsoon. Test candidate boards at connectionsassistant.com' "
-                "Never substitute the tile words with the completed compounds alone."
-            )
-        )
 
 
 def ensure_directories():
@@ -88,13 +65,9 @@ def load_puzzle_data(puzzle_file: Path) -> dict:
     return data
 
 
-def generate_blueprint_gemini(puzzle_data: dict) -> dict | None:
-    """Use Gemini to dynamically generate script narration if API key is present."""
-    if not HAS_GEMINI or not os.environ.get("GEMINI_API_KEY"):
-        return None
-
+def generate_blueprint_ollama(puzzle_data: dict) -> dict | None:
+    """Use 100% local Ollama (gemma4-fast) to dynamically generate script narration at $0 cost."""
     try:
-        client = genai.Client()
         cats_json = json.dumps(puzzle_data["categories"], indent=2)
         prompt = f"""You are the master puzzle analyst for YouTube channel @ConnectionsAssistant.
 Create a high-retention 30-second vertical YouTube Short script deconstructing today's trickiest trap from this official NYT Connections puzzle:
@@ -103,37 +76,42 @@ Categories:
 
 CRITICAL RULES & STRICT BOARD TILE CONSTRAINTS:
 1. Target Category: Target the trickiest category (usually Purple Level 3 or Blue Level 2).
-2. Decoy Words: Highlight 3 to 4 uppercase words creating an overlapping trap across groups (e.g. NORTH, SOUTH, EASTER).
+2. Decoy Words: Highlight 3 to 4 uppercase words creating an overlapping trap across groups.
 3. Solution Words: The exact 4 uppercase words solving the target category as they appear on the tiles.
 4. STRICT BOARD TILE WORDING (ZERO SUBSTITUTION):
-   - When revealing words in Scene 2 and Scene 3, the script MUST use the EXACT uppercase words that appear on the NYT board tiles (e.g. "CANE", "CLONE", "EASTER", "SOON").
+   - When revealing words in Scene 2 and Scene 3, the script MUST use the EXACT uppercase words that appear on the NYT board tiles.
    - You MUST explain wordplay explicitly rather than substituting the completed compound word.
-     Exact expected format:
-     "The category is ENDS OF STORM TYPES: CANE as in hurricane, CLONE as in cyclone, EASTER as in nor'easter, and SOON as in monsoon."
-   - NEVER output "cyclone" or "hurricane" as the solution item—the items on the board are "CLONE" and "CANE".
 5. Pacing & Word Limits:
    - Scene 1 (Hook): Max 18 words. Hook opening.
    - Scene 2 (Decoy trap): Max 22 words. Point out the tempting false group using exact tile names.
-   - Scene 3 (Solution reveal + CTA): Max 30 words. Reveal category, name exact tiles explaining wordplay, and conclude with the mandatory CTA.
-6. Mandatory CTA: End Scene 3 with: "Test candidate boards at connectionsassistant.com"."""
+   - Scene 3 (Solution reveal + CTA): Max 30 words. Reveal category, name exact tiles explaining wordplay, and conclude with the mandatory CTA: "Test candidate boards at connectionsassistant.com".
 
-        resp = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=ShortBlueprintSchema,
-                temperature=0.2,
-            ),
+Respond ONLY with a JSON object containing keys:
+hook (string), theme (string), tier_name (string), tier_color (string), decoy_words (list of strings), solution_words (list of strings), scene1_narration (string), scene2_narration (string), scene3_narration (string)."""
+
+        req_data = json.dumps({
+            "model": OLLAMA_MODEL,
+            "prompt": prompt,
+            "format": "json",
+            "stream": False,
+            "options": {"temperature": 0.2}
+        }).encode("utf-8")
+
+        req = urllib.request.Request(
+            OLLAMA_API_URL,
+            data=req_data,
+            headers={"Content-Type": "application/json"}
         )
-        data = json.loads(resp.text)
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            result = json.loads(resp.read().decode("utf-8"))
+            data = json.loads(result.get("response", "{}"))
 
         # Enforce strict board tile constraint: ensure all 4 solution tiles appear in scene3_narration
         sol_words = [str(w).upper() for w in data.get("solution_words", [])]
         s3 = data.get("scene3_narration", "")
         missing_tiles = [w for w in sol_words if w not in s3.upper()]
         if missing_tiles:
-            print(f"    [!] Gemini omitted exact board tile(s) {missing_tiles} in scene3_narration. Enforcing board tile wording.")
+            print(f"    [!] Local Ollama omitted exact board tile(s) {missing_tiles} in scene3_narration. Enforcing board tile wording.")
             theme = data.get("theme", "TARGET CATEGORY")
             if puzzle_data.get("id") == 1350 or puzzle_data.get("date") == "2026-11-07":
                 data["scene3_narration"] = "The category is ENDS OF STORM TYPES: CANE as in hurricane, CLONE as in cyclone, EASTER as in nor'easter, and SOON as in monsoon. Test candidate boards at connectionsassistant.com."
@@ -150,7 +128,7 @@ CRITICAL RULES & STRICT BOARD TILE CONSTRAINTS:
 
         return data
     except Exception as e:
-        print(f"    [!] Gemini script generation bypassed ({e}); using deterministic blueprint.")
+        print(f"    [!] Local Ollama script generation bypassed ({e}); using deterministic blueprint.")
         return None
 
 
@@ -194,6 +172,60 @@ def get_deterministic_blueprint(puzzle_data: dict) -> dict:
         s1 = "Stuck on Thursday's Connections board? Before you burn guesses, watch out for this sneaky sci-fi trap."
         s2 = "Seeing Great Scott, Flux Capacitor, Doc Brown, and Marty McFly tempts an immediate Back to the Future theme!"
         s3 = "The category is STARTING WITH BEST PICTURE OSCAR WINNERS: GLADIATOR SANDALS, MARTY MCFLY, MOONLIGHT SONATA, and ROCKY ROAD. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") == 1251 or puzzle_data.get("date") == "2026-11-13":
+        decoy_words = ["SURF", "WAVES", "WATER SKIER", "BARGE"]
+        hook = "THE WATER & OCEAN TRAP!"
+        s1 = "Stuck on Friday's Connections board? Before you burn guesses, watch out for this 3-tier ocean trap."
+        s2 = "Seeing Surf and Waves right next to Water Skier and Barge tempts an immediate beach category, but they cross 3 tiers!"
+        s3 = "The Purple category is BRAIN BLANK: BRAIN FREEZE, BRAIN TEASER, BRAIN TRUST, and BRAIN WAVES. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") == 1252 or puzzle_data.get("date") == "2026-11-14":
+        decoy_words = ["BATTLE", "STRATEGO", "CHESS", "GO"]
+        hook = "THE WARFARE & COMBAT TRAP!"
+        s1 = "Stuck on Saturday's Connections board? Before you burn guesses, watch out for this tactical combat trap."
+        s2 = "Seeing Battle alongside Stratego, Chess, and Go tempts a military conflict theme, but Battle is actually clever wordplay!"
+        s3 = "The Purple category is BABY GEAR WITH FIRST LETTER CHANGED: BATTLE for rattle, MARRIAGE for carriage, MOTTLE for bottle, and TRIB for crib. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") == 1253 or puzzle_data.get("date") == "2026-11-15":
+        decoy_words = ["ARCHIVE", "RECORD", "HISTORIC", "REGISTRY"]
+        hook = "THE RECORDS & ARCHIVES TRAP!"
+        s1 = "Stuck on Sunday's Connections board? Before you burn guesses, watch out for this documentation trap."
+        s2 = "Seeing Archive and Record next to Historic and Registry tempts an obvious archives category, but they span 3 different colors!"
+        s3 = "The Purple category is ENDING IN VEGETABLES IN THE ALLIUM FAMILY: ARCHIVE ending in chive, OCTONION in onion, RAPSCALLION in scallion, and SLEEK in leek. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") in [1259, 1371] or puzzle_data.get("date") == "2026-11-21":
+        decoy_words = ["GIRL SCOUT", "COURTESY", "HELPFULNESS", "SATISFACTION"]
+        hook = "THE SCOUT VIRTUES TRAP!"
+        s1 = "Stuck on Saturday's Connections board? Before you burn guesses, watch out for this sneaky virtues trap."
+        s2 = "Girl Scout, Courtesy, and Helpfulness tempt an immediate Scout Law theme, but Girl Scout is actually a cookie!"
+        s3 = "The Purple category is HOLD YOUR BLANK: HOLD YOUR BREATH, HOLD YOUR HORSES, HOLD YOUR OWN, and HOLD YOUR TONGUE. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") in [1258, 1364] or puzzle_data.get("date") == "2026-11-20":
+        decoy_words = ["BEAST", "CANDELABRA", "CLOCK", "TEACUP"]
+        hook = "THE BEAUTY & THE BEAST TRAP!"
+        s1 = "Stuck on Friday's Connections board? Before you burn guesses, watch out for this sneaky fairy tale trap."
+        s2 = "Beast, Candelabra, Clock, and Teacup tempt an immediate Beauty and the Beast category, but each belongs to a different tier!"
+        s3 = "The Purple category is ENDING IN LINGERIE: CANDELABRA for bra, COWSLIP for slip, DIPHTHONG for thong, and STUTTGARTER for garter. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") in [1257, 1373] or puzzle_data.get("date") == "2026-11-19":
+        decoy_words = ["UNDERGROUND", "TUNNEL", "BURROW", "BORE"]
+        hook = "THE UNDERGROUND EXCAVATION TRAP!"
+        s1 = "Stuck on Thursday's Connections board? Before you burn guesses, watch out for this subterranean decoy trap."
+        s2 = "Seeing Underground alongside Tunnel, Burrow, and Bore tempts an immediate excavation category, but Underground is actually Purple!"
+        s3 = "The Purple category is START AND END WITH THE SAME THREE LETTERS: EINSTEIN with EIN, GALANGAL with GAL, HOTSHOT with HOT, and UNDERGROUND with UND. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") in [1256, 1375] or puzzle_data.get("date") == "2026-11-18":
+        decoy_words = ["DIJON", "HONEY", "FRENCH", "YELLOW"]
+        hook = "THE MUSTARD TYPES TRAP!"
+        s1 = "Stuck on Wednesday's Connections board? Before you burn guesses, watch out for this 4-tier condiment trap."
+        s2 = "Dijon, Honey, French, and Yellow tempt an immediate mustard varieties category, but each belongs to a completely different color tier!"
+        s3 = "The Purple category is BLANK FRY: DEEP fry, FRENCH fry, SMALL fry, and VOCAL fry. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") in [1255, 1362] or puzzle_data.get("date") == "2026-11-17":
+        decoy_words = ["COME TOGETHER", "BLACKBIRD", "HELP", "PENNY LANE"]
+        hook = "THE BEATLES SONGS TRAP!"
+        s1 = "Stuck on Tuesday's Connections board? Before you burn guesses, watch out for this sneaky music trap."
+        s2 = "Come Together, Blackbird, Help, and Penny Lane tempt an immediate Beatles playlist, but each belongs to a completely different tier!"
+        s3 = "The Purple category is ENDING IN BOWLING TERMS: KINGPIN, MASKED BALL, PENNY LANE, and VALLEY. Test candidate boards at connectionsassistant.com."
+    elif puzzle_data.get("id") in [1254, 1363] or puzzle_data.get("date") == "2026-11-16":
+        decoy_words = ["CHICKEN", "SAUSAGE", "ONION", "MELON"]
+        hook = "THE FOOD & GROCERY TRAP!"
+        s1 = "Stuck on Monday's Connections board? Before you burn guesses, watch out for this sneaky grocery trap."
+        s2 = "Seeing Chicken and Sausage next to Onion and Melon tempts a cooking ingredients category, but each belongs to a different season!"
+        s3 = "The Purple category is FALL BLANK: FALL ASLEEP, FALL FOLIAGE, FALL GUY, and FALL IN LOVE. Test candidate boards at connectionsassistant.com."
     else:
         # General fallback
         decoy_words = solution_words[:2]
@@ -437,7 +469,7 @@ async def generate_daily_short(puzzle_file: Path | None = None) -> Path:
     rng.shuffle(shuffled_words)
 
     print(f"\n[2/5] Formulating Shorts storyboard blueprint...")
-    blueprint = generate_blueprint_gemini(puzzle_data) or get_deterministic_blueprint(puzzle_data)
+    blueprint = generate_blueprint_ollama(puzzle_data) or get_deterministic_blueprint(puzzle_data)
     print(f"      Hook Headline:    {blueprint['hook']}")
     print(f"      Target Category:  {blueprint['theme']} ({blueprint.get('tier_name', 'Purple')})")
     print(f"      Decoy Words:      {', '.join(blueprint['decoy_words'])}")

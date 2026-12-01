@@ -50,7 +50,7 @@ async def stage_manual_renders():
         slug = re.sub(r"[^a-zA-Z0-9]+", "-", topic.lower()).strip("-")[:40]
         output_mp4 = str(STAGING_DIR / f"video_{i+1}_nyt-connections-hints-{slug}.mp4")
 
-        # 1. Structured Blueprint via Gemini 2.5 Flash
+        # 1. Structured Blueprint via Local Ollama (gemma4-fast)
         blueprint = generate_blueprint(topic)
 
         # 2. Synthesize 3-scene speech audio

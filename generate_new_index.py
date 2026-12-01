@@ -3,6 +3,87 @@ from pathlib import Path
 from datetime import datetime
 
 INDEX_HINTS = {
+    "1269": {
+        "difficulty": "3.8 / 5 (11-Initialism Overload & Gramogram Decoy)",
+        "dynamic": "Take a second look at the 6-tile media overlap (TV, DVR, PC, TABLET, CD, LP) and the sneaky 'CD = seedy' sound-alike overlap beside NME, NV, QT, and XL!",
+        "nudges": [
+            "Everyday screens and computing devices plugged in around a household.",
+            "Thin circular objects—large and tiny—that each have an opening right through the center.",
+            "Read each tile's individual letters out loud one by one to hear a familiar English word.",
+            "Short words and clipped syllables that precede 'TOWN' in famous U.S. city and district nicknames."
+        ],
+        "category_hints": {
+            "yellow": "Living-room and home-office hardware used for watching shows or browsing online.",
+            "green": "Focus on physical geometry rather than function: flat discs pierced in the middle.",
+            "blue": "Say each letter name aloud (like Q-T or X-L) until four single English words emerge.",
+            "purple": "Add 'TOWN' to the end of each tile to visit Boston, Chicago, Detroit, and Hollywood."
+        },
+        "trap": {
+            "title": "HOME MEDIA & LETTER-SOUND OVERLAPS",
+            "body": "<strong>CD and LP</strong> tempt a home-entertainment guess with <strong>TV and DVR</strong>, while reading <strong>CD</strong> aloud ('seedy') creates a fifth-tile overlap with the letter-sound group! Even better, <strong>NV, MO, and CHI</strong> tease state/city codes while <strong>SEQUIN &amp; TINSEL</strong> sparkle together. Locking <strong>CD, LP, SEQUIN, and WASHER</strong> by physical shape clears the whole board!",
+            "bullets": [
+                "<strong>DVR, PC, TABLET, TV</strong> belong to Yellow (Home Electronics).",
+                "<strong>CD, LP, SEQUIN, WASHER</strong> belong to Green (Round Flat Things with a Hole in the Middle).",
+                "<strong>NME, NV, QT, XL</strong> belong to Blue (Letters That Sound Like a Word).",
+                "<strong>BEAN, CHI, MO, TINSEL</strong> belong to Purple (Words Before 'Town' in U.S. Geographic Nicknames)."
+            ],
+            "warning": "Hold off on grouping CD or LP with TV and DVR—check physical shapes first!"
+        }
+    },
+    "1393": {
+        "difficulty": "3.8 / 5 (11-Initialism Overload & Gramogram Decoy)",
+        "dynamic": "Take a second look at the 6-tile media overlap (TV, DVR, PC, TABLET, CD, LP) and the sneaky 'CD = seedy' sound-alike overlap beside NME, NV, QT, and XL!",
+        "nudges": [
+            "Everyday screens and computing devices plugged in around a household.",
+            "Thin circular objects—large and tiny—that each have an opening right through the center.",
+            "Read each tile's individual letters out loud one by one to hear a familiar English word.",
+            "Short words and clipped syllables that precede 'TOWN' in famous U.S. city and district nicknames."
+        ],
+        "category_hints": {
+            "yellow": "Living-room and home-office hardware used for watching shows or browsing online.",
+            "green": "Focus on physical geometry rather than function: flat discs pierced in the middle.",
+            "blue": "Say each letter name aloud (like Q-T or X-L) until four single English words emerge.",
+            "purple": "Add 'TOWN' to the end of each tile to visit Boston, Chicago, Detroit, and Hollywood."
+        },
+        "trap": {
+            "title": "HOME MEDIA & LETTER-SOUND OVERLAPS",
+            "body": "<strong>CD and LP</strong> tempt a home-entertainment guess with <strong>TV and DVR</strong>, while reading <strong>CD</strong> aloud ('seedy') creates a fifth-tile overlap with the letter-sound group! Even better, <strong>NV, MO, and CHI</strong> tease state/city codes while <strong>SEQUIN &amp; TINSEL</strong> sparkle together. Locking <strong>CD, LP, SEQUIN, and WASHER</strong> by physical shape clears the whole board!",
+            "bullets": [
+                "<strong>DVR, PC, TABLET, TV</strong> belong to Yellow (Home Electronics).",
+                "<strong>CD, LP, SEQUIN, WASHER</strong> belong to Green (Round Flat Things with a Hole in the Middle).",
+                "<strong>NME, NV, QT, XL</strong> belong to Blue (Letters That Sound Like a Word).",
+                "<strong>BEAN, CHI, MO, TINSEL</strong> belong to Purple (Words Before 'Town' in U.S. Geographic Nicknames)."
+            ],
+            "warning": "Hold off on grouping CD or LP with TV and DVR—check physical shapes first!"
+        }
+    },
+    "2026-12-01": {
+        "difficulty": "3.8 / 5 (11-Initialism Overload & Gramogram Decoy)",
+        "dynamic": "Take a second look at the 6-tile media overlap (TV, DVR, PC, TABLET, CD, LP) and the sneaky 'CD = seedy' sound-alike overlap beside NME, NV, QT, and XL!",
+        "nudges": [
+            "Everyday screens and computing devices plugged in around a household.",
+            "Thin circular objects—large and tiny—that each have an opening right through the center.",
+            "Read each tile's individual letters out loud one by one to hear a familiar English word.",
+            "Short words and clipped syllables that precede 'TOWN' in famous U.S. city and district nicknames."
+        ],
+        "category_hints": {
+            "yellow": "Living-room and home-office hardware used for watching shows or browsing online.",
+            "green": "Focus on physical geometry rather than function: flat discs pierced in the middle.",
+            "blue": "Say each letter name aloud (like Q-T or X-L) until four single English words emerge.",
+            "purple": "Add 'TOWN' to the end of each tile to visit Boston, Chicago, Detroit, and Hollywood."
+        },
+        "trap": {
+            "title": "HOME MEDIA & LETTER-SOUND OVERLAPS",
+            "body": "<strong>CD and LP</strong> tempt a home-entertainment guess with <strong>TV and DVR</strong>, while reading <strong>CD</strong> aloud ('seedy') creates a fifth-tile overlap with the letter-sound group! Even better, <strong>NV, MO, and CHI</strong> tease state/city codes while <strong>SEQUIN &amp; TINSEL</strong> sparkle together. Locking <strong>CD, LP, SEQUIN, and WASHER</strong> by physical shape clears the whole board!",
+            "bullets": [
+                "<strong>DVR, PC, TABLET, TV</strong> belong to Yellow (Home Electronics).",
+                "<strong>CD, LP, SEQUIN, WASHER</strong> belong to Green (Round Flat Things with a Hole in the Middle).",
+                "<strong>NME, NV, QT, XL</strong> belong to Blue (Letters That Sound Like a Word).",
+                "<strong>BEAN, CHI, MO, TINSEL</strong> belong to Purple (Words Before 'Town' in U.S. Geographic Nicknames)."
+            ],
+            "warning": "Hold off on grouping CD or LP with TV and DVR—check physical shapes first!"
+        }
+    },
     "1268": {
         "difficulty": "3.7 / 5 (3-Tier Birds Decoy & Masked Icons)",
         "dynamic": "Watch out for the 3-tier 'Birds & Wildlife' trap across SWAN, HAWK, ROBIN, and RACCOON, plus the cheeky 'Trash Panda' overlap pairing RACCOON with DUMPSTER!",

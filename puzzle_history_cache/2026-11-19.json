@@ -1,0 +1,70 @@
+{
+  "id": 1257,
+  "api_id": 1373,
+  "puzzle_number": 1257,
+  "date": "2026-11-19",
+  "starting_board": [
+    "UNDERGROUND",
+    "TUNNEL",
+    "CORD",
+    "CORK",
+    "SWITCH",
+    "EINSTEIN",
+    "HOTSHOT",
+    "BORE",
+    "SAP",
+    "PLUG",
+    "WOOD",
+    "HOUSING",
+    "DIG",
+    "GALANGAL",
+    "RESIN",
+    "BURROW"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "MAKE A HOLE IN THE GROUND",
+      "words": [
+        "BORE",
+        "BURROW",
+        "DIG",
+        "TUNNEL"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "MATERIALS OBTAINED FROM TREES",
+      "words": [
+        "CORK",
+        "RESIN",
+        "SAP",
+        "WOOD"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "PARTS OF AN ELECTRICAL APPLIANCE",
+      "words": [
+        "CORD",
+        "HOUSING",
+        "PLUG",
+        "SWITCH"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "START AND END WITH THE SAME THREE LETTERS",
+      "words": [
+        "EINSTEIN",
+        "GALANGAL",
+        "HOTSHOT",
+        "UNDERGROUND"
+      ]
+    }
+  ]
+}

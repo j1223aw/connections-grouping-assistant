@@ -1,0 +1,70 @@
+{
+  "id": 1267,
+  "api_id": 1380,
+  "puzzle_number": 1267,
+  "date": "2026-11-29",
+  "starting_board": [
+    "MANTICORE",
+    "BURPEE",
+    "ZOOLOGIST",
+    "GRIFFIN",
+    "FARTHING",
+    "HILL",
+    "BELCHER",
+    "CRUNCH",
+    "MOUNTAIN CLIMBER",
+    "DISAPPOINT",
+    "CENT",
+    "BEAR CRAWL",
+    "SOU",
+    "DEMEANING",
+    "SIMPSON",
+    "PITTANCE"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "BODYWEIGHT EXERCISES",
+      "words": [
+        "BEAR CRAWL",
+        "BURPEE",
+        "CRUNCH",
+        "MOUNTAIN CLIMBER"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "WHIT",
+      "words": [
+        "CENT",
+        "FARTHING",
+        "PITTANCE",
+        "SOU"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "CARTOON FAMILY SURNAMES",
+      "words": [
+        "BELCHER",
+        "GRIFFIN",
+        "HILL",
+        "SIMPSON"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "ENDING IN WORDS FOR THE MAIN IDEA",
+      "words": [
+        "DEMEANING",
+        "DISAPPOINT",
+        "MANTICORE",
+        "ZOOLOGIST"
+      ]
+    }
+  ]
+}

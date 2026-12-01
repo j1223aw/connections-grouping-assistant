@@ -10,6 +10,11 @@ CACHE_DIR = BASE_DIR / "puzzle_history_cache"
 
 # Curated metadata dictionary for rich decoy & wordplay notes
 METADATA = {
+    "2026-12-01": {
+        "decoy": "the interlocking <strong>HOME MEDIA &amp; LETTER-SOUND</strong> decoy trap",
+        "red_herring": "Eleven abbreviations crowd today's grid! <em>CD</em> and <em>LP</em> tempt a home-media guess with <em>TV</em> and <em>DVR</em>, while reading <em>CD</em> aloud ('seedy') creates a fifth-tile overlap with <em>NME, NV, QT, and XL</em>, and <em>NV + MO + CHI</em> tease U.S. place codes! Locking <em>CD, LP, SEQUIN, and WASHER</em> as Round Flat Things with a Hole in the Middle (Green) resolves every overlap cleanly.",
+        "purple_note": "The Purple category unites four prefixes that precede 'TOWN' in classic U.S. geographic nicknames: <em>BEANTOWN</em> (Boston), <em>CHI-TOWN</em> (Chicago), <em>MOTOWN</em> (Detroit), and <em>TINSELTOWN</em> (Hollywood)."
+    },
     "2026-11-30": {
         "decoy": "the 3-tier <strong>BIRDS &amp; WILDLIFE</strong> decoy trap",
         "red_herring": "<em>SWAN, HAWK, ROBIN, and RACCOON</em> sit across the top two rows to bait an immediate birds and wildlife guess, while <em>RACCOON + DUMPSTER</em> tease a 'trash panda' link! In reality, <em>HAWK</em> means Sell (Yellow), <em>ROBIN</em> and <em>RACCOON</em> wear dark bands in They Have Eye Masks (Blue), and <em>SWAN</em> joins <em>DUMPSTER</em> in ___ Dive (Purple)!",
