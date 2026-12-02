@@ -1,17 +1,17 @@
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_1a_yellow_hl.png'
-duration 1.85
+duration 1.70
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_1b_yellow_solved.png'
-duration 4.75
+duration 4.37
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_2a_green_hl.png'
-duration 1.89
+duration 1.62
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_2b_green_solved.png'
-duration 4.86
+duration 4.16
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_3a_blue_hl.png'
-duration 1.77
+duration 1.81
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_3b_blue_solved.png'
-duration 4.56
+duration 4.67
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_4a_purple_hl.png'
 duration 2.40
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_4b_purple_solved.png'
-duration 9.22
+duration 8.40
 file 'C:/Users/Infinite/Documents/Connections Grouping Assistant/output_shorts/solution_frames/frame_4b_purple_solved.png'

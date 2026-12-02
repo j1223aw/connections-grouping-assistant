@@ -10,6 +10,11 @@ CACHE_DIR = BASE_DIR / "puzzle_history_cache"
 
 # Curated metadata dictionary for rich decoy & wordplay notes
 METADATA = {
+    "2026-12-02": {
+        "decoy": "the Row-1 <strong>SILENCE OF THE LAMBS</strong> 4-color Rainbow Herring",
+        "red_herring": "Right across Row 1, <em>LOTION, BASKET, HOSE, and AGAIN</em> echo the famous thriller quote in exact sequence while spanning all four color tiers—and <em>TRACTOR</em> sits beside <em>SHED</em> to tempt a backyard overlap! Splitting Row 1 into Yellow (<em>AGAIN</em>), Green (<em>HOSE</em>), Blue (<em>BASKET</em>), and Purple (<em>LOTION</em>) unlocks the entire grid.",
+        "purple_note": "The Purple category conceals four real-estate terms for pieces of land at the start of unrelated words: <em>LOTION</em> (lot), <em>PARCELLS</em> (parcel — NFL coach Bill Parcells), <em>PLOTZ</em> (plot), and <em>TRACTOR</em> (tract)."
+    },
     "2026-12-01": {
         "decoy": "the interlocking <strong>HOME MEDIA &amp; LETTER-SOUND</strong> decoy trap",
         "red_herring": "Eleven abbreviations crowd today's grid! <em>CD</em> and <em>LP</em> tempt a home-media guess with <em>TV</em> and <em>DVR</em>, while reading <em>CD</em> aloud ('seedy') creates a fifth-tile overlap with <em>NME, NV, QT, and XL</em>, and <em>NV + MO + CHI</em> tease U.S. place codes! Locking <em>CD, LP, SEQUIN, and WASHER</em> as Round Flat Things with a Hole in the Middle (Green) resolves every overlap cleanly.",

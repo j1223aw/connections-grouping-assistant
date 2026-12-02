@@ -7,6 +7,119 @@ from typing import Dict, Any
 
 # High-quality curated lexicon for today's & recent puzzles
 BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
+    # 2026-12-02 (Puzzle #1270)
+    "AGAIN": {
+        "ipa": "əˈɡɛn",
+        "pos": "adverb",
+        "definition": "One more time; repeating an action or musical passage from the beginning.",
+        "etymology": "From Old English ongeagn ('in the opposite direction, back, once more').",
+        "sentence": "Smiling from the podium, the choir director tapped her baton and asked the sopranos to sing the chorus again."
+    },
+    "ANEW": {
+        "ipa": "əˈnuː",
+        "pos": "adverb",
+        "definition": "Over from the start, often in a fresh or renewed way.",
+        "etymology": "Middle English a-newe, from Old English of nīowe ('of new, freshly').",
+        "sentence": "After clearing the workbench, the carpenter sketched the cabinet measurements anew on clean paper."
+    },
+    "ONCE MORE": {
+        "ipa": "wʌns mɔːr",
+        "pos": "adverbial phrase",
+        "definition": "A single additional time; from the top—as in 'Once more, with feeling!'",
+        "etymology": "Idiomatic English pairing of once (Old English ānes) and comparative more (Old English māra).",
+        "sentence": "Before curtain call, the cast ran through the opening dance number once more from the top."
+    },
+    "OVER": {
+        "ipa": "ˈoʊ.vɚ",
+        "pos": "adverb",
+        "definition": "Again from the start, as in 'start over' or 'do it over'.",
+        "etymology": "From Old English ofer ('above, across, beyond'); iterative sense ('again from the beginning') dates to the 16th century.",
+        "sentence": "When a stray breeze scattered the cards, they laughed and dealt the hand over from the top."
+    },
+    "BIRDBATH": {
+        "ipa": "ˈbɝːd.bæθ",
+        "pos": "noun",
+        "definition": "A shallow water-filled basin set on a pedestal in a yard or garden for songbirds to drink and bathe.",
+        "etymology": "Early-19th-century compound of bird + bath, popularized in residential lawn design during the Victorian garden movement.",
+        "sentence": "Two robins splashed happily in the stone birdbath beside the back porch."
+    },
+    "HAMMOCK": {
+        "ipa": "ˈhæm.ək",
+        "pos": "noun",
+        "definition": "A suspended sling of canvas, cord, or netting slung between two backyard trees or posts for relaxing.",
+        "etymology": "Via Spanish hamaca from Taíno (Arawakan) hamaka ('fish-net, hanging bed'), recorded by Columbus in the Caribbean in 1492.",
+        "sentence": "On sunny Saturday afternoons, she stretches out with a paperback in the backyard hammock."
+    },
+    "HOSE": {
+        "ipa": "hoʊz",
+        "pos": "noun",
+        "definition": "A flexible rubber or vinyl garden tube attached to an outdoor spigot for watering lawns and flowerbeds.",
+        "etymology": "From Old English hosa ('tubular leg covering'); transferred in the 15th century to flexible leather and rubber water pipes.",
+        "sentence": "He coiled the green garden hose neatly beside the patio faucet after watering the tomatoes."
+    },
+    "SHED": {
+        "ipa": "ʃɛd",
+        "pos": "noun",
+        "definition": "A small, single-story backyard outbuilding used for storing lawnmowers, pots, and garden tools.",
+        "etymology": "15th-century variant of shade (Old English sceadu), originally referring to a light shelter offering shade from weather.",
+        "sentence": "All our rakes, trowels, and sunflower seeds stay tidy inside the cedar garden shed."
+    },
+    "BALLOON": {
+        "ipa": "bəˈluːn",
+        "pos": "noun",
+        "definition": "The large fabric envelope filled with heated air that provides buoyant lift to a hot air balloon.",
+        "etymology": "From French ballon and Italian pallone ('large ball'), augmentative of palla ('ball'); Montgolfier brothers launched the first hot air flight in 1783.",
+        "sentence": "At sunrise, crews spread the colorful nylon balloon across the meadow before inflating the envelope."
+    },
+    "BASKET": {
+        "ipa": "ˈbæs.kɪt",
+        "pos": "noun",
+        "definition": "The woven wicker passenger gondola suspended beneath the envelope of a hot air balloon.",
+        "etymology": "Middle English basket (13th century); wicker remains standard in balloon gondolas for its light weight and springy landings.",
+        "sentence": "Passengers stepped over the rim into the woven wicker basket as the pilot checked the gauges."
+    },
+    "BURNER": {
+        "ipa": "ˈbɝː.nɚ",
+        "pos": "noun",
+        "definition": "The liquid-propane heating unit mounted above a hot air balloon's basket that sends jets of flame into the envelope.",
+        "etymology": "Agent noun from Middle English bernen ('to burn'); modern propane balloon burners were pioneered by Ed Yost in 1960.",
+        "sentence": "With a gentle pull on the blast valve, the propane burner roared to life and lifted us above the treetops."
+    },
+    "SANDBAGS": {
+        "ipa": "ˈsænd.bæɡz",
+        "pos": "noun",
+        "definition": "Canvas pouches of sand hung along a balloon basket as ballast, released gradually to gain altitude or steady mooring.",
+        "etymology": "Compound of sand + bags; balloonists adopted measured sand ballast in the late 18th century to fine-tune buoyancy.",
+        "sentence": "Traditional balloon crews hook canvas sandbags around the rim to keep the craft anchored during inflation."
+    },
+    "LOTION": {
+        "ipa": "ˈloʊ.ʃən",
+        "pos": "noun",
+        "definition": "A smooth moisturizing skin cream; opens with 'LOT' (a surveyed piece or parcel of land).",
+        "etymology": "From Latin lōtiō ('a washing'), from lavāre ('to wash'); here disguising the initial land-unit substring LOT.",
+        "sentence": "Though lotion leads off a cheeky movie-quote decoy on Row 1, its opening three letters spell 'lot'—a piece of land."
+    },
+    "PARCELLS": {
+        "ipa": "pɑːrˈsɛlz",
+        "pos": "proper noun",
+        "definition": "Surname of Hall of Fame NFL head coach Bill Parcells ('The Big Tuna'); opens with 'PARCEL' (a distinct tract of land).",
+        "etymology": "Anglo-Norman surname derived from Old French parcele ('small piece or plot of land'), from Latin particula.",
+        "sentence": "Football fans recognize Hall of Fame coach Bill Parcells, whose surname begins with 'parcel'—a surveyed piece of land."
+    },
+    "PLOTZ": {
+        "ipa": "plɑːts",
+        "pos": "verb",
+        "definition": "Informal Yiddish-derived verb meaning to burst with emotion or collapse from surprise; opens with 'PLOT' (a measured piece of land).",
+        "etymology": "Borrowed from Yiddish platsn ('to burst, crack, explode'), cognate with German platzen; starts with land noun PLOT.",
+        "sentence": "My grandmother nearly had to sit down before she could plotz with joy—and notice 'plotz' starts right with a 'plot' of land."
+    },
+    "TRACTOR": {
+        "ipa": "ˈtræk.tɚ",
+        "pos": "noun",
+        "definition": "A heavy-duty farm vehicle; opens with 'TRACT' (an expanse or defined stretch of land).",
+        "etymology": "Coined from Latin trahere ('to pull, draw'); cleverly bridges rural lawn tools while starting with land noun TRACT.",
+        "sentence": "While tractor looks right at home beside the garden shed, its first five letters spell 'tract'—an expanse of land."
+    },
     # 2026-12-01 (Puzzle #1269)
     "DVR": {
         "ipa": "ˌdiː.viːˈɑːr",

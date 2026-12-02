@@ -42,6 +42,36 @@ BANNER_PAGES = [
 
 # Known curated puzzle metadata for verified breakdowns
 CURATED_PUZZLE_METADATA: Dict[str, Dict[str, str]] = {
+    "2026-12-02": {
+        "trap_name": 'Row-1 "SILENCE OF THE LAMBS" rainbow trap',
+        "purple_title": "STARTING WITH PIECES OF LAND",
+        "decoy_subtitle": 'the Row-1 <strong>"SILENCE OF THE LAMBS"</strong> 4-color Rainbow Herring',
+        "red_herring_advisory": (
+            "Right across Row 1 in exact quote order—<em>LOTION, BASKET, HOSE, and AGAIN</em>—today's board stages a textbook 4-color Rainbow Herring "
+            "nodding to The Silence of the Lambs ('puts the lotion in the basket or else it gets the hose again'), while <em>TRACTOR</em> sits beside <em>SHED</em> "
+            "to tempt a 5th yard item! Every Row-1 word actually lands in a different color: <em>AGAIN</em> is Yellow, <em>HOSE</em> is Green, "
+            "<em>BASKET</em> is Blue (Hot Air Balloon), and <em>LOTION</em> joins <em>TRACTOR</em> in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category hides four real-estate and surveying terms for pieces of land at the very start of unrelated words: "
+            "<em>LOTION</em> (lot), <em>PARCELLS</em> (parcel — NFL coach Bill Parcells), <em>PLOTZ</em> (plot), and <em>TRACTOR</em> (tract)."
+        ),
+    },
+    "1270": {
+        "trap_name": 'Row-1 "SILENCE OF THE LAMBS" rainbow trap',
+        "purple_title": "STARTING WITH PIECES OF LAND",
+        "decoy_subtitle": 'the Row-1 <strong>"SILENCE OF THE LAMBS"</strong> 4-color Rainbow Herring',
+        "red_herring_advisory": (
+            "Right across Row 1 in exact quote order—<em>LOTION, BASKET, HOSE, and AGAIN</em>—today's board stages a textbook 4-color Rainbow Herring "
+            "nodding to The Silence of the Lambs ('puts the lotion in the basket or else it gets the hose again'), while <em>TRACTOR</em> sits beside <em>SHED</em> "
+            "to tempt a 5th yard item! Every Row-1 word actually lands in a different color: <em>AGAIN</em> is Yellow, <em>HOSE</em> is Green, "
+            "<em>BASKET</em> is Blue (Hot Air Balloon), and <em>LOTION</em> joins <em>TRACTOR</em> in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category hides four real-estate and surveying terms for pieces of land at the very start of unrelated words: "
+            "<em>LOTION</em> (lot), <em>PARCELLS</em> (parcel — NFL coach Bill Parcells), <em>PLOTZ</em> (plot), and <em>TRACTOR</em> (tract)."
+        ),
+    },
     "2026-12-01": {
         "trap_name": 'deceptive "HOME MEDIA & INITIALISMS" decoy trap',
         "purple_title": 'WORDS BEFORE "TOWN" IN U.S. GEOGRAPHIC NICKNAMES',

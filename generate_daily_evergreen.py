@@ -100,32 +100,49 @@ def ensure_ollama_online(timeout: int = 5) -> None:
 
 
 def call_local_ollama_json(prompt: str, model: str = DEFAULT_MODEL, temperature: float = 0.3) -> dict[str, Any]:
-    """Query local Ollama /api/generate with strict JSON format and parse response safely."""
+    """Query local Ollama /api/generate with strict JSON format (thinking disabled) and local runner recovery."""
     ensure_ollama_online()
-    payload = json.dumps({
-        "model": model,
-        "prompt": prompt,
-        "format": "json",
-        "stream": False,
-        "options": {
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        opts: dict[str, Any] = {
             "temperature": temperature,
-            "num_ctx": 8192,
-            "num_predict": 2400,
-        },
-    }).encode("utf-8")
+            "num_ctx": 4096,
+            "num_predict": 2200,
+        }
+        if attempt == 3:
+            opts["num_gpu"] = 0  # Local CPU fallback inside Ollama if 6GB GPU VRAM is busy
 
-    req = urllib.request.Request(
-        f"{OLLAMA_BASE}/api/generate",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        envelope = json.loads(resp.read().decode("utf-8"))
+        payload = json.dumps({
+            "model": model,
+            "prompt": prompt,
+            "format": "json",
+            "think": False,
+            "stream": False,
+            "options": opts,
+        }).encode("utf-8")
 
-    raw = envelope.get("response", "").strip()
-    if raw.startswith("```"):
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
-    return json.loads(raw)
+        req = urllib.request.Request(
+            f"{OLLAMA_BASE}/api/generate",
+            data=payload,
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                envelope = json.loads(resp.read().decode("utf-8"))
+            raw = envelope.get("response", "").strip()
+            if raw.startswith("```"):
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.S)
+            return json.loads(raw)
+        except Exception as exc:
+            last_err = exc
+            print(f"    [!] Local Ollama attempt {attempt}/3 issue ({exc}); resetting local `{model}` runner...")
+            try:
+                subprocess.run(["ollama", "stop", model], capture_output=True, timeout=15)
+            except Exception:
+                pass
+            time.sleep(2)
+
+    raise RuntimeError(f"Local Ollama failed after 3 local attempts: {last_err}") from last_err
 
 
 def _visible_word_count(html_text: str) -> int:
@@ -839,6 +856,7 @@ def run_evergreen_generation(
     puzzle_file: str | None = None,
     target_date: str | None = None,
     model: str = DEFAULT_MODEL,
+    sections_json: str | None = None,
     force: bool = False,
     dry_run: bool = False,
 ) -> Path:
@@ -856,25 +874,36 @@ def run_evergreen_generation(
             print(f"[~] {out_file.name} already exists ({existing_wc}w). Pass --force to regenerate.")
             return out_file
 
-    print(f"[+] Generating evergreen case study for Puzzle #{pid} ({pdate}) via local Ollama ({model})...")
-    curated = _load_curated_notes(pdate, pid)
-    p1, p2, p3 = _build_prompts(puzzle_data, curated)
-
-    print("  [1/3] Generating Board Architecture, Entropy & Bridge-Tile Audit...")
-    sec1 = call_local_ollama_json(p1, model=model, temperature=0.3)
-
-    print("  [2/3] Generating Tier-by-Tier Deduction Walkthrough & Pattern Lesson...")
-    sec2 = call_local_ollama_json(p2, model=model, temperature=0.3)
-
-    html_out = _render_html(puzzle_data, sec1, sec2, sec3=None)
-    wc = _visible_word_count(html_out)
-    if wc < 1280:
-        print(f"  [3/3] Current depth {wc}w < 1280w — generating Lexical & Morphological Field Notes...")
-        sec3 = call_local_ollama_json(p3, model=model, temperature=0.25)
+    if sections_json:
+        sj_path = Path(sections_json)
+        print(f"[+] Loading local structured case-study sections for Puzzle #{pid} ({pdate}) from {sj_path.name}...")
+        loaded_secs = json.loads(sj_path.read_text(encoding="utf-8"))
+        sec1 = loaded_secs["sec1"]
+        sec2 = loaded_secs["sec2"]
+        sec3 = loaded_secs.get("sec3")
         html_out = _render_html(puzzle_data, sec1, sec2, sec3=sec3)
         wc = _visible_word_count(html_out)
+        print(f"  [✓] Rendered from local sections JSON ({wc} visible words).")
     else:
-        print(f"  [✓] Depth check passed ({wc} visible words).")
+        print(f"[+] Generating evergreen case study for Puzzle #{pid} ({pdate}) via local Ollama ({model})...")
+        curated = _load_curated_notes(pdate, pid)
+        p1, p2, p3 = _build_prompts(puzzle_data, curated)
+
+        print("  [1/3] Generating Board Architecture, Entropy & Bridge-Tile Audit...")
+        sec1 = call_local_ollama_json(p1, model=model, temperature=0.3)
+
+        print("  [2/3] Generating Tier-by-Tier Deduction Walkthrough & Pattern Lesson...")
+        sec2 = call_local_ollama_json(p2, model=model, temperature=0.3)
+
+        html_out = _render_html(puzzle_data, sec1, sec2, sec3=None)
+        wc = _visible_word_count(html_out)
+        if wc < 1280:
+            print(f"  [3/3] Current depth {wc}w < 1280w — generating Lexical & Morphological Field Notes...")
+            sec3 = call_local_ollama_json(p3, model=model, temperature=0.25)
+            html_out = _render_html(puzzle_data, sec1, sec2, sec3=sec3)
+            wc = _visible_word_count(html_out)
+        else:
+            print(f"  [✓] Depth check passed ({wc} visible words).")
 
     out_file.write_text(html_out, encoding="utf-8")
     print(f"[✓] Wrote evergreen case study: {out_file.relative_to(ROOT_DIR)} ({wc} visible words)")
@@ -907,6 +936,7 @@ def main() -> int:
     )
     parser.add_argument("--date", default=None, help="Target puzzle date YYYY-MM-DD in puzzle_history_cache")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Local Ollama model name (default: {DEFAULT_MODEL})")
+    parser.add_argument("--sections-json", default=None, help="Optional path to pre-generated local sections JSON")
     parser.add_argument("--force", action="store_true", help="Overwrite if breakdown file already exists")
     parser.add_argument("--dry-run", action="store_true", help="Run generation + audit verification only")
     args = parser.parse_args()
@@ -916,6 +946,7 @@ def main() -> int:
             puzzle_file=args.puzzle_file,
             target_date=args.date,
             model=args.model,
+            sections_json=args.sections_json,
             force=args.force,
             dry_run=args.dry_run,
         )

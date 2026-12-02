@@ -1,69 +1,69 @@
 {
-  "id": 1269,
-  "api_id": 1393,
-  "puzzle_number": 1269,
-  "date": "2026-12-01",
+  "id": 1270,
+  "api_id": 1384,
+  "puzzle_number": 1270,
+  "date": "2026-12-02",
   "starting_board": [
-    "BEAN",
-    "XL",
-    "TV",
-    "WASHER",
-    "DVR",
-    "CHI",
-    "NME",
-    "SEQUIN",
-    "TINSEL",
-    "NV",
-    "MO",
-    "TABLET",
-    "CD",
-    "QT",
-    "PC",
-    "LP"
+    "LOTION",
+    "BASKET",
+    "HOSE",
+    "AGAIN",
+    "BALLOON",
+    "PLOTZ",
+    "OVER",
+    "HAMMOCK",
+    "SHED",
+    "TRACTOR",
+    "BURNER",
+    "ANEW",
+    "PARCELLS",
+    "ONCE MORE",
+    "BIRDBATH",
+    "SANDBAGS"
   ],
   "categories": [
     {
       "tier": "Yellow",
       "level": 0,
-      "title": "HOME ELECTRONICS",
+      "title": "FROM THE TOP",
       "words": [
-        "DVR",
-        "PC",
-        "TABLET",
-        "TV"
+        "AGAIN",
+        "ANEW",
+        "ONCE MORE",
+        "OVER"
       ]
     },
     {
       "tier": "Green",
       "level": 1,
-      "title": "ROUND FLAT THINGS WITH A HOLE IN THE MIDDLE",
+      "title": "THINGS SEEN IN A YARD",
       "words": [
-        "CD",
-        "LP",
-        "SEQUIN",
-        "WASHER"
+        "BIRDBATH",
+        "HAMMOCK",
+        "HOSE",
+        "SHED"
       ]
     },
     {
       "tier": "Blue",
       "level": 2,
-      "title": "LETTERS THAT SOUND LIKE A WORD",
+      "title": "PARTS OF A HOT AIR BALLOON",
       "words": [
-        "NME",
-        "NV",
-        "QT",
-        "XL"
+        "BALLOON",
+        "BASKET",
+        "BURNER",
+        "SANDBAGS"
       ]
     },
     {
       "tier": "Purple",
       "level": 3,
-      "title": "WORDS BEFORE \"TOWN\" IN U.S. GEOGRAPHIC NICKNAMES",
+      "title": "STARTING WITH PIECES OF LAND",
       "words": [
-        "BEAN",
-        "CHI",
-        "MO",
-        "TINSEL"
+        "LOTION",
+        "PARCELLS",
+        "PLOTZ",
+        "TRACTOR"
       ]
     }
   ]

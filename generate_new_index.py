@@ -3,6 +3,87 @@ from pathlib import Path
 from datetime import datetime
 
 INDEX_HINTS = {
+    "1270": {
+        "difficulty": "3.7 / 5 (Row-1 Movie Quote Rainbow Herring)",
+        "dynamic": "Smile at Row 1's playful 'Silence of the Lambs' lineup (LOTION, BASKET, HOSE, AGAIN)—it's a classic 4-color Rainbow Herring, and TRACTOR isn't grouped with the backyard items!",
+        "nudges": [
+            "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
+            "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",
+            "Essential flight hardware, passenger gondola, and ballast on a lighter-than-air craft.",
+            "Unrelated words whose opening letters spell out surveying or real-estate terms for sections of ground."
+        ],
+        "category_hints": {
+            "yellow": "Words meaning to repeat an action one additional time from the beginning.",
+            "green": "Everyday outdoor items found out on the lawn behind a house.",
+            "blue": "Look upward: envelope, wicker gondola, propane flame unit, and mooring ballast.",
+            "purple": "Slice the opening 3 to 6 letters off each word to uncover four synonyms for a piece of land."
+        },
+        "trap": {
+            "title": "SILENCE OF THE LAMBS & FARMYARD OVERLAPS",
+            "body": "<strong>LOTION, BASKET, HOSE, and AGAIN</strong> line up across Row 1 to echo the famous thriller quote, while <strong>TRACTOR</strong> sits beside <strong>SHED</strong> to tempt a backyard/farm overlap! Every Row-1 tile belongs to a separate tier, and <strong>TRACTOR</strong> unlocks Purple alongside <strong>LOTION, PARCELLS, and PLOTZ</strong>.",
+            "bullets": [
+                "<strong>AGAIN, ANEW, ONCE MORE, OVER</strong> belong to Yellow (From the Top).",
+                "<strong>BIRDBATH, HAMMOCK, HOSE, SHED</strong> belong to Green (Things Seen in a Yard).",
+                "<strong>BALLOON, BASKET, BURNER, SANDBAGS</strong> belong to Blue (Parts of a Hot Air Balloon).",
+                "<strong>LOTION, PARCELLS, PLOTZ, TRACTOR</strong> belong to Purple (Starting with Pieces of Land)."
+            ],
+            "warning": "Enjoy the Row-1 movie quote, then split LOTION, BASKET, HOSE, and AGAIN into four separate tiers!"
+        }
+    },
+    "1384": {
+        "difficulty": "3.7 / 5 (Row-1 Movie Quote Rainbow Herring)",
+        "dynamic": "Smile at Row 1's playful 'Silence of the Lambs' lineup (LOTION, BASKET, HOSE, AGAIN)—it's a classic 4-color Rainbow Herring, and TRACTOR isn't grouped with the backyard items!",
+        "nudges": [
+            "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
+            "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",
+            "Essential flight hardware, passenger gondola, and ballast on a lighter-than-air craft.",
+            "Unrelated words whose opening letters spell out surveying or real-estate terms for sections of ground."
+        ],
+        "category_hints": {
+            "yellow": "Words meaning to repeat an action one additional time from the beginning.",
+            "green": "Everyday outdoor items found out on the lawn behind a house.",
+            "blue": "Look upward: envelope, wicker gondola, propane flame unit, and mooring ballast.",
+            "purple": "Slice the opening 3 to 6 letters off each word to uncover four synonyms for a piece of land."
+        },
+        "trap": {
+            "title": "SILENCE OF THE LAMBS & FARMYARD OVERLAPS",
+            "body": "<strong>LOTION, BASKET, HOSE, and AGAIN</strong> line up across Row 1 to echo the famous thriller quote, while <strong>TRACTOR</strong> sits beside <strong>SHED</strong> to tempt a backyard/farm overlap! Every Row-1 tile belongs to a separate tier, and <strong>TRACTOR</strong> unlocks Purple alongside <strong>LOTION, PARCELLS, and PLOTZ</strong>.",
+            "bullets": [
+                "<strong>AGAIN, ANEW, ONCE MORE, OVER</strong> belong to Yellow (From the Top).",
+                "<strong>BIRDBATH, HAMMOCK, HOSE, SHED</strong> belong to Green (Things Seen in a Yard).",
+                "<strong>BALLOON, BASKET, BURNER, SANDBAGS</strong> belong to Blue (Parts of a Hot Air Balloon).",
+                "<strong>LOTION, PARCELLS, PLOTZ, TRACTOR</strong> belong to Purple (Starting with Pieces of Land)."
+            ],
+            "warning": "Enjoy the Row-1 movie quote, then split LOTION, BASKET, HOSE, and AGAIN into four separate tiers!"
+        }
+    },
+    "2026-12-02": {
+        "difficulty": "3.7 / 5 (Row-1 Movie Quote Rainbow Herring)",
+        "dynamic": "Smile at Row 1's playful 'Silence of the Lambs' lineup (LOTION, BASKET, HOSE, AGAIN)—it's a classic 4-color Rainbow Herring, and TRACTOR isn't grouped with the backyard items!",
+        "nudges": [
+            "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
+            "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",
+            "Essential flight hardware, passenger gondola, and ballast on a lighter-than-air craft.",
+            "Unrelated words whose opening letters spell out surveying or real-estate terms for sections of ground."
+        ],
+        "category_hints": {
+            "yellow": "Words meaning to repeat an action one additional time from the beginning.",
+            "green": "Everyday outdoor items found out on the lawn behind a house.",
+            "blue": "Look upward: envelope, wicker gondola, propane flame unit, and mooring ballast.",
+            "purple": "Slice the opening 3 to 6 letters off each word to uncover four synonyms for a piece of land."
+        },
+        "trap": {
+            "title": "SILENCE OF THE LAMBS & FARMYARD OVERLAPS",
+            "body": "<strong>LOTION, BASKET, HOSE, and AGAIN</strong> line up across Row 1 to echo the famous thriller quote, while <strong>TRACTOR</strong> sits beside <strong>SHED</strong> to tempt a backyard/farm overlap! Every Row-1 tile belongs to a separate tier, and <strong>TRACTOR</strong> unlocks Purple alongside <strong>LOTION, PARCELLS, and PLOTZ</strong>.",
+            "bullets": [
+                "<strong>AGAIN, ANEW, ONCE MORE, OVER</strong> belong to Yellow (From the Top).",
+                "<strong>BIRDBATH, HAMMOCK, HOSE, SHED</strong> belong to Green (Things Seen in a Yard).",
+                "<strong>BALLOON, BASKET, BURNER, SANDBAGS</strong> belong to Blue (Parts of a Hot Air Balloon).",
+                "<strong>LOTION, PARCELLS, PLOTZ, TRACTOR</strong> belong to Purple (Starting with Pieces of Land)."
+            ],
+            "warning": "Enjoy the Row-1 movie quote, then split LOTION, BASKET, HOSE, and AGAIN into four separate tiers!"
+        }
+    },
     "1269": {
         "difficulty": "3.8 / 5 (11-Initialism Overload & Gramogram Decoy)",
         "dynamic": "Take a second look at the 6-tile media overlap (TV, DVR, PC, TABLET, CD, LP) and the sneaky 'CD = seedy' sound-alike overlap beside NME, NV, QT, and XL!",

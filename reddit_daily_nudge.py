@@ -28,6 +28,21 @@ ATTRIBUTION_DISCLOSURE = (
 )
 
 KNOWN_TRAPS = {
+    "1270": (
+        "Watch out for the cheeky Row-1 'Silence of the Lambs' 4-color Rainbow Herring across LOTION, BASKET, HOSE, and AGAIN—plus "
+        "TRACTOR sitting right beside SHED to bait a yard/farm overlap! AGAIN is Yellow, HOSE is Green, BASKET joins BALLOON/BURNER/SANDBAGS in Blue, "
+        "and LOTION + TRACTOR belong in Purple!"
+    ),
+    "1384": (
+        "Watch out for the cheeky Row-1 'Silence of the Lambs' 4-color Rainbow Herring across LOTION, BASKET, HOSE, and AGAIN—plus "
+        "TRACTOR sitting right beside SHED to bait a yard/farm overlap! AGAIN is Yellow, HOSE is Green, BASKET joins BALLOON/BURNER/SANDBAGS in Blue, "
+        "and LOTION + TRACTOR belong in Purple!"
+    ),
+    "2026-12-02": (
+        "Watch out for the cheeky Row-1 'Silence of the Lambs' 4-color Rainbow Herring across LOTION, BASKET, HOSE, and AGAIN—plus "
+        "TRACTOR sitting right beside SHED to bait a yard/farm overlap! AGAIN is Yellow, HOSE is Green, BASKET joins BALLOON/BURNER/SANDBAGS in Blue, "
+        "and LOTION + TRACTOR belong in Purple!"
+    ),
     "1269": (
         "Watch out for the 6-tile 'Home Media' overlap (TV, DVR, PC, TABLET, CD, LP) AND the 5th-tile phonetic overlap where "
         "CD ('seedy') mimics Letters That Sound Like a Word alongside NME, NV, QT, and XL! CD and LP actually pair with SEQUIN and WASHER "
@@ -404,6 +419,24 @@ KNOWN_TRAPS = {
 }
 
 CURATED_HINTS = {
+    "1270": {
+        0: "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
+        1: "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",
+        2: "Essential flight hardware, passenger gondola, and ballast on a lighter-than-air craft.",
+        3: "Unrelated words whose opening letters spell out surveying or real-estate terms for sections of ground.",
+    },
+    "1384": {
+        0: "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
+        1: "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",
+        2: "Essential flight hardware, passenger gondola, and ballast on a lighter-than-air craft.",
+        3: "Unrelated words whose opening letters spell out surveying or real-estate terms for sections of ground.",
+    },
+    "2026-12-02": {
+        0: "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
+        1: "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",
+        2: "Essential flight hardware, passenger gondola, and ballast on a lighter-than-air craft.",
+        3: "Unrelated words whose opening letters spell out surveying or real-estate terms for sections of ground.",
+    },
     "1269": {
         0: "Everyday screens and computing devices plugged in around a household.",
         1: "Thin circular objects—large and tiny—that each have an opening right through the center.",

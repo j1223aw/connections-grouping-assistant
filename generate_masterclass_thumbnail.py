@@ -11,6 +11,11 @@ THUMBNAIL_PATH = OUTPUT_DIR / "today_deep_dive_thumbnail.png"
 PUZZLE_FILE = ROOT_DIR / "daily_puzzle.json"
 
 TRAPS_BY_DATE = {
+    "2026-12-02": {
+        "title": 'The Row-1 "SILENCE OF THE LAMBS" Trap',
+        "subtitle": "LOTION, BASKET, HOSE & AGAIN quote the famous thriller across Row 1, yet span all 4 color tiers:",
+        "words": ["LOTION", "BASKET", "HOSE", "AGAIN"],
+    },
     "2026-12-01": {
         "title": 'The 6-Tile "MEDIA & INITIALISM" Trap',
         "subtitle": "CD & LP tempt home media with TV & DVR, while CD also mimics the letter-sound 'seedy' with NV & QT:",
