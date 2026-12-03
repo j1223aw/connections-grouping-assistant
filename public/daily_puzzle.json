@@ -1,69 +1,69 @@
 {
-  "id": 1270,
-  "api_id": 1384,
-  "puzzle_number": 1270,
-  "date": "2026-12-02",
+  "id": 1271,
+  "api_id": 1389,
+  "puzzle_number": 1271,
+  "date": "2026-12-03",
   "starting_board": [
-    "LOTION",
-    "BASKET",
-    "HOSE",
-    "AGAIN",
-    "BALLOON",
-    "PLOTZ",
-    "OVER",
-    "HAMMOCK",
-    "SHED",
-    "TRACTOR",
-    "BURNER",
-    "ANEW",
-    "PARCELLS",
-    "ONCE MORE",
-    "BIRDBATH",
-    "SANDBAGS"
+    "WASHINGTON",
+    "SCRAMBLE",
+    "SAW NOTHING",
+    "RAN MADLY",
+    "DOODLE",
+    "ANIME",
+    "EYE",
+    "FRY",
+    "PYRAMID",
+    "TAXES",
+    "DEVIL",
+    "PIT",
+    "CHOW",
+    "BOIL",
+    "EAGLE",
+    "LAB"
   ],
   "categories": [
     {
       "tier": "Yellow",
       "level": 0,
-      "title": "FROM THE TOP",
+      "title": "WAYS TO PREPARE AN EGG",
       "words": [
-        "AGAIN",
-        "ANEW",
-        "ONCE MORE",
-        "OVER"
+        "BOIL",
+        "DEVIL",
+        "FRY",
+        "SCRAMBLE"
       ]
     },
     {
       "tier": "Green",
       "level": 1,
-      "title": "THINGS SEEN IN A YARD",
+      "title": "KINDS OF DOGS, INFORMALLY",
       "words": [
-        "BIRDBATH",
-        "HAMMOCK",
-        "HOSE",
-        "SHED"
+        "CHOW",
+        "DOODLE",
+        "LAB",
+        "PIT"
       ]
     },
     {
       "tier": "Blue",
       "level": 2,
-      "title": "PARTS OF A HOT AIR BALLOON",
+      "title": "SEEN ON A U.S. DOLLAR BILL",
       "words": [
-        "BALLOON",
-        "BASKET",
-        "BURNER",
-        "SANDBAGS"
+        "EAGLE",
+        "EYE",
+        "PYRAMID",
+        "WASHINGTON"
       ]
     },
     {
       "tier": "Purple",
       "level": 3,
-      "title": "STARTING WITH PIECES OF LAND",
+      "title": "STATE ANAGRAMS",
       "words": [
-        "LOTION",
-        "PARCELLS",
-        "PLOTZ",
-        "TRACTOR"
+        "ANIME",
+        "RAN MADLY",
+        "SAW NOTHING",
+        "TAXES"
       ]
     }
   ]

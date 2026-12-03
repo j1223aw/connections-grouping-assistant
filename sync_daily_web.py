@@ -42,6 +42,36 @@ BANNER_PAGES = [
 
 # Known curated puzzle metadata for verified breakdowns
 CURATED_PUZZLE_METADATA: Dict[str, Dict[str, str]] = {
+    "2026-12-03": {
+        "trap_name": 'Row-1 "WASHINGTON SCRAMBLE & CIVIC" decoy trap',
+        "purple_title": "STATE ANAGRAMS",
+        "decoy_subtitle": 'the playful <strong>"WASHINGTON SCRAMBLE &amp; KITCHEN"</strong> decoy overlaps',
+        "red_herring_advisory": (
+            "Look across Row 1: <em>WASHINGTON</em> sits right beside <em>SCRAMBLE</em> and <em>SAW NOTHING</em>—and scrambling the ten letters of "
+            "<em>WASHINGTON</em> literally spells <em>SAW NOTHING</em>! Meanwhile, <em>CHOW</em> and <em>PIT</em> tempt a BBQ/food group with "
+            "<em>SCRAMBLE, FRY, and BOIL</em>, and <em>WASHINGTON + EAGLE + TAXES</em> tease a U.S. government theme! In reality, <em>DEVIL</em> joins "
+            "Yellow (Ways to Prepare an Egg), <em>CHOW</em> and <em>PIT</em> are informal dogs (Green), <em>WASHINGTON</em> is on the $1 bill (Blue), and <em>TAXES</em> unscrambles to Texas (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category scrambles four U.S. state names into everyday words and phrases: "
+            "<em>ANIME</em> (Maine), <em>RAN MADLY</em> (Maryland), <em>SAW NOTHING</em> (Washington), and <em>TAXES</em> (Texas)."
+        ),
+    },
+    "1271": {
+        "trap_name": 'Row-1 "WASHINGTON SCRAMBLE & CIVIC" decoy trap',
+        "purple_title": "STATE ANAGRAMS",
+        "decoy_subtitle": 'the playful <strong>"WASHINGTON SCRAMBLE &amp; KITCHEN"</strong> decoy overlaps',
+        "red_herring_advisory": (
+            "Look across Row 1: <em>WASHINGTON</em> sits right beside <em>SCRAMBLE</em> and <em>SAW NOTHING</em>—and scrambling the ten letters of "
+            "<em>WASHINGTON</em> literally spells <em>SAW NOTHING</em>! Meanwhile, <em>CHOW</em> and <em>PIT</em> tempt a BBQ/food group with "
+            "<em>SCRAMBLE, FRY, and BOIL</em>, and <em>WASHINGTON + EAGLE + TAXES</em> tease a U.S. government theme! In reality, <em>DEVIL</em> joins "
+            "Yellow (Ways to Prepare an Egg), <em>CHOW</em> and <em>PIT</em> are informal dogs (Green), <em>WASHINGTON</em> is on the $1 bill (Blue), and <em>TAXES</em> unscrambles to Texas (Purple)!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category scrambles four U.S. state names into everyday words and phrases: "
+            "<em>ANIME</em> (Maine), <em>RAN MADLY</em> (Maryland), <em>SAW NOTHING</em> (Washington), and <em>TAXES</em> (Texas)."
+        ),
+    },
     "2026-12-02": {
         "trap_name": 'Row-1 "SILENCE OF THE LAMBS" rainbow trap',
         "purple_title": "STARTING WITH PIECES OF LAND",

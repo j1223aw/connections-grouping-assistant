@@ -7,6 +7,119 @@ from typing import Dict, Any
 
 # High-quality curated lexicon for today's & recent puzzles
 BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
+    # 2026-12-03 (Puzzle #1271)
+    "BOIL": {
+        "ipa": "bɔɪl",
+        "pos": "verb",
+        "definition": "To cook an egg in its shell by submerging it in bubbling hot water until soft- or hard-set.",
+        "etymology": "From Old French boillir, from Latin bullīre ('to bubble, seethe'), from bulla ('bubble').",
+        "sentence": "For a quick weekday breakfast, bring a small pot of water to a gentle simmer and boil two eggs for seven minutes."
+    },
+    "DEVIL": {
+        "ipa": "ˈdɛv.əl",
+        "pos": "verb",
+        "definition": "To prepare halved hard-boiled eggs by mashing the yolks with mustard, mayonnaise, and paprika.",
+        "etymology": "18th-century British culinary verb derived from noun devil, originally describing dishes seasoned lively with mustard, cayenne, or pepper.",
+        "sentence": "Every summer picnic, our neighbors devil a dozen eggs with Dijon mustard and smoked paprika."
+    },
+    "FRY": {
+        "ipa": "fraɪ",
+        "pos": "verb",
+        "definition": "To cook a cracked egg in butter or oil in a hot skillet—sunny-side up or over easy.",
+        "etymology": "From Old French frire, from Latin frīgere ('to roast or cook in fat').",
+        "sentence": "Melt a pat of butter in the cast-iron skillet to fry an egg with lacy golden edges."
+    },
+    "SCRAMBLE": {
+        "ipa": "ˈskræm.bəl",
+        "pos": "verb",
+        "definition": "To beat egg whites and yolks together and stir gently in a warm pan until soft curds form.",
+        "etymology": "Late-16th-century English verb ('to clamber or mix hastily'); culinary sense 'scrambled eggs' was established in American cookbooks by the 1860s.",
+        "sentence": "Whisk a splash of milk into the bowl before you scramble the eggs over low heat."
+    },
+    "CHOW": {
+        "ipa": "tʃaʊ",
+        "pos": "noun",
+        "definition": "Informal shorthand for a Chow Chow, the sturdy lion-maned dog breed originating in northern China.",
+        "etymology": "Shortened from Chow Chow (late 19th-century Canton trade pidgin term applied to curiosities and dogs aboard clipper ships).",
+        "sentence": "Though 'chow' also means dinner, at the dog park a fluffy cinnamon-coated chow trotted happily beside its owner."
+    },
+    "DOODLE": {
+        "ipa": "ˈduː.dəl",
+        "pos": "noun",
+        "definition": "Informal catch-all nickname for popular poodle crossbreeds such as Goldendoodles, Labradoodles, and Bernedoodles.",
+        "etymology": "Clipped from Labradoodle (coined in 1989 by Australian breeder Wally Conron blending Labrador + Poodle).",
+        "sentence": "Curly-coated and friendly, our neighbor's energetic golden doodle greets everyone on the morning walk."
+    },
+    "LAB": {
+        "ipa": "læb",
+        "pos": "noun",
+        "definition": "Affectionate everyday clipping for a Labrador Retriever, one of the world's most popular family and service dog breeds.",
+        "etymology": "20th-century shortening of Labrador Retriever, bred from St. John's water dogs in Newfoundland and named after the Labrador Sea.",
+        "sentence": "Their yellow lab bounded across the lawn with a tennis ball tucked proudly in his jaws."
+    },
+    "PIT": {
+        "ipa": "pɪt",
+        "pos": "noun",
+        "definition": "Informal shorthand for an American Pit Bull Terrier or pit-bull-type dog.",
+        "etymology": "Clipped from pit bull (19th-century Anglo-American terrier lineage).",
+        "sentence": "Curled up in a sunny patch on the living-room rug, the sweet rescue pit wagged his tail in his sleep."
+    },
+    "EAGLE": {
+        "ipa": "ˈiː.ɡəl",
+        "pos": "noun",
+        "definition": "The American bald eagle depicted on the obverse of the Great Seal on the back of a U.S. one-dollar bill.",
+        "etymology": "From Old French aigle, from Latin aquila; adopted as the centerpiece of the Great Seal of the United States in June 1782.",
+        "sentence": "Flip over a U.S. dollar bill to spot the bald eagle clutching an olive branch and thirteen arrows."
+    },
+    "EYE": {
+        "ipa": "aɪ",
+        "pos": "noun",
+        "definition": "The Eye of Providence gleaming inside a radiant triangle atop the unfinished pyramid on the reverse of a U.S. one-dollar bill.",
+        "etymology": "From Old English ēage; proposed by Pierre Eugène du Simitière in 1776 for the Great Seal under the motto Annuit Coeptis.",
+        "sentence": "Above the thirteen-step stone tiers on the back of a dollar bill shines the iconic Eye of Providence."
+    },
+    "PYRAMID": {
+        "ipa": "ˈpɪr.ə.mɪd",
+        "pos": "noun",
+        "definition": "The unfinished thirteen-course stone pyramid engraved on the reverse of the Great Seal on the U.S. one-dollar bill.",
+        "etymology": "Via Latin pyramis from Greek pyramis; designed by William Barton in 1782 to symbolize strength and endurance.",
+        "sentence": "Count the stone courses of the unfinished pyramid on the dollar bill and you'll find thirteen—one for each original state."
+    },
+    "WASHINGTON": {
+        "ipa": "ˈwɑː.ʃɪŋ.tən",
+        "pos": "proper noun",
+        "definition": "First U.S. President George Washington, whose Gilbert Stuart portrait has graced the front of the U.S. one-dollar bill since 1869.",
+        "etymology": "Old English habitational surname from Washington in Tyne and Wear; immortalized on U.S. $1 notes after Gilbert Stuart's 1796 Athenaeum portrait.",
+        "sentence": "Gilbert Stuart's classic portrait of George Washington anchors the center of every U.S. one-dollar bill."
+    },
+    "ANIME": {
+        "ipa": "ˈæn.ɪ.meɪ",
+        "pos": "noun (anagram)",
+        "definition": "Japanese hand-drawn and computer animation; in today's Purple category, its five letters unscramble cleanly into the U.S. state MAINE.",
+        "etymology": "Japanese clipping of animēshon (borrowed from English animation); exact five-letter anagram of Maine (M-A-I-N-E).",
+        "sentence": "Rearrange the five letters of anime—A, N, I, M, E—and you sail straight up the coast to the state of Maine."
+    },
+    "RAN MADLY": {
+        "ipa": "ræn ˈmæd.li",
+        "pos": "verb phrase (anagram)",
+        "definition": "Dashed in frantic haste; in today's Purple category, its eight letters unscramble into the U.S. state MARYLAND.",
+        "etymology": "Two-word English phrase (ran + madly) engineered as an exact 8-letter transpositional anagram of M-A-R-Y-L-A-N-D.",
+        "sentence": "Ignore the space inside 'ran madly' and shuffle all eight letters to spell the Mid-Atlantic state of Maryland."
+    },
+    "SAW NOTHING": {
+        "ipa": "sɔː ˈnʌθ.ɪŋ",
+        "pos": "verb phrase (anagram)",
+        "definition": "Claimed zero visual witness; in today's Purple category, its ten letters unscramble into the U.S. state WASHINGTON.",
+        "etymology": "Classic ten-letter cryptic-crossword anagram of W-A-S-H-I-N-G-T-O-N—placed playfully beside WASHINGTON and SCRAMBLE on Row 1.",
+        "sentence": "Row 1 winks right at us: scramble the ten letters of 'saw nothing' and they reassemble into the state of Washington."
+    },
+    "TAXES": {
+        "ipa": "ˈtæk.sɪz",
+        "pos": "noun (anagram)",
+        "definition": "Mandatory public levies; in today's Purple category, its five letters unscramble cleanly into the Lone Star State, TEXAS.",
+        "etymology": "Plural of tax (from Old French taxer, from Latin taxāre); swapping the E and A turns TAXES into T-E-X-A-S.",
+        "sentence": "Swap the two vowels inside taxes and civic levies transform immediately into the state of Texas."
+    },
     # 2026-12-02 (Puzzle #1270)
     "AGAIN": {
         "ipa": "əˈɡɛn",
@@ -883,13 +996,6 @@ BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
         "etymology": "From Old English wefan ('to weave, interlace'), from Proto-Indo-European *webh-.",
         "sentence": "The artisan's tight herringbone weave gave the kilim rug remarkable strength and geometric texture."
     },
-    "EAGLE": {
-        "ipa": "ˈiː.ɡəl",
-        "pos": "noun",
-        "definition": "A large bird of prey; in today's puzzle wordplay, the dog breed 'BEAGLE' minus its opening letter 'B'.",
-        "etymology": "From Old French aigle, from Latin aquila ('eagle'); paired here with 'beagle' (from Middle English begle).",
-        "sentence": "Add the letter B to the front of 'eagle' and you transform a soaring raptor into a friendly scent hound."
-    },
     "OBERMAN": {
         "ipa": "ˈoʊ.bɚ.mən",
         "pos": "proper noun",
@@ -1229,13 +1335,6 @@ BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
         "etymology": "From Old English ēowu ('female sheep'), from Proto-Germanic awiz; phonetically identical to modern English 'you'.",
         "sentence": "The gentle ewe grazed peacefully in the highland pasture, keeping a protective watch over her twin lambs."
     },
-    "EYE": {
-        "ipa": "aɪ",
-        "pos": "noun",
-        "definition": "The organ of vision in humans and animals; homophone of the first-person singular pronoun 'I'.",
-        "etymology": "From Old English ēage; phonetically identical to the English personal pronoun 'I'.",
-        "sentence": "She had a keen eye for visual balance and composition throughout the entire gallery exhibition."
-    },
     "HEE": {
         "ipa": "hiː",
         "pos": "interjection / noun",
@@ -1306,13 +1405,6 @@ BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
         "definition": "The duration of time a customer must spend in queue before being served or receiving support; a key efficiency KPI.",
         "etymology": "Compound of wait (from Anglo-Norman waitier, 'to watch, guard') and time (Old English tīma); fundamental operational metric.",
         "sentence": "Implementing automated triage helped slash the average support call wait time by over sixty percent."
-    },
-    "DEVIL": {
-        "ipa": "ˈdɛvəl",
-        "pos": "proper noun / noun",
-        "definition": "Major Arcana card XV in the tarot deck, traditionally representing materialism, bondage, shadow self, and temptation.",
-        "etymology": "From Old English dēofol, from Greek diabolos ('slanderer, accuser'); codified in 15th-century Visconti-Sforza tarot decks.",
-        "sentence": "In classic tarot symbolism, the Devil card cautions against entrapment by excessive physical attachments."
     },
     "EMPRESS": {
         "ipa": "ˈɛmprɪs",

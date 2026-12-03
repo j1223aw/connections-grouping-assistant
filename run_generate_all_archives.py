@@ -10,6 +10,11 @@ CACHE_DIR = BASE_DIR / "puzzle_history_cache"
 
 # Curated metadata dictionary for rich decoy & wordplay notes
 METADATA = {
+    "2026-12-03": {
+        "decoy": "the Row-1 <strong>WASHINGTON SCRAMBLE &amp; CIVIC</strong> decoy overlaps",
+        "red_herring": "Row 1 stages a witty cryptic wink by placing <em>WASHINGTON</em> right beside <em>SCRAMBLE</em> and <em>SAW NOTHING</em>, while <em>WASHINGTON, EAGLE, and TAXES</em> tempt a civic theme and <em>CHOW + PIT</em> flirt with food! Reading <em>DEVIL</em> as a culinary verb (Yellow) and <em>CHOW, DOODLE, LAB, and PIT</em> as dog nicknames (Green) unlocks the entire board.",
+        "purple_note": "The Purple category rearranges all the letters of four tiles into U.S. states: <em>ANIME</em> (Maine), <em>RAN MADLY</em> (Maryland), <em>SAW NOTHING</em> (Washington), and <em>TAXES</em> (Texas)."
+    },
     "2026-12-02": {
         "decoy": "the Row-1 <strong>SILENCE OF THE LAMBS</strong> 4-color Rainbow Herring",
         "red_herring": "Right across Row 1, <em>LOTION, BASKET, HOSE, and AGAIN</em> echo the famous thriller quote in exact sequence while spanning all four color tiers—and <em>TRACTOR</em> sits beside <em>SHED</em> to tempt a backyard overlap! Splitting Row 1 into Yellow (<em>AGAIN</em>), Green (<em>HOSE</em>), Blue (<em>BASKET</em>), and Purple (<em>LOTION</em>) unlocks the entire grid.",

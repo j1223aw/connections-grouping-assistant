@@ -1,16 +1,16 @@
 {
-  "puzzle_id": "1270",
-  "date": "2026-12-02",
-  "generated_at": "2026-12-02T00:27:11.253742",
+  "puzzle_id": "1271",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T00:58:03.590748",
   "channels": {
     "reddit": {
       "file": "reddit_dispatch.txt",
-      "char_count": 891,
+      "char_count": 893,
       "loopback": "Profile bio link / Zero-link body"
     },
     "twitter_x": {
       "file": "twitter_thread.txt",
-      "char_count": 1208,
+      "char_count": 1221,
       "loopback": "https://connectionsassistant.com/"
     },
     "facebook": {
@@ -20,12 +20,12 @@
     },
     "threads_bluesky": {
       "file": "threads_bluesky_post.txt",
-      "char_count": 455,
+      "char_count": 468,
       "loopback": "https://connectionsassistant.com/"
     },
     "tiktok_instagram": {
       "file": "tiktok_ig_caption.txt",
-      "char_count": 491,
+      "char_count": 504,
       "loopback": "Bio link"
     },
     "family_sms_discord": {

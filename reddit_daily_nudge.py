@@ -28,6 +28,21 @@ ATTRIBUTION_DISCLOSURE = (
 )
 
 KNOWN_TRAPS = {
+    "1271": (
+        "Watch out for the cheeky Row-1 cryptic wink (WASHINGTON + SCRAMBLE + SAW NOTHING), the civic bait across WASHINGTON/EAGLE/TAXES, "
+        "and CHOW + PIT lurking near the cooking verbs! DEVIL is an egg-prep verb (Yellow), CHOW and PIT are informal dogs (Green), "
+        "WASHINGTON belongs to the $1 bill (Blue), and TAXES + SAW NOTHING belong in Purple!"
+    ),
+    "1389": (
+        "Watch out for the cheeky Row-1 cryptic wink (WASHINGTON + SCRAMBLE + SAW NOTHING), the civic bait across WASHINGTON/EAGLE/TAXES, "
+        "and CHOW + PIT lurking near the cooking verbs! DEVIL is an egg-prep verb (Yellow), CHOW and PIT are informal dogs (Green), "
+        "WASHINGTON belongs to the $1 bill (Blue), and TAXES + SAW NOTHING belong in Purple!"
+    ),
+    "2026-12-03": (
+        "Watch out for the cheeky Row-1 cryptic wink (WASHINGTON + SCRAMBLE + SAW NOTHING), the civic bait across WASHINGTON/EAGLE/TAXES, "
+        "and CHOW + PIT lurking near the cooking verbs! DEVIL is an egg-prep verb (Yellow), CHOW and PIT are informal dogs (Green), "
+        "WASHINGTON belongs to the $1 bill (Blue), and TAXES + SAW NOTHING belong in Purple!"
+    ),
     "1270": (
         "Watch out for the cheeky Row-1 'Silence of the Lambs' 4-color Rainbow Herring across LOTION, BASKET, HOSE, and AGAIN—plus "
         "TRACTOR sitting right beside SHED to bait a yard/farm overlap! AGAIN is Yellow, HOSE is Green, BASKET joins BALLOON/BURNER/SANDBAGS in Blue, "
@@ -419,6 +434,24 @@ KNOWN_TRAPS = {
 }
 
 CURATED_HINTS = {
+    "1271": {
+        0: "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
+        1: "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",
+        2: "Pull a crisp $1 note from your wallet and inspect the portrait on the front plus the Great Seal symbols on the back.",
+        3: "Shuffle every letter inside each tile (ignoring spaces) to spell four U.S. states.",
+    },
+    "1389": {
+        0: "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
+        1: "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",
+        2: "Pull a crisp $1 note from your wallet and inspect the portrait on the front plus the Great Seal symbols on the back.",
+        3: "Shuffle every letter inside each tile (ignoring spaces) to spell four U.S. states.",
+    },
+    "2026-12-03": {
+        0: "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
+        1: "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",
+        2: "Pull a crisp $1 note from your wallet and inspect the portrait on the front plus the Great Seal symbols on the back.",
+        3: "Shuffle every letter inside each tile (ignoring spaces) to spell four U.S. states.",
+    },
     "1270": {
         0: "Adverbs and phrases a conductor calls out when asking everyone to repeat from the start.",
         1: "Relaxing fixtures, storage, and watering gear you would spot in a residential backyard.",

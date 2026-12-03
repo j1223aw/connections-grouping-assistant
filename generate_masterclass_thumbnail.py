@@ -11,6 +11,11 @@ THUMBNAIL_PATH = OUTPUT_DIR / "today_deep_dive_thumbnail.png"
 PUZZLE_FILE = ROOT_DIR / "daily_puzzle.json"
 
 TRAPS_BY_DATE = {
+    "2026-12-03": {
+        "title": 'The Row-1 "WASHINGTON SCRAMBLE" Trap',
+        "subtitle": "WASHINGTON sits beside SCRAMBLE & SAW NOTHING, while CHOW, PIT & TAXES bait food and civic overlaps:",
+        "words": ["WASHINGTON", "SCRAMBLE", "SAW NOTHING", "TAXES"],
+    },
     "2026-12-02": {
         "title": 'The Row-1 "SILENCE OF THE LAMBS" Trap',
         "subtitle": "LOTION, BASKET, HOSE & AGAIN quote the famous thriller across Row 1, yet span all 4 color tiers:",

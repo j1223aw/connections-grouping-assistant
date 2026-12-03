@@ -3,6 +3,87 @@ from pathlib import Path
 from datetime import datetime
 
 INDEX_HINTS = {
+    "1271": {
+        "difficulty": "3.8 / 5 (Row-1 Cryptic Anagram Wink & POS Disguises)",
+        "dynamic": "Enjoy Row 1's clever cryptic wink—scrambling the letters of WASHINGTON gives SAW NOTHING right beside SCRAMBLE! Also watch out for CHOW & PIT near the cooking verbs and TAXES near WASHINGTON & EAGLE.",
+        "nudges": [
+            "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
+            "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",
+            "Pull a crisp $1 note from your wallet and inspect the portrait on the front plus the Great Seal symbols on the back.",
+            "Shuffle every letter inside each tile (ignoring spaces) to spell four U.S. states."
+        ],
+        "category_hints": {
+            "yellow": "Four culinary verbs you can perform on an egg (including a tangy picnic favorite!).",
+            "green": "Affectionate shorthand names for four beloved canine breeds and crossbreeds.",
+            "blue": "Iconic engravings printed on the front and back of U.S. one-dollar currency.",
+            "purple": "Treat all four tiles as letter scrambles that rearrange into states from New England to the Southwest."
+        },
+        "trap": {
+            "title": "WASHINGTON SCRAMBLE, BBQ & CIVIC OVERLAPS",
+            "body": "<strong>WASHINGTON, EAGLE, and TAXES</strong> tempt a U.S. civic/IRS theme, while <strong>CHOW and PIT</strong> flirt with cooking alongside <strong>SCRAMBLE, FRY, and BOIL</strong>, and <strong>DOODLE + ANIME</strong> tease drawing styles! Spotting <strong>DEVIL</strong> as an egg verb and <strong>CHOW, DOODLE, LAB, and PIT</strong> as dog nicknames clears the whole board.",
+            "bullets": [
+                "<strong>BOIL, DEVIL, FRY, SCRAMBLE</strong> belong to Yellow (Ways to Prepare an Egg).",
+                "<strong>CHOW, DOODLE, LAB, PIT</strong> belong to Green (Kinds of Dogs, Informally).",
+                "<strong>EAGLE, EYE, PYRAMID, WASHINGTON</strong> belong to Blue (Seen on a U.S. Dollar Bill).",
+                "<strong>ANIME, RAN MADLY, SAW NOTHING, TAXES</strong> belong to Purple (State Anagrams)."
+            ],
+            "warning": "Hold off on grouping TAXES with WASHINGTON and EAGLE—rearrange the letters of TAXES first!"
+        }
+    },
+    "1389": {
+        "difficulty": "3.8 / 5 (Row-1 Cryptic Anagram Wink & POS Disguises)",
+        "dynamic": "Enjoy Row 1's clever cryptic wink—scrambling the letters of WASHINGTON gives SAW NOTHING right beside SCRAMBLE! Also watch out for CHOW & PIT near the cooking verbs and TAXES near WASHINGTON & EAGLE.",
+        "nudges": [
+            "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
+            "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",
+            "Pull a crisp $1 note from your wallet and inspect the portrait on the front plus the Great Seal symbols on the back.",
+            "Shuffle every letter inside each tile (ignoring spaces) to spell four U.S. states."
+        ],
+        "category_hints": {
+            "yellow": "Four culinary verbs you can perform on an egg (including a tangy picnic favorite!).",
+            "green": "Affectionate shorthand names for four beloved canine breeds and crossbreeds.",
+            "blue": "Iconic engravings printed on the front and back of U.S. one-dollar currency.",
+            "purple": "Treat all four tiles as letter scrambles that rearrange into states from New England to the Southwest."
+        },
+        "trap": {
+            "title": "WASHINGTON SCRAMBLE, BBQ & CIVIC OVERLAPS",
+            "body": "<strong>WASHINGTON, EAGLE, and TAXES</strong> tempt a U.S. civic/IRS theme, while <strong>CHOW and PIT</strong> flirt with cooking alongside <strong>SCRAMBLE, FRY, and BOIL</strong>, and <strong>DOODLE + ANIME</strong> tease drawing styles! Spotting <strong>DEVIL</strong> as an egg verb and <strong>CHOW, DOODLE, LAB, and PIT</strong> as dog nicknames clears the whole board.",
+            "bullets": [
+                "<strong>BOIL, DEVIL, FRY, SCRAMBLE</strong> belong to Yellow (Ways to Prepare an Egg).",
+                "<strong>CHOW, DOODLE, LAB, PIT</strong> belong to Green (Kinds of Dogs, Informally).",
+                "<strong>EAGLE, EYE, PYRAMID, WASHINGTON</strong> belong to Blue (Seen on a U.S. Dollar Bill).",
+                "<strong>ANIME, RAN MADLY, SAW NOTHING, TAXES</strong> belong to Purple (State Anagrams)."
+            ],
+            "warning": "Hold off on grouping TAXES with WASHINGTON and EAGLE—rearrange the letters of TAXES first!"
+        }
+    },
+    "2026-12-03": {
+        "difficulty": "3.8 / 5 (Row-1 Cryptic Anagram Wink & POS Disguises)",
+        "dynamic": "Enjoy Row 1's clever cryptic wink—scrambling the letters of WASHINGTON gives SAW NOTHING right beside SCRAMBLE! Also watch out for CHOW & PIT near the cooking verbs and TAXES near WASHINGTON & EAGLE.",
+        "nudges": [
+            "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
+            "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",
+            "Pull a crisp $1 note from your wallet and inspect the portrait on the front plus the Great Seal symbols on the back.",
+            "Shuffle every letter inside each tile (ignoring spaces) to spell four U.S. states."
+        ],
+        "category_hints": {
+            "yellow": "Four culinary verbs you can perform on an egg (including a tangy picnic favorite!).",
+            "green": "Affectionate shorthand names for four beloved canine breeds and crossbreeds.",
+            "blue": "Iconic engravings printed on the front and back of U.S. one-dollar currency.",
+            "purple": "Treat all four tiles as letter scrambles that rearrange into states from New England to the Southwest."
+        },
+        "trap": {
+            "title": "WASHINGTON SCRAMBLE, BBQ & CIVIC OVERLAPS",
+            "body": "<strong>WASHINGTON, EAGLE, and TAXES</strong> tempt a U.S. civic/IRS theme, while <strong>CHOW and PIT</strong> flirt with cooking alongside <strong>SCRAMBLE, FRY, and BOIL</strong>, and <strong>DOODLE + ANIME</strong> tease drawing styles! Spotting <strong>DEVIL</strong> as an egg verb and <strong>CHOW, DOODLE, LAB, and PIT</strong> as dog nicknames clears the whole board.",
+            "bullets": [
+                "<strong>BOIL, DEVIL, FRY, SCRAMBLE</strong> belong to Yellow (Ways to Prepare an Egg).",
+                "<strong>CHOW, DOODLE, LAB, PIT</strong> belong to Green (Kinds of Dogs, Informally).",
+                "<strong>EAGLE, EYE, PYRAMID, WASHINGTON</strong> belong to Blue (Seen on a U.S. Dollar Bill).",
+                "<strong>ANIME, RAN MADLY, SAW NOTHING, TAXES</strong> belong to Purple (State Anagrams)."
+            ],
+            "warning": "Hold off on grouping TAXES with WASHINGTON and EAGLE—rearrange the letters of TAXES first!"
+        }
+    },
     "1270": {
         "difficulty": "3.7 / 5 (Row-1 Movie Quote Rainbow Herring)",
         "dynamic": "Smile at Row 1's playful 'Silence of the Lambs' lineup (LOTION, BASKET, HOSE, AGAIN)—it's a classic 4-color Rainbow Herring, and TRACTOR isn't grouped with the backyard items!",
