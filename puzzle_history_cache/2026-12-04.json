@@ -1,0 +1,70 @@
+{
+  "id": 1272,
+  "api_id": 1386,
+  "puzzle_number": 1272,
+  "date": "2026-12-04",
+  "starting_board": [
+    "THROWN",
+    "RANK",
+    "CAST",
+    "RATING",
+    "ORDER",
+    "LIEU",
+    "RIPE",
+    "CLASS",
+    "JAWN",
+    "FUNKY",
+    "FAMILY",
+    "RUNTIME",
+    "FOUL",
+    "SYNOPSIS",
+    "CANNES",
+    "KINGDOM"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "STINKY",
+      "words": [
+        "FOUL",
+        "FUNKY",
+        "RANK",
+        "RIPE"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "MOVIE LISTING INFO",
+      "words": [
+        "CAST",
+        "RATING",
+        "RUNTIME",
+        "SYNOPSIS"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "TAXONOMIC RANKS",
+      "words": [
+        "CLASS",
+        "FAMILY",
+        "KINGDOM",
+        "ORDER"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "HOMOPHONES OF SLANG FOR TOILET",
+      "words": [
+        "CANNES",
+        "JAWN",
+        "LIEU",
+        "THROWN"
+      ]
+    }
+  ]
+}

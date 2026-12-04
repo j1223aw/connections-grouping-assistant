@@ -248,6 +248,10 @@ CURATED_FAMILY_GREETINGS: dict[str, str] = {
 }
 
 CURATED_AFFIRMATIONS: dict[str, str] = {
+    "2026-12-04": (
+        "Staying sharp comes from tuning your ear to the playful echoes beneath first impressions—"
+        "may you bring natural order, good humor, and fresh clarity to every moment of your Friday."
+    ),
     "2026-12-03": (
         "Staying sharp is the quiet art of unscrambling busy moments until a clear picture emerges—"
         "may you bring keen perspective, playful curiosity, and warm energy to everything on your plate today."

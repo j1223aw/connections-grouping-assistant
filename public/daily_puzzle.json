@@ -1,69 +1,69 @@
 {
-  "id": 1271,
-  "api_id": 1389,
-  "puzzle_number": 1271,
-  "date": "2026-12-03",
+  "id": 1272,
+  "api_id": 1386,
+  "puzzle_number": 1272,
+  "date": "2026-12-04",
   "starting_board": [
-    "WASHINGTON",
-    "SCRAMBLE",
-    "SAW NOTHING",
-    "RAN MADLY",
-    "DOODLE",
-    "ANIME",
-    "EYE",
-    "FRY",
-    "PYRAMID",
-    "TAXES",
-    "DEVIL",
-    "PIT",
-    "CHOW",
-    "BOIL",
-    "EAGLE",
-    "LAB"
+    "THROWN",
+    "RANK",
+    "CAST",
+    "RATING",
+    "ORDER",
+    "LIEU",
+    "RIPE",
+    "CLASS",
+    "JAWN",
+    "FUNKY",
+    "FAMILY",
+    "RUNTIME",
+    "FOUL",
+    "SYNOPSIS",
+    "CANNES",
+    "KINGDOM"
   ],
   "categories": [
     {
       "tier": "Yellow",
       "level": 0,
-      "title": "WAYS TO PREPARE AN EGG",
+      "title": "STINKY",
       "words": [
-        "BOIL",
-        "DEVIL",
-        "FRY",
-        "SCRAMBLE"
+        "FOUL",
+        "FUNKY",
+        "RANK",
+        "RIPE"
       ]
     },
     {
       "tier": "Green",
       "level": 1,
-      "title": "KINDS OF DOGS, INFORMALLY",
+      "title": "MOVIE LISTING INFO",
       "words": [
-        "CHOW",
-        "DOODLE",
-        "LAB",
-        "PIT"
+        "CAST",
+        "RATING",
+        "RUNTIME",
+        "SYNOPSIS"
       ]
     },
     {
       "tier": "Blue",
       "level": 2,
-      "title": "SEEN ON A U.S. DOLLAR BILL",
+      "title": "TAXONOMIC RANKS",
       "words": [
-        "EAGLE",
-        "EYE",
-        "PYRAMID",
-        "WASHINGTON"
+        "CLASS",
+        "FAMILY",
+        "KINGDOM",
+        "ORDER"
       ]
     },
     {
       "tier": "Purple",
       "level": 3,
-      "title": "STATE ANAGRAMS",
+      "title": "HOMOPHONES OF SLANG FOR TOILET",
       "words": [
-        "ANIME",
-        "RAN MADLY",
-        "SAW NOTHING",
-        "TAXES"
+        "CANNES",
+        "JAWN",
+        "LIEU",
+        "THROWN"
       ]
     }
   ]

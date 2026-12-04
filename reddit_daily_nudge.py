@@ -28,6 +28,21 @@ ATTRIBUTION_DISCLOSURE = (
 )
 
 KNOWN_TRAPS = {
+    "1272": (
+        "Watch out for TWO 5-word overlaps today: CANNES lurking beside the Movie Listing terms (CAST, RATING, RUNTIME, SYNOPSIS) "
+        "and RANK sitting right above ORDER near CLASS, FAMILY, and KINGDOM! RANK means pungent in Stinky (Yellow), while CANNES ('can') "
+        "joins JAWN, LIEU, and THROWN as sound-alikes in Purple!"
+    ),
+    "1386": (
+        "Watch out for TWO 5-word overlaps today: CANNES lurking beside the Movie Listing terms (CAST, RATING, RUNTIME, SYNOPSIS) "
+        "and RANK sitting right above ORDER near CLASS, FAMILY, and KINGDOM! RANK means pungent in Stinky (Yellow), while CANNES ('can') "
+        "joins JAWN, LIEU, and THROWN as sound-alikes in Purple!"
+    ),
+    "2026-12-04": (
+        "Watch out for TWO 5-word overlaps today: CANNES lurking beside the Movie Listing terms (CAST, RATING, RUNTIME, SYNOPSIS) "
+        "and RANK sitting right above ORDER near CLASS, FAMILY, and KINGDOM! RANK means pungent in Stinky (Yellow), while CANNES ('can') "
+        "joins JAWN, LIEU, and THROWN as sound-alikes in Purple!"
+    ),
     "1271": (
         "Watch out for the cheeky Row-1 cryptic wink (WASHINGTON + SCRAMBLE + SAW NOTHING), the civic bait across WASHINGTON/EAGLE/TAXES, "
         "and CHOW + PIT lurking near the cooking verbs! DEVIL is an egg-prep verb (Yellow), CHOW and PIT are informal dogs (Green), "
@@ -434,6 +449,24 @@ KNOWN_TRAPS = {
 }
 
 CURATED_HINTS = {
+    "1272": {
+        0: "Expressive adjectives describing forgotten gym socks, aged cheese, or anything decidedly pungent.",
+        1: "Helpful capsule details printed on a theater showtime card or streaming screen before you pick a movie.",
+        2: "Classic biology-class tiers on the Linnaean tree of life ('Dear King Philip Came Over For Good Soup').",
+        3: "Read four eclectic words out loud—ignoring spelling—to hear cheeky everyday nicknames for the restroom.",
+    },
+    "1386": {
+        0: "Expressive adjectives describing forgotten gym socks, aged cheese, or anything decidedly pungent.",
+        1: "Helpful capsule details printed on a theater showtime card or streaming screen before you pick a movie.",
+        2: "Classic biology-class tiers on the Linnaean tree of life ('Dear King Philip Came Over For Good Soup').",
+        3: "Read four eclectic words out loud—ignoring spelling—to hear cheeky everyday nicknames for the restroom.",
+    },
+    "2026-12-04": {
+        0: "Expressive adjectives describing forgotten gym socks, aged cheese, or anything decidedly pungent.",
+        1: "Helpful capsule details printed on a theater showtime card or streaming screen before you pick a movie.",
+        2: "Classic biology-class tiers on the Linnaean tree of life ('Dear King Philip Came Over For Good Soup').",
+        3: "Read four eclectic words out loud—ignoring spelling—to hear cheeky everyday nicknames for the restroom.",
+    },
     "1271": {
         0: "Classic breakfast-skillet and picnic-platter verbs for cooking or dressing a single kitchen staple.",
         1: "Friendly, clipped everyday nicknames you would hear called out at a neighborhood dog park.",

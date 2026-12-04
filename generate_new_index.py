@@ -3,6 +3,87 @@ from pathlib import Path
 from datetime import datetime
 
 INDEX_HINTS = {
+    "1272": {
+        "difficulty": "3.7 / 5 (Double 5-Word Overlaps & Phonetic Slang)",
+        "dynamic": "Pause on two tempting 5th-tile overlaps: CANNES beside the movie-listing terms (CAST, RATING, RUNTIME, SYNOPSIS) and RANK right above the biology tiers (CLASS, FAMILY, KINGDOM, ORDER)!",
+        "nudges": [
+            "Expressive adjectives describing forgotten gym socks, aged cheese, or anything decidedly pungent.",
+            "Helpful capsule details printed on a theater showtime card or streaming screen before you pick a movie.",
+            "Classic biology-class tiers on the Linnaean tree of life ('Dear King Philip Came Over For Good Soup').",
+            "Read four eclectic words out loud—ignoring spelling—to hear cheeky everyday nicknames for the restroom."
+        ],
+        "category_hints": {
+            "yellow": "Words meaning malodorous, smelly, or strong to the nose.",
+            "green": "Metadata you check on a streaming app to see who stars in a film, what it's about, and how long it runs.",
+            "blue": "Scientific classification levels between Domain and Genus.",
+            "purple": "Sound-alikes for four informal washroom nicknames ('can', 'john', 'loo', and 'throne')."
+        },
+        "trap": {
+            "title": "CANNES CINEMA & RANK TAXONOMY OVERLAPS",
+            "body": "<strong>CANNES</strong> invites a fifth movie link beside <strong>SYNOPSIS and RUNTIME</strong>, while <strong>RANK</strong> sits above <strong>ORDER</strong> to mimic a fifth taxonomic tier (and <strong>THROWN + CAST</strong> tease tossing verbs)! Pairing <strong>RANK</strong> with <strong>FOUL, FUNKY, and RIPE</strong> and reading <strong>CANNES</strong> aloud unlocks every group.",
+            "bullets": [
+                "<strong>FOUL, FUNKY, RANK, RIPE</strong> belong to Yellow (Stinky).",
+                "<strong>CAST, RATING, RUNTIME, SYNOPSIS</strong> belong to Green (Movie Listing Info).",
+                "<strong>CLASS, FAMILY, KINGDOM, ORDER</strong> belong to Blue (Taxonomic Ranks).",
+                "<strong>CANNES, JAWN, LIEU, THROWN</strong> belong to Purple (Homophones of Slang for Toilet)."
+            ],
+            "warning": "Keep RANK out of the biology tiers and CANNES out of the movie listing—test sound-alikes aloud!"
+        }
+    },
+    "1386": {
+        "difficulty": "3.7 / 5 (Double 5-Word Overlaps & Phonetic Slang)",
+        "dynamic": "Pause on two tempting 5th-tile overlaps: CANNES beside the movie-listing terms (CAST, RATING, RUNTIME, SYNOPSIS) and RANK right above the biology tiers (CLASS, FAMILY, KINGDOM, ORDER)!",
+        "nudges": [
+            "Expressive adjectives describing forgotten gym socks, aged cheese, or anything decidedly pungent.",
+            "Helpful capsule details printed on a theater showtime card or streaming screen before you pick a movie.",
+            "Classic biology-class tiers on the Linnaean tree of life ('Dear King Philip Came Over For Good Soup').",
+            "Read four eclectic words out loud—ignoring spelling—to hear cheeky everyday nicknames for the restroom."
+        ],
+        "category_hints": {
+            "yellow": "Words meaning malodorous, smelly, or strong to the nose.",
+            "green": "Metadata you check on a streaming app to see who stars in a film, what it's about, and how long it runs.",
+            "blue": "Scientific classification levels between Domain and Genus.",
+            "purple": "Sound-alikes for four informal washroom nicknames ('can', 'john', 'loo', and 'throne')."
+        },
+        "trap": {
+            "title": "CANNES CINEMA & RANK TAXONOMY OVERLAPS",
+            "body": "<strong>CANNES</strong> invites a fifth movie link beside <strong>SYNOPSIS and RUNTIME</strong>, while <strong>RANK</strong> sits above <strong>ORDER</strong> to mimic a fifth taxonomic tier (and <strong>THROWN + CAST</strong> tease tossing verbs)! Pairing <strong>RANK</strong> with <strong>FOUL, FUNKY, and RIPE</strong> and reading <strong>CANNES</strong> aloud unlocks every group.",
+            "bullets": [
+                "<strong>FOUL, FUNKY, RANK, RIPE</strong> belong to Yellow (Stinky).",
+                "<strong>CAST, RATING, RUNTIME, SYNOPSIS</strong> belong to Green (Movie Listing Info).",
+                "<strong>CLASS, FAMILY, KINGDOM, ORDER</strong> belong to Blue (Taxonomic Ranks).",
+                "<strong>CANNES, JAWN, LIEU, THROWN</strong> belong to Purple (Homophones of Slang for Toilet)."
+            ],
+            "warning": "Keep RANK out of the biology tiers and CANNES out of the movie listing—test sound-alikes aloud!"
+        }
+    },
+    "2026-12-04": {
+        "difficulty": "3.7 / 5 (Double 5-Word Overlaps & Phonetic Slang)",
+        "dynamic": "Pause on two tempting 5th-tile overlaps: CANNES beside the movie-listing terms (CAST, RATING, RUNTIME, SYNOPSIS) and RANK right above the biology tiers (CLASS, FAMILY, KINGDOM, ORDER)!",
+        "nudges": [
+            "Expressive adjectives describing forgotten gym socks, aged cheese, or anything decidedly pungent.",
+            "Helpful capsule details printed on a theater showtime card or streaming screen before you pick a movie.",
+            "Classic biology-class tiers on the Linnaean tree of life ('Dear King Philip Came Over For Good Soup').",
+            "Read four eclectic words out loud—ignoring spelling—to hear cheeky everyday nicknames for the restroom."
+        ],
+        "category_hints": {
+            "yellow": "Words meaning malodorous, smelly, or strong to the nose.",
+            "green": "Metadata you check on a streaming app to see who stars in a film, what it's about, and how long it runs.",
+            "blue": "Scientific classification levels between Domain and Genus.",
+            "purple": "Sound-alikes for four informal washroom nicknames ('can', 'john', 'loo', and 'throne')."
+        },
+        "trap": {
+            "title": "CANNES CINEMA & RANK TAXONOMY OVERLAPS",
+            "body": "<strong>CANNES</strong> invites a fifth movie link beside <strong>SYNOPSIS and RUNTIME</strong>, while <strong>RANK</strong> sits above <strong>ORDER</strong> to mimic a fifth taxonomic tier (and <strong>THROWN + CAST</strong> tease tossing verbs)! Pairing <strong>RANK</strong> with <strong>FOUL, FUNKY, and RIPE</strong> and reading <strong>CANNES</strong> aloud unlocks every group.",
+            "bullets": [
+                "<strong>FOUL, FUNKY, RANK, RIPE</strong> belong to Yellow (Stinky).",
+                "<strong>CAST, RATING, RUNTIME, SYNOPSIS</strong> belong to Green (Movie Listing Info).",
+                "<strong>CLASS, FAMILY, KINGDOM, ORDER</strong> belong to Blue (Taxonomic Ranks).",
+                "<strong>CANNES, JAWN, LIEU, THROWN</strong> belong to Purple (Homophones of Slang for Toilet)."
+            ],
+            "warning": "Keep RANK out of the biology tiers and CANNES out of the movie listing—test sound-alikes aloud!"
+        }
+    },
     "1271": {
         "difficulty": "3.8 / 5 (Row-1 Cryptic Anagram Wink & POS Disguises)",
         "dynamic": "Enjoy Row 1's clever cryptic wink—scrambling the letters of WASHINGTON gives SAW NOTHING right beside SCRAMBLE! Also watch out for CHOW & PIT near the cooking verbs and TAXES near WASHINGTON & EAGLE.",

@@ -42,6 +42,36 @@ BANNER_PAGES = [
 
 # Known curated puzzle metadata for verified breakdowns
 CURATED_PUZZLE_METADATA: Dict[str, Dict[str, str]] = {
+    "2026-12-04": {
+        "trap_name": '5-word "CANNES FILM & TAXONOMY" decoy traps',
+        "purple_title": "HOMOPHONES OF SLANG FOR TOILET",
+        "decoy_subtitle": 'the interlocking <strong>"CANNES CINEMA &amp; RANK HIERARCHY"</strong> decoy traps',
+        "red_herring_advisory": (
+            "Today stages two classic 5-word overlaps! First, <em>CANNES</em> sits right beside <em>SYNOPSIS</em> and beneath <em>RUNTIME</em> to bait a "
+            "five-tile film guess alongside <em>CAST</em> and <em>RATING</em>. Second, <em>RANK</em> sits right above <em>ORDER</em> near <em>CLASS, FAMILY, and KINGDOM</em> "
+            "to tempt a five-word biological hierarchy! In reality, <em>RANK</em> means pungent in Stinky (Yellow), leaving <em>CLASS, FAMILY, KINGDOM, and ORDER</em> "
+            "cleanly for Taxonomic Ranks (Blue), while <em>CANNES</em> ('can') joins <em>JAWN, LIEU, and THROWN</em> in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four words that sound identical out loud to playful slang terms for a toilet: "
+            "<em>CANNES</em> (can), <em>JAWN</em> (john), <em>LIEU</em> (loo), and <em>THROWN</em> (throne)."
+        ),
+    },
+    "1272": {
+        "trap_name": '5-word "CANNES FILM & TAXONOMY" decoy traps',
+        "purple_title": "HOMOPHONES OF SLANG FOR TOILET",
+        "decoy_subtitle": 'the interlocking <strong>"CANNES CINEMA &amp; RANK HIERARCHY"</strong> decoy traps',
+        "red_herring_advisory": (
+            "Today stages two classic 5-word overlaps! First, <em>CANNES</em> sits right beside <em>SYNOPSIS</em> and beneath <em>RUNTIME</em> to bait a "
+            "five-tile film guess alongside <em>CAST</em> and <em>RATING</em>. Second, <em>RANK</em> sits right above <em>ORDER</em> near <em>CLASS, FAMILY, and KINGDOM</em> "
+            "to tempt a five-word biological hierarchy! In reality, <em>RANK</em> means pungent in Stinky (Yellow), leaving <em>CLASS, FAMILY, KINGDOM, and ORDER</em> "
+            "cleanly for Taxonomic Ranks (Blue), while <em>CANNES</em> ('can') joins <em>JAWN, LIEU, and THROWN</em> in Purple!"
+        ),
+        "wordplay_breakdown": (
+            "The Purple category unites four words that sound identical out loud to playful slang terms for a toilet: "
+            "<em>CANNES</em> (can), <em>JAWN</em> (john), <em>LIEU</em> (loo), and <em>THROWN</em> (throne)."
+        ),
+    },
     "2026-12-03": {
         "trap_name": 'Row-1 "WASHINGTON SCRAMBLE & CIVIC" decoy trap',
         "purple_title": "STATE ANAGRAMS",

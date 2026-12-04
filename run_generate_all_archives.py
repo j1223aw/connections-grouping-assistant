@@ -10,6 +10,11 @@ CACHE_DIR = BASE_DIR / "puzzle_history_cache"
 
 # Curated metadata dictionary for rich decoy & wordplay notes
 METADATA = {
+    "2026-12-04": {
+        "decoy": "the double <strong>CANNES CINEMA &amp; RANK TAXONOMY</strong> 5-word traps",
+        "red_herring": "<em>CANNES</em> sits beside <em>SYNOPSIS</em> and <em>RUNTIME</em> to tempt a 5th movie-world tile alongside <em>CAST</em> and <em>RATING</em>, while <em>RANK</em> sits above <em>ORDER</em> to mimic a 5th biological classification tier! Placing <em>RANK</em> in Stinky (Yellow) and reading <em>CANNES</em> aloud ('can') resolves the whole board cleanly.",
+        "purple_note": "The Purple category pairs four words that sound identical out loud to humorous slang terms for a toilet: <em>CANNES</em> (can), <em>JAWN</em> (john), <em>LIEU</em> (loo), and <em>THROWN</em> (throne)."
+    },
     "2026-12-03": {
         "decoy": "the Row-1 <strong>WASHINGTON SCRAMBLE &amp; CIVIC</strong> decoy overlaps",
         "red_herring": "Row 1 stages a witty cryptic wink by placing <em>WASHINGTON</em> right beside <em>SCRAMBLE</em> and <em>SAW NOTHING</em>, while <em>WASHINGTON, EAGLE, and TAXES</em> tempt a civic theme and <em>CHOW + PIT</em> flirt with food! Reading <em>DEVIL</em> as a culinary verb (Yellow) and <em>CHOW, DOODLE, LAB, and PIT</em> as dog nicknames (Green) unlocks the entire board.",

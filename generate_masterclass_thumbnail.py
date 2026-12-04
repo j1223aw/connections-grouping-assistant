@@ -11,6 +11,11 @@ THUMBNAIL_PATH = OUTPUT_DIR / "today_deep_dive_thumbnail.png"
 PUZZLE_FILE = ROOT_DIR / "daily_puzzle.json"
 
 TRAPS_BY_DATE = {
+    "2026-12-04": {
+        "title": 'The 5-Word "CINEMA & HIERARCHY" Traps',
+        "subtitle": "CANNES baits a 5th film tile with CAST & SYNOPSIS, while RANK tempts taxonomy beside ORDER & CLASS:",
+        "words": ["CANNES", "RANK", "THROWN", "CAST"],
+    },
     "2026-12-03": {
         "title": 'The Row-1 "WASHINGTON SCRAMBLE" Trap',
         "subtitle": "WASHINGTON sits beside SCRAMBLE & SAW NOTHING, while CHOW, PIT & TAXES bait food and civic overlaps:",

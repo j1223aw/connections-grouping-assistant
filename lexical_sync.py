@@ -7,6 +7,119 @@ from typing import Dict, Any
 
 # High-quality curated lexicon for today's & recent puzzles
 BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
+    # 2026-12-04 (Puzzle #1272)
+    "FOUL": {
+        "ipa": "faʊl",
+        "pos": "adjective",
+        "definition": "Having a sharply unpleasant, offensive, or fetid odor.",
+        "etymology": "From Old English fūl ('rotten, unclean, offensive to the senses'), from Proto-Germanic *fūlaz.",
+        "sentence": "Leaving wet gym gear zipped inside a duffel bag all weekend guarantees a foul odor by Monday morning."
+    },
+    "FUNKY": {
+        "ipa": "ˈfʌŋ.ki",
+        "pos": "adjective",
+        "definition": "Having a strong, musty, earthy, or pungent smell, such as aged wash-rind cheese.",
+        "etymology": "From 17th-century English funk ('strong smell or stale tobacco smoke'), likely from dialectal French funkier ('to blow smoke').",
+        "sentence": "Aged French cheeses often greet the nose with a delightfully funky aroma before revealing a rich, nutty flavor."
+    },
+    "RANK": {
+        "ipa": "ræŋk",
+        "pos": "adjective",
+        "definition": "Strong-smelling, rancid, or offensively pungent—unrelated to military or biological hierarchy.",
+        "etymology": "From Old English ranc ('proud, strong, overripe, rancid'); sensory sense 'foul-smelling' dates to the 14th century.",
+        "sentence": "Though rank sits right above order to tease a hierarchy link, here it describes the rank smell of stagnant pond water."
+    },
+    "RIPE": {
+        "ipa": "raɪp",
+        "pos": "adjective",
+        "definition": "Colloquially pungent, gamy, or noticeably smelly from age or exertion.",
+        "etymology": "From Old English rīpe ('ready for harvesting, mature'); humorous extended sense 'high-smelling' emerged in the 19th century.",
+        "sentence": "After three days of summer campfire hiking without a shower, everyone's hiking socks were getting decidedly ripe."
+    },
+    "CAST": {
+        "ipa": "kæst",
+        "pos": "noun",
+        "definition": "The ensemble of actors credited in a film, listed alongside showtimes and reviews.",
+        "etymology": "From Old Norse kasta ('to throw'); theatrical sense ('assignment of actors to roles') dates to 1631.",
+        "sentence": "Before picking Friday night's movie, she scanned the listing to see which favorite actors were in the cast."
+    },
+    "RATING": {
+        "ipa": "ˈreɪ.tɪŋ",
+        "pos": "noun",
+        "definition": "The audience-suitability classification (such as PG, PG-13, or R) or critical score displayed on a movie listing.",
+        "etymology": "Verbal noun from rate (from Old French rate, from Latin rata pars 'reckoned share'); MPA film ratings debuted in 1968.",
+        "sentence": "Parents checked the theater listing's PG rating before buying matinee tickets for the whole family."
+    },
+    "RUNTIME": {
+        "ipa": "ˈrʌn.taɪm",
+        "pos": "noun",
+        "definition": "The total duration of a motion picture from opening credits to closing roll, typically listed in hours and minutes.",
+        "etymology": "20th-century compound of run + time denoting exhibition length in cinema schedules and streaming menus.",
+        "sentence": "With a brisk ninety-four-minute runtime, the indie comedy makes an easy, enjoyable weeknight watch."
+    },
+    "SYNOPSIS": {
+        "ipa": "sɪˈnɑːp.sɪs",
+        "pos": "noun",
+        "definition": "A brief spoiler-free plot summary printed on a movie listing or streaming card.",
+        "etymology": "Late Latin synopsis, from Greek synopsis ('a general view at a glance'), from syn- ('together') + opsis ('sight').",
+        "sentence": "Reading the two-sentence synopsis on the theater guide sold us immediately on the mystery thriller."
+    },
+    "CLASS": {
+        "ipa": "klæs",
+        "pos": "noun",
+        "definition": "A major biological taxonomic rank sitting below phylum and above order (such as Mammalia or Aves).",
+        "etymology": "From French classe, from Latin classis ('division, group'); formalized in biological taxonomy by Carl Linnaeus in 1735.",
+        "sentence": "Whales, bats, and humans all belong to the biological class Mammalia."
+    },
+    "FAMILY": {
+        "ipa": "ˈfæm.ə.li",
+        "pos": "noun",
+        "definition": "A biological taxonomic rank sitting below order and above genus (such as Felidae for cats or Rosaceae for roses).",
+        "etymology": "From Latin familia ('household'); introduced into botanical taxonomy by French botanist Pierre Magnol in 1689.",
+        "sentence": "Apples, pears, peaches, and garden roses are all cousins inside the botanical family Rosaceae."
+    },
+    "KINGDOM": {
+        "ipa": "ˈkɪŋ.dəm",
+        "pos": "noun",
+        "definition": "One of the highest broad tiers of biological classification, such as Animalia, Plantae, or Fungi.",
+        "etymology": "From Old English cyningdōm; Linnaeus divided the natural world into kingdoms in his 1735 Systema Naturae.",
+        "sentence": "Mushrooms and yeasts occupy their own distinct biological kingdom, separate from plants and animals."
+    },
+    "ORDER": {
+        "ipa": "ˈɔːr.dɚ",
+        "pos": "noun",
+        "definition": "A biological taxonomic rank sitting below class and above family (such as Carnivora or Primates).",
+        "etymology": "From Old French ordre, from Latin ōrdō ('row, rank, series'); adopted as a formal taxonomic tier by Linnaeus.",
+        "sentence": "Butterflies and moths share the scientific order Lepidoptera, named for their tiny wing scales."
+    },
+    "CANNES": {
+        "ipa": "kæn",
+        "pos": "proper noun (homophone)",
+        "definition": "French Riviera film-festival city whose common American English pronunciation (/kæn/) sounds identical to 'can' (slang for toilet).",
+        "etymology": "From Occitan Canas ('reeds'); placed beside SYNOPSIS as a cinema decoy while homophonically matching 'the can'.",
+        "sentence": "Though Cannes tempts film buffs toward the movie listing group, its spoken American pronunciation sounds just like 'can'."
+    },
+    "JAWN": {
+        "ipa": "dʒɔːn",
+        "pos": "noun (homophone)",
+        "definition": "Versatile Philadelphia regional slang noun referring to any person, place, or thing; sounds identical to 'john' (slang for toilet).",
+        "etymology": "Late-20th-century Philadelphia English evolution of New York City 'joint'; homophone of 'john' (from 17th-century 'Cousin John').",
+        "sentence": "In Philadelphia, 'jawn' can stand in for almost any noun—and spoken aloud, it sounds identical to 'john'."
+    },
+    "LIEU": {
+        "ipa": "luː",
+        "pos": "noun (homophone)",
+        "definition": "Stead or place (used in the phrase 'in lieu of'); pronounced /luː/, identical to British-derived slang 'loo' (toilet).",
+        "etymology": "From Old French lieu ('place'), from Latin locus; exact phonetic twin of 'loo'.",
+        "sentence": "Used in phrases like 'in lieu of flowers,' the word lieu sounds identical out loud to 'loo'."
+    },
+    "THROWN": {
+        "ipa": "θroʊn",
+        "pos": "past participle (homophone)",
+        "definition": "Past participle of throw ('tossed through the air'); exact homophone of 'throne' (humorous slang for a toilet).",
+        "etymology": "From Old English thrāwan ('to twist, hurl'); phonetically identical to royal 'throne' ('the porcelain throne').",
+        "sentence": "Sitting on Row 1 near cast, thrown disguises itself as a tossing verb while sounding identical to 'throne'."
+    },
     # 2026-12-03 (Puzzle #1271)
     "BOIL": {
         "ipa": "bɔɪl",
@@ -1737,13 +1850,6 @@ BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
         "definition": "A toxic chemical liquid secreted by animals and injected via sting or bite; the defensive peptide payload in bee stings.",
         "etymology": "From Old French venim, from Latin venenum ('poison, potion, magical charm'), related to Venus ('desire, love').",
         "sentence": "Apitherapy researchers study bee venom peptides like melittin for their unique anti-inflammatory properties."
-    },
-    "CANNES": {
-        "ipa": "kæn, kɑːn",
-        "pos": "proper noun",
-        "definition": "A glamorous resort city on the French Riviera in southern France, world-famous for its annual international film festival.",
-        "etymology": "From Ligurian/Occitan Canas, named after the dense beds of coastal reeds (Latin canna) that bordered the bay.",
-        "sentence": "Filmmakers and movie stars from across the globe gather in Cannes every May along the Boulevard de la Croisette."
     },
     "DIJON": {
         "ipa": "diːˈʒɒ̃, diːˈʒɒn",
