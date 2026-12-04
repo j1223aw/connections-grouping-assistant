@@ -2468,6 +2468,40 @@ BUILTIN_LEXICON: Dict[str, Dict[str, str]] = {
 }
 
 
+def _merge_auto_staged_lexicon() -> None:
+    """Merge 100% local Ollama auto-staged entries from curated_daily_metadata.json into BUILTIN_LEXICON."""
+    root = Path(__file__).resolve().parent
+    meta_file = root / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        puzzles = store.get("puzzles", {})
+        if not isinstance(puzzles, dict):
+            return
+        active_date = ""
+        dp = root / "daily_puzzle.json"
+        if dp.exists():
+            try:
+                active_date = str(json.loads(dp.read_text(encoding="utf-8")).get("date", "")).strip()
+            except Exception:
+                pass
+        ordered_dates = sorted(k for k in puzzles.keys() if k != active_date)
+        if active_date and active_date in puzzles:
+            ordered_dates.append(active_date)
+        for dt_key in ordered_dates:
+            lex = puzzles.get(dt_key, {}).get("lexicon", {})
+            if isinstance(lex, dict):
+                for w, entry in lex.items():
+                    if isinstance(entry, dict) and (dt_key == active_date or str(w).upper() not in BUILTIN_LEXICON):
+                        BUILTIN_LEXICON[str(w).upper()] = entry
+    except Exception:
+        pass
+
+
+_merge_auto_staged_lexicon()
+
+
 def _fetch_dictionary_entry(word: str) -> Dict[str, str]:
     """Query free dictionaryapi.dev for authentic definition, IPA, POS, and example sentence."""
     clean_w = word.strip().lower()

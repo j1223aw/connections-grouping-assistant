@@ -1189,6 +1189,28 @@ INDEX_HINTS = {
     }
 }
 
+
+def _merge_auto_staged_index_hints() -> None:
+    meta_file = Path(__file__).resolve().parent / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        for dt_key, rec in store.get("puzzles", {}).items():
+            ih = rec.get("index_hints")
+            if isinstance(ih, dict):
+                INDEX_HINTS.setdefault(dt_key, ih)
+                if rec.get("puzzle_number") is not None:
+                    INDEX_HINTS.setdefault(str(rec["puzzle_number"]), ih)
+                if rec.get("api_id") is not None:
+                    INDEX_HINTS.setdefault(str(rec["api_id"]), ih)
+    except Exception:
+        pass
+
+
+_merge_auto_staged_index_hints()
+
+
 def generate_index_html(puzzle_file="daily_puzzle.json", output_file="public/index.html"):
     p_path = Path(puzzle_file)
     if not p_path.exists():

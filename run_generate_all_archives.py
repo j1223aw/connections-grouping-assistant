@@ -137,6 +137,23 @@ METADATA = {
     }
 }
 
+
+def _merge_auto_staged_archive_meta() -> None:
+    meta_file = BASE_DIR / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        for dt_key, rec in store.get("puzzles", {}).items():
+            am = rec.get("archive_meta")
+            if isinstance(am, dict):
+                METADATA.setdefault(dt_key, am)
+    except Exception:
+        pass
+
+
+_merge_auto_staged_archive_meta()
+
 # Known video short IDs for past breakdowns
 VIDEO_EMBEDS = {
     "2026-11-13": "JXqKaB4AFpQ",

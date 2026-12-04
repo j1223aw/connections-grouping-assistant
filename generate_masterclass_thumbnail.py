@@ -129,6 +129,23 @@ TRAPS_BY_DATE = {
 }
 
 
+def _merge_auto_staged_traps() -> None:
+    meta_file = ROOT_DIR / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        for dt_key, rec in store.get("puzzles", {}).items():
+            trap = rec.get("thumbnail_trap")
+            if isinstance(trap, dict) and dt_key not in TRAPS_BY_DATE:
+                TRAPS_BY_DATE[dt_key] = trap
+    except Exception:
+        pass
+
+
+_merge_auto_staged_traps()
+
+
 def build_thumbnail_html(data: dict) -> str:
     pdate = data.get("date", "2026-11-13")
     pid = data.get("id", data.get("puzzle_number", "1251"))

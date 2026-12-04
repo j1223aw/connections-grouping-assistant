@@ -1047,6 +1047,25 @@ CURATED_PUZZLE_METADATA: Dict[str, Dict[str, str]] = {
 }
 
 
+def _merge_auto_staged_web_meta() -> None:
+    meta_file = Path(__file__).resolve().parent / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        for dt_key, rec in store.get("puzzles", {}).items():
+            wm = rec.get("web_meta")
+            if isinstance(wm, dict):
+                CURATED_PUZZLE_METADATA.setdefault(dt_key, wm)
+                if rec.get("puzzle_number") is not None:
+                    CURATED_PUZZLE_METADATA.setdefault(str(rec["puzzle_number"]), wm)
+    except Exception:
+        pass
+
+
+_merge_auto_staged_web_meta()
+
+
 def load_daily_puzzle(puzzle_path: Path) -> Dict[str, Any]:
     """Load and validate daily_puzzle.json."""
     if not puzzle_path.exists():

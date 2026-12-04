@@ -836,6 +836,34 @@ CURATED_HINTS = {
 }
 
 
+def _merge_auto_staged_reddit_meta() -> None:
+    meta_file = Path(__file__).resolve().parent / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        for dt_key, rec in store.get("puzzles", {}).items():
+            keys = [dt_key]
+            if rec.get("puzzle_number") is not None:
+                keys.append(str(rec["puzzle_number"]))
+            if rec.get("api_id") is not None:
+                keys.append(str(rec["api_id"]))
+            trap_txt = rec.get("reddit_trap")
+            if isinstance(trap_txt, str) and trap_txt.strip():
+                for k in keys:
+                    KNOWN_TRAPS.setdefault(k, trap_txt)
+            rh = rec.get("reddit_hints")
+            if isinstance(rh, dict):
+                parsed_hints = {int(hk): str(hv) for hk, hv in rh.items()}
+                for k in keys:
+                    CURATED_HINTS.setdefault(k, parsed_hints)
+    except Exception:
+        pass
+
+
+_merge_auto_staged_reddit_meta()
+
+
 def copy_to_clipboard_clean(text: str) -> None:
     """Copies text to the Windows clipboard as CF_UNICODETEXT using 64-bit ctypes."""
     CF_UNICODETEXT = 13

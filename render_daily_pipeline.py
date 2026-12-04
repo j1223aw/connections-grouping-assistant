@@ -36,8 +36,20 @@ def step_fetch_puzzle(target_date: str | None = None) -> Path:
     from fetch_daily_puzzle import fetch_and_save_daily_puzzle, get_current_ny_date
     date_to_fetch = target_date or get_current_ny_date()
     puzzle_path = fetch_and_save_daily_puzzle(date_to_fetch, PUZZLE_FILE)
+    try:
+        from auto_stage_daily import sync_puzzle_copies
+        pdata = json.loads(puzzle_path.read_text(encoding="utf-8"))
+        sync_puzzle_copies(pdata, puzzle_path)
+    except Exception as exc:
+        print(f"[!] Warning syncing daily_puzzle copies: {exc}")
     print(f"[✓] Daily puzzle ingested for {date_to_fetch} -> {puzzle_path.name}")
     return puzzle_path
+
+
+def step_auto_stage(puzzle_path: Path, force: bool = False):
+    log_banner("Step 1b: Auto-Staging Curated Metadata (100% Local Ollama)")
+    from auto_stage_daily import auto_stage_for_puzzle
+    auto_stage_for_puzzle(puzzle_path=puzzle_path, force=force, print_summary=True)
 
 
 def step_reddit_nudge(puzzle_path: Path):
@@ -315,12 +327,19 @@ async def run_pipeline(
     short_id: str | None = None,
     skip_renders: bool = False,
     generate_evergreen: bool = True,
+    force_stage: bool = False,
 ):
     start_time = time.time()
     log_banner("Connections Assistant — 2-Video Midnight Drop Pipeline Initiated")
 
     # 1. Fetch Puzzle
     puzzle_path = step_fetch_puzzle(target_date)
+
+    # 1b. Auto-Stage Curated Metadata via Local Ollama (if not already curated)
+    try:
+        step_auto_stage(puzzle_path, force=force_stage)
+    except Exception as e:
+        print(f"[!] Auto-stage warning (continuing with available metadata): {e}")
 
     # 2. Reddit Dispatch
     try:
@@ -383,6 +402,7 @@ def main():
     parser.add_argument("--short-id", default=None, help="YouTube Short ID to embed in breakdowns.html (e.g. TF_eBP_eN20)")
     parser.add_argument("--upload", action="store_true", help="Upload Drop 1 & Drop 2 via YouTube API (default: False, manual upload)")
     parser.add_argument("--skip-renders", action="store_true", help="Skip video re-rendering (useful for metadata/web sync)")
+    parser.add_argument("--force-stage", action="store_true", help="Force re-running local Ollama metadata auto-staging")
     parser.add_argument("--generate-evergreen", dest="generate_evergreen", action="store_true", default=True, help="Generate daily evergreen linguistic case study via local Ollama (default: True)")
     parser.add_argument("--skip-evergreen", dest="generate_evergreen", action="store_false", help="Skip daily evergreen linguistic case study generation")
     args = parser.parse_args()
@@ -394,6 +414,7 @@ def main():
         short_id=args.short_id,
         skip_renders=args.skip_renders,
         generate_evergreen=args.generate_evergreen,
+        force_stage=args.force_stage,
     ))
 
 

@@ -287,6 +287,23 @@ CURATED_AFFIRMATIONS: dict[str, str] = {
 }
 
 
+def _merge_auto_staged_affirmations() -> None:
+    meta_file = ROOT_DIR / "curated_daily_metadata.json"
+    if not meta_file.exists():
+        return
+    try:
+        store = json.loads(meta_file.read_text(encoding="utf-8").lstrip("\ufeff"))
+        for dt_key, rec in store.get("puzzles", {}).items():
+            aff = rec.get("morning_affirmation")
+            if isinstance(aff, str) and aff.strip():
+                CURATED_AFFIRMATIONS.setdefault(dt_key, aff.strip())
+    except Exception:
+        pass
+
+
+_merge_auto_staged_affirmations()
+
+
 def get_holiday_greeting(pdate: str) -> str:
     """Return a warm holiday-specific greeting if applicable, otherwise default morning greeting."""
     if pdate in CURATED_FAMILY_GREETINGS:
