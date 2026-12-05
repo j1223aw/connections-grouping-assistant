@@ -59,15 +59,6 @@
           }
         ]
       }
-    ],
-    "rewrites": [
-      {
-        "source": "/api/solve",
-        "run": {
-          "serviceId": "solve",
-          "region": "us-central1"
-        }
-      }
     ]
   }
 }
