@@ -1,69 +1,69 @@
 {
-  "id": 1272,
-  "api_id": 1386,
-  "puzzle_number": 1272,
-  "date": "2026-12-04",
+  "id": 1273,
+  "api_id": 1392,
+  "puzzle_number": 1273,
+  "date": "2026-12-05",
   "starting_board": [
-    "THROWN",
-    "RANK",
-    "CAST",
-    "RATING",
-    "ORDER",
-    "LIEU",
-    "RIPE",
-    "CLASS",
-    "JAWN",
-    "FUNKY",
-    "FAMILY",
-    "RUNTIME",
-    "FOUL",
-    "SYNOPSIS",
-    "CANNES",
-    "KINGDOM"
+    "JACK",
+    "LINE",
+    "PORTABLE",
+    "MAC",
+    "POD",
+    "PAD",
+    "COCKPIT",
+    "PHONE",
+    "CUSHION",
+    "BUSTER",
+    "AIRLOCK",
+    "ALABAMA CITY",
+    "CALDER SCULPTURE",
+    "INSULATE",
+    "BUB",
+    "THRUSTER"
   ],
   "categories": [
     {
       "tier": "Yellow",
       "level": 0,
-      "title": "STINKY",
+      "title": "ADD PROTECTIVE MATERIAL TO",
       "words": [
-        "FOUL",
-        "FUNKY",
-        "RANK",
-        "RIPE"
+        "CUSHION",
+        "INSULATE",
+        "LINE",
+        "PAD"
       ]
     },
     {
       "tier": "Green",
       "level": 1,
-      "title": "MOVIE LISTING INFO",
+      "title": "WAYS TO BRUSQUELY ADDRESS A STRANGER",
       "words": [
-        "CAST",
-        "RATING",
-        "RUNTIME",
-        "SYNOPSIS"
+        "BUB",
+        "BUSTER",
+        "JACK",
+        "MAC"
       ]
     },
     {
       "tier": "Blue",
       "level": 2,
-      "title": "TAXONOMIC RANKS",
+      "title": "SPACESHIP FEATURES",
       "words": [
-        "CLASS",
-        "FAMILY",
-        "KINGDOM",
-        "ORDER"
+        "AIRLOCK",
+        "COCKPIT",
+        "POD",
+        "THRUSTER"
       ]
     },
     {
       "tier": "Purple",
       "level": 3,
-      "title": "HOMOPHONES OF SLANG FOR TOILET",
+      "title": "WHAT \"MOBILE\" MIGHT REFER TO",
       "words": [
-        "CANNES",
-        "JAWN",
-        "LIEU",
-        "THROWN"
+        "ALABAMA CITY",
+        "CALDER SCULPTURE",
+        "PHONE",
+        "PORTABLE"
       ]
     }
   ]

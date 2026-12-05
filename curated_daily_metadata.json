@@ -1,0 +1,356 @@
+{
+  "puzzles": {
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "puzzle_number": 1272,
+      "api_id": 1386,
+      "lexicon": {
+        "FOUL": {
+          "ipa": "ful",
+          "pos": "adjective",
+          "definition": "Having a very unpleasant smell, as in a foul odor.",
+          "etymology": "The word derives from Old English fūl, meaning rotten or putrid.",
+          "sentence": "The garbage can emitted a foul smell that permeated the entire kitchen."
+        },
+        "FUNKY": {
+          "ipa": "ˈfʌŋ.ki",
+          "pos": "adjective",
+          "definition": "Having an unpleasantly strong or stale odor, like something funky.",
+          "etymology": "It is an informal adjective, likely derived from the word 'funk' to describe a strong, sometimes unpleasant smell.",
+          "sentence": "She noticed a funky smell coming from the gym locker room."
+        },
+        "RANK": {
+          "ipa": "ræŋk",
+          "pos": "adjective",
+          "definition": "Describing a smell as extremely unpleasant or offensive, such as a rank odor.",
+          "etymology": "It comes from Old French rang, meaning rank or grade.",
+          "sentence": "The fish market had a rank smell that hung in the air."
+        },
+        "RIPE": {
+          "ipa": "raɪp",
+          "pos": "adjective",
+          "definition": "Describing something, like fruit, as having reached the perfect state of maturity, often associated with smell.",
+          "etymology": "The word has Old English roots, originally meaning fully grown or mature.",
+          "sentence": "We picked the ripe mangoes from the tree this afternoon."
+        },
+        "CAST": {
+          "ipa": "kæst",
+          "pos": "noun",
+          "definition": "The group of actors selected to appear in a play or movie.",
+          "etymology": "It originates from the Old French mot caste, meaning a group or class.",
+          "sentence": "The director announced the full cast for the upcoming historical drama."
+        },
+        "RATING": {
+          "ipa": "ˈreɪ.tɪŋ",
+          "pos": "noun",
+          "definition": "A classification or assessment given to a film regarding its quality or suitability.",
+          "etymology": "It is formed by adding the suffix -ing to the verb 'rate'.",
+          "sentence": "We checked the movie's rating before deciding to watch it."
+        },
+        "RUNTIME": {
+          "ipa": "ˈrʌn.taɪm",
+          "pos": "noun",
+          "definition": "The total length of time a film is expected to last when shown.",
+          "etymology": "It is a compound noun formed from 'run' and 'time'.",
+          "sentence": "Be sure to check the runtime so you know when the movie will end."
+        },
+        "SYNOPSIS": {
+          "ipa": "sɪˈnɑp.sɪs",
+          "pos": "noun",
+          "definition": "A brief summary or general outline of the plot of a movie.",
+          "etymology": "It comes from Greek, meaning a summary or outline.",
+          "sentence": "I read the synopsis online to get an idea of the movie's plot."
+        },
+        "CLASS": {
+          "ipa": "klas",
+          "pos": "noun",
+          "definition": "A grouping of organisms at a taxonomic rank below phylum and above family.",
+          "etymology": "The term derives from Latin classis, meaning an arrangement or class.",
+          "sentence": "In biology, the reptile group belongs to the class Reptilia."
+        },
+        "FAMILY": {
+          "ipa": "ˈfæm.ə.li",
+          "pos": "noun",
+          "definition": "A grouping of organisms at a taxonomic rank above genus and below order.",
+          "etymology": "The word comes from the Latin familia, referring to a household or kin group.",
+          "sentence": "Dogs and wolves are both members of the same animal family."
+        },
+        "KINGDOM": {
+          "ipa": "ˈkɪŋ.dəm",
+          "pos": "noun",
+          "definition": "The broadest taxonomic rank, grouping all life forms into major divisions.",
+          "etymology": "It originates from Old English cyningdom, meaning the realm or kingdom of a king.",
+          "sentence": "Bacteria and fungi are classified into different kingdoms of life."
+        },
+        "ORDER": {
+          "ipa": "ˈɔr.dər",
+          "pos": "noun",
+          "definition": "A taxonomic rank situated above family and below class.",
+          "etymology": "The word comes from the Latin ordinem, meaning a rank or arrangement.",
+          "sentence": "Birds are categorized into various orders based on their physical characteristics."
+        },
+        "CANNES": {
+          "ipa": "kænz",
+          "pos": "noun",
+          "definition": "A homophone for slang for a toilet, specifically sounding like 'canes'.",
+          "etymology": "This word is used here because it sounds like a slang term for a toilet.",
+          "sentence": "He joked that the bathroom stall sounded like cannes."
+        },
+        "JAWN": {
+          "ipa": "dʒɔn",
+          "pos": "noun",
+          "definition": "A homophone for slang for a toilet, sounding like 'john'.",
+          "etymology": "This word is used here because it sounds like a slang term for a toilet.",
+          "sentence": "The sign pointed toward the jawn, indicating the restroom."
+        },
+        "LIEU": {
+          "ipa": "loo",
+          "pos": "noun",
+          "definition": "A homophone for slang for a toilet, sounding like 'loo'.",
+          "etymology": "This word is used here because it sounds like a slang term for a toilet.",
+          "sentence": "Excuse me, where is the lieu?"
+        },
+        "THROWN": {
+          "ipa": "troʊn",
+          "pos": "noun",
+          "definition": "A homophone for slang for a toilet, sounding like 'thrown'.",
+          "etymology": "This word is used here because it sounds like a slang term for a toilet.",
+          "sentence": "They needed to find a place, or a thrown, quickly."
+        }
+      },
+      "thumbnail_trap": {
+        "title": "Taxonomic Levels & Slang Homophones",
+        "subtitle": "RANK, CLASS, ORDER, and FAMILY all relate to biological groupings, while THROWN, JAWN, LIEU, and CANNES sound like bathroom slang.",
+        "words": [
+          "RANK",
+          "CLASS",
+          "ORDER",
+          "FAMILY"
+        ]
+      },
+      "web_meta": {
+        "trap_name": "Biology vs. Sound-Alike Fun",
+        "purple_title": "HOMOPHONES OF SLANG FOR TOILET",
+        "decoy_subtitle": "the interlocking <strong>\"RANK, CLASS, ORDER, FAMILY\"</strong> decoy trap",
+        "red_herring_advisory": "It&#x27;s easy to group RANK, CLASS, ORDER, and FAMILY together because they all relate to levels of classification. Similarly, THROWN, JAWN, LIEU, and CANNES look like they might share a phonetic connection. Remember that the structure of the puzzle keeps these distinct groupings separate!",
+        "wordplay_breakdown": "The Purple group is a fun phonetic challenge! These four words—CANNES, JAWN, LIEU, and THROWN—are all homophones for slang terms used to refer to a toilet."
+      },
+      "archive_meta": {
+        "decoy": "the interlocking <strong>\"RANK, CLASS, ORDER, FAMILY\"</strong> decoy trap",
+        "red_herring": "It&#x27;s easy to group RANK, CLASS, ORDER, and FAMILY together because they all relate to levels of classification. Similarly, THROWN, JAWN, LIEU, and CANNES look like they might share a phonetic connection. Remember that the structure of the puzzle keeps these distinct groupings separate!",
+        "purple_note": "The Purple group is a fun phonetic challenge! These four words—CANNES, JAWN, LIEU, and THROWN—are all homophones for slang terms used to refer to a toilet."
+      },
+      "index_hints": {
+        "difficulty": "3.5 / 5 (Phonetics and Scientific Groupings)",
+        "dynamic": "Before you submit, double-check if any words like RANK or CAST might fit into multiple conceptual buckets!",
+        "nudges": [
+          "Think about things that are spoiled or unpleasant in nature to unlock this group.",
+          "These words are all elements you might find when reviewing a film&#x27;s details.",
+          "These four words represent established levels in biological classification systems.",
+          "These words sound like slang terms for a restroom fixture."
+        ],
+        "category_hints": {
+          "yellow": "Spoiled or pungent smells.",
+          "green": "Information found in a movie&#x27;s credits or summary.",
+          "blue": "Levels used to organize life forms.",
+          "purple": "Homophones for slang toilet terms."
+        },
+        "trap": {
+          "title": "CROSS-TIER DECOY OVERLAPS",
+          "body": "It&#x27;s easy to group RANK, CLASS, ORDER, and FAMILY together because they all relate to levels of classification. Similarly, THROWN, JAWN, LIEU, and CANNES look like they might share a phonetic connection. Remember that the structure of the puzzle keeps these distinct groupings separate!",
+          "bullets": [
+            "<strong>FOUL, FUNKY, RANK, RIPE</strong> belong to Yellow (Stinky).",
+            "<strong>CAST, RATING, RUNTIME, SYNOPSIS</strong> belong to Green (Movie Listing Info).",
+            "<strong>CLASS, FAMILY, KINGDOM, ORDER</strong> belong to Blue (Taxonomic Ranks).",
+            "<strong>CANNES, JAWN, LIEU, THROWN</strong> belong to Purple (Homophones Of Slang For Toilet)."
+          ],
+          "warning": "Don't let the shared 'level' concept between the taxonomy words and the general feeling of 'rank' distract you from the sound-alike fun!"
+        }
+      },
+      "reddit_trap": "It's easy to group RANK, CLASS, ORDER, and FAMILY together because they all relate to levels of classification. Similarly, THROWN, JAWN, LIEU, and CANNES look like they might share a phonetic connection. Remember that the structure of the puzzle keeps these distinct groupings separate!",
+      "reddit_hints": {
+        "0": "Think about things that are spoiled or unpleasant in nature to unlock this group.",
+        "1": "These words are all elements you might find when reviewing a film's details.",
+        "2": "These four words represent established levels in biological classification systems.",
+        "3": "These words sound like slang terms for a restroom fixture."
+      },
+      "morning_affirmation": "Staying sharp today means trusting your instincts, even when the connections seem wonderfully varied."
+    },
+    "2026-12-05": {
+      "date": "2026-12-05",
+      "puzzle_number": 1273,
+      "api_id": 1392,
+      "lexicon": {
+        "CUSHION": {
+          "ipa": "ˈkʊʃ.ən",
+          "pos": "verb",
+          "definition": "To add a protective layer or material to something.",
+          "etymology": "The word derives from the noun meaning a soft support.",
+          "sentence": "She decided to cushion the fall with extra padding."
+        },
+        "INSULATE": {
+          "ipa": "ˈɪn.sə.leɪt",
+          "pos": "verb",
+          "definition": "To add a protective material, such as fiberglass, to prevent heat loss.",
+          "etymology": "It comes from the Latin word 'insula' meaning island.",
+          "sentence": "We need to insulate the attic to keep the house cool."
+        },
+        "LINE": {
+          "ipa": "lɪn",
+          "pos": "verb",
+          "definition": "To add a protective barrier or boundary to something.",
+          "etymology": "The word originally referred to a mark or boundary.",
+          "sentence": "The coach told the players to line the field with caution tape."
+        },
+        "PAD": {
+          "ipa": "pæd",
+          "pos": "verb",
+          "definition": "To add a protective material, such as a cushion, to an area.",
+          "etymology": "It is a short form of padding, referring to a soft covering.",
+          "sentence": "He used a soft pad to protect his knees while kneeling."
+        },
+        "BUB": {
+          "ipa": "bʌb",
+          "pos": "interjection",
+          "definition": "A familiar, abrupt way to get the attention of a stranger.",
+          "etymology": "This term is an informal, truncated address.",
+          "sentence": "The old man called out, \"Bub!\" to get the waiter's attention."
+        },
+        "BUSTER": {
+          "ipa": "ˈbʌs.tər",
+          "pos": "interjection",
+          "definition": "A rough, informal way to address a person, often implying a lack of respect.",
+          "etymology": "It is a colloquial term used to address someone dismissively.",
+          "sentence": "She rolled her eyes when her friend called her 'buster' in public."
+        },
+        "JACK": {
+          "ipa": "dʒæk",
+          "pos": "interjection",
+          "definition": "A casual, abrupt term used to address a male acquaintance.",
+          "etymology": "This usage is derived from informal nicknames.",
+          "sentence": "Hey, jack, can you pass me the salt?"
+        },
+        "MAC": {
+          "ipa": "mæk",
+          "pos": "interjection",
+          "definition": "A very casual, shortened form used to address a friend or acquaintance.",
+          "etymology": "It functions as a familiar, shortened address, similar to a nickname.",
+          "sentence": "Mac, are you coming to the movie later tonight?"
+        },
+        "AIRLOCK": {
+          "ipa": "ˈɛr.lɑk",
+          "pos": "noun",
+          "definition": "A sealed chamber used to connect a spacecraft to another structure or to the surface.",
+          "etymology": "Coined from the combination of 'air' and 'lock'.",
+          "sentence": "Astronauts had to pass through the airlock before exiting the station."
+        },
+        "COCKPIT": {
+          "ipa": "ˈkɑk.pɪt",
+          "pos": "noun",
+          "definition": "The area in a vehicle or spacecraft from which the pilot operates the controls.",
+          "etymology": "Derived from the term for the seat of the pilot.",
+          "sentence": "The pilot checked all the instruments in the cockpit before takeoff."
+        },
+        "POD": {
+          "ipa": "pɑd",
+          "pos": "noun",
+          "definition": "A small, self-contained unit designed for habitation or transport in space.",
+          "etymology": "A general term for a small, enclosed section.",
+          "sentence": "The crew transferred supplies into the attached habitat pod."
+        },
+        "THRUSTER": {
+          "ipa": "ˈθrʌs.tər",
+          "pos": "noun",
+          "definition": "A device that generates thrust to propel a spacecraft or rocket.",
+          "etymology": "A compound word combining 'thrust' and the suffix '-er'.",
+          "sentence": "The spacecraft used its main thruster to correct its trajectory."
+        },
+        "ALABAMA CITY": {
+          "ipa": "ˌælə.bə.mə ˈsɪ.t̬i",
+          "pos": "proper noun",
+          "definition": "This city name is an example of a location that can be described as 'mobile' because it is a specific place name.",
+          "etymology": "It is a proper noun referring to a specific municipality.",
+          "sentence": "We visited the historical sites in Alabama City last summer."
+        },
+        "CALDER SCULPTURE": {
+          "ipa": "ˈkæl.dər skəlptʃər",
+          "pos": "proper noun",
+          "definition": "This artwork title is an example of a piece of art that can be described as 'mobile' because of its creator's association with kinetic art.",
+          "etymology": "It refers to a specific work by an artist.",
+          "sentence": "The museum displayed the delicate Calder sculpture in the atrium."
+        },
+        "PHONE": {
+          "ipa": "foʊn",
+          "pos": "noun",
+          "definition": "This word is a common synonym for a 'mobile' device, referring to a portable communication unit.",
+          "etymology": "It is a common noun for a communication device.",
+          "sentence": "I left my phone charging in the car overnight."
+        },
+        "PORTABLE": {
+          "ipa": "ˈpɔr.tə.bəl",
+          "pos": "adjective",
+          "definition": "This adjective describes something that is easily carried, fitting the concept of 'mobile' in general.",
+          "etymology": "Derived from the Latin words for 'port' and 'ferre'.",
+          "sentence": "She bought a portable speaker for her camping trips."
+        }
+      },
+      "thumbnail_trap": {
+        "title": "The 'MOBILE' Misdirection",
+        "subtitle": "PORTABLE, PHONE, MAC, and LINE all suggest portability, leading solvers to group them incorrectly across tiers.",
+        "words": [
+          "PORTABLE",
+          "PHONE",
+          "MAC",
+          "LINE"
+        ]
+      },
+      "web_meta": {
+        "trap_name": "misleading tech grouping",
+        "purple_title": "WHAT \"MOBILE\" MIGHT REFER TO",
+        "decoy_subtitle": "the interlocking <strong>\"PORTABLE, PHONE, MAC, LINE\"</strong> decoy trap",
+        "red_herring_advisory": "Be mindful of PORTABLE, PHONE, and MAC; they all suggest things that can move, which might tempt you to group them together. However, check which established category they belong to, as they are spread across different solution tiers.",
+        "wordplay_breakdown": "The Purple category explores different things that can be described as &#x27;mobile&#x27; or portable. You have a specific type of location (ALABAMA CITY), a famous artistic piece (CALDER SCULPTURE), a communication device (PHONE), and a general descriptor (PORTABLE) that fit this theme."
+      },
+      "archive_meta": {
+        "decoy": "the interlocking <strong>\"PORTABLE, PHONE, MAC, LINE\"</strong> decoy trap",
+        "red_herring": "Be mindful of PORTABLE, PHONE, and MAC; they all suggest things that can move, which might tempt you to group them together. However, check which established category they belong to, as they are spread across different solution tiers.",
+        "purple_note": "The Purple category explores different things that can be described as &#x27;mobile&#x27; or portable. You have a specific type of location (ALABAMA CITY), a famous artistic piece (CALDER SCULPTURE), a communication device (PHONE), and a general descriptor (PORTABLE) that fit this theme."
+      },
+      "index_hints": {
+        "difficulty": "3.0 / 5 (Solid mid-level word association)",
+        "dynamic": "Take an extra peek at PORTABLE, MAC, and PHONE; they are the most tempting words to cross-reference!",
+        "nudges": [
+          "Think about things that can be added to something else to make it more protected.",
+          "Consider words that mean to speak to someone in a very blunt or abrupt manner.",
+          "These are all components found on a spacecraft or vessel.",
+          "This group relates to things that can be described as movable or carried."
+        ],
+        "category_hints": {
+          "yellow": "Adding a protective layer or padding to something.",
+          "green": "Ways to address someone with sudden, blunt familiarity.",
+          "blue": "Key structural or functional parts of a spaceship.",
+          "purple": "Things that can follow the word &#x27;MOBILE&#x27;."
+        },
+        "trap": {
+          "title": "CROSS-TIER DECOY OVERLAPS",
+          "body": "Be mindful of PORTABLE, PHONE, and MAC; they all suggest things that can move, which might tempt you to group them together. However, check which established category they belong to, as they are spread across different solution tiers.",
+          "bullets": [
+            "<strong>CUSHION, INSULATE, LINE, PAD</strong> belong to Yellow (Add Protective Material To).",
+            "<strong>BUB, BUSTER, JACK, MAC</strong> belong to Green (Ways To Brusquely Address A Stranger).",
+            "<strong>AIRLOCK, COCKPIT, POD, THRUSTER</strong> belong to Blue (Spaceship Features).",
+            "<strong>ALABAMA CITY, CALDER SCULPTURE, PHONE, PORTABLE</strong> belong to Purple (What &quot;Mobile&quot; Might Refer To)."
+          ],
+          "warning": "Don't let the shared 'movable' feeling pull you away from the established groupings!"
+        }
+      },
+      "reddit_trap": "Be mindful of PORTABLE, PHONE, and MAC; they all suggest things that can move, which might tempt you to group them together. However, check which established category they belong to, as they are spread across different solution tiers.",
+      "reddit_hints": {
+        "0": "Think about things that can be added to something else to make it more protected.",
+        "1": "Consider words that mean to speak to someone in a very blunt or abrupt manner.",
+        "2": "These are all components found on a spacecraft or vessel.",
+        "3": "This group relates to things that can be described as movable or carried."
+      },
+      "morning_affirmation": "Staying sharp today means trusting your instincts and appreciating the unique connections you make!"
+    }
+  }
+}

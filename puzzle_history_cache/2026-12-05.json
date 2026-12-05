@@ -1,0 +1,70 @@
+{
+  "id": 1273,
+  "api_id": 1392,
+  "puzzle_number": 1273,
+  "date": "2026-12-05",
+  "starting_board": [
+    "JACK",
+    "LINE",
+    "PORTABLE",
+    "MAC",
+    "POD",
+    "PAD",
+    "COCKPIT",
+    "PHONE",
+    "CUSHION",
+    "BUSTER",
+    "AIRLOCK",
+    "ALABAMA CITY",
+    "CALDER SCULPTURE",
+    "INSULATE",
+    "BUB",
+    "THRUSTER"
+  ],
+  "categories": [
+    {
+      "tier": "Yellow",
+      "level": 0,
+      "title": "ADD PROTECTIVE MATERIAL TO",
+      "words": [
+        "CUSHION",
+        "INSULATE",
+        "LINE",
+        "PAD"
+      ]
+    },
+    {
+      "tier": "Green",
+      "level": 1,
+      "title": "WAYS TO BRUSQUELY ADDRESS A STRANGER",
+      "words": [
+        "BUB",
+        "BUSTER",
+        "JACK",
+        "MAC"
+      ]
+    },
+    {
+      "tier": "Blue",
+      "level": 2,
+      "title": "SPACESHIP FEATURES",
+      "words": [
+        "AIRLOCK",
+        "COCKPIT",
+        "POD",
+        "THRUSTER"
+      ]
+    },
+    {
+      "tier": "Purple",
+      "level": 3,
+      "title": "WHAT \"MOBILE\" MIGHT REFER TO",
+      "words": [
+        "ALABAMA CITY",
+        "CALDER SCULPTURE",
+        "PHONE",
+        "PORTABLE"
+      ]
+    }
+  ]
+}
